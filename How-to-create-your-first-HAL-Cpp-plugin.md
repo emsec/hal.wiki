@@ -31,10 +31,60 @@ To implement this, we need a `factory_netlist_statistics` and `plugin_netlist_st
     └── plugin_netlist_statistics.cpp
 ```
 
+You can create the directory structure as follows:
+
+```bash
+mkdir hal-netlist-statistics
+cd hal-netlist-statistics
+mkdir src
+mkdir include
+mkdir python
+```
+
 So let's start with adding content to these files.
 
 **Attention:** The actual repo contains several more files. These are necessary to implement a plugin that can be build either from within the [hal repo](https://github.com/emsec/hal) plugin directory or on a system with HAL installed. We elaborate a bit more on this in the section on writing the `CMakeLists.txt` file. **In this tutorial we only consider the case of in hal source plugin development.**
 
 ## The Plugin Class `plugin_netlist_statistics`
 
-The actual code that calculates the netlist statistics
+So let's start by implementing the code necessary to produce the output seen above. For this, we need the `plugin_netlist_statistics` class. Let us create both the header and source file.
+
+```cpp
+// include/plugin_netlist_statistics.h
+#ifndef __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
+#define __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
+
+#include "core/interface_cli.h"
+#include "def.h"
+
+class plugin_netlist_statistics : virtual public i_cli
+{
+public:
+    plugin_netlist_statistics() = default;
+    
+    ~plugin_netlist_statistics() override = default;
+    
+    /*
+     *      interface implementations
+     */
+    
+    /** interface implementation: i_base */
+    std::string get_name() override;
+    
+    /** interface implementation: i_base */
+    std::string get_version() override;
+    
+    /** interface implementation: i_base */
+    std::set<interface_type> get_type() override;
+    
+    /** interface implementation: i_cli */
+    program_options get_cli_options() override;
+    
+    /** interface implementation: i_cli */
+    bool handle_cli_call(std::shared_ptr<netlist> n, program_arguments& args) override;
+    
+    static std::string get_statistics(std::shared_ptr<netlist> n);
+};
+
+#endif //__HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
+```
