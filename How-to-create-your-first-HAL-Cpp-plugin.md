@@ -49,7 +49,7 @@ So let's start with adding content to these files.
 
 So let's start by implementing the code necessary to produce the output seen above. For this, we need the `plugin_netlist_statistics` class. Let us create both the header and source file.
 
-```cpp
+```cpp  {.line-numbers}
 // include/plugin_netlist_statistics.h
 #ifndef __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
 #define __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
@@ -88,3 +88,7 @@ public:
 
 #endif //__HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
 ```
+
+Here all methods except `static std::string get_statistics(std::shared_ptr<netlist> n)` are necessary interface functions used by HAL to load the plugin. Besides the name and version of your plugin you need to provide a list of interfaces the plugin implements via the `std::set<interface_type> get_type()` function. There are two notable interfaces you can use in the current version of HAL: 
+* `i_base` for plugins that can be accessed only from other plugins or the framework itself 
+* `i_cli` for plugins that should be executed by command line parameters of the HAL executable.
