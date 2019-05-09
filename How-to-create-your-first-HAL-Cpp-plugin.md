@@ -43,13 +43,14 @@ mkdir python
 
 So let's start with adding content to these files.
 
-**Attention:** The actual repo contains several more files. These are necessary to implement a plugin that can be build either from within the [hal repo](https://github.com/emsec/hal) plugin directory or on a system with HAL installed. We elaborate a bit more on this in the section on writing the `CMakeLists.txt` file. **In this tutorial we only consider the case of in hal source plugin development.**
+**Attention:** The actual repo contains several more files. These are necessary to implement a plugin that can be build either from within the [hal repo](https://github.com/emsec/hal) plugin directory or on a system with HAL installed. We elaborate a bit more on this in the section on writing the `CMakeLists.txt` file. 
+**In this tutorial we only consider the case of in hal source plugin development.**
 
 ## The Plugin Class `plugin_netlist_statistics`
 
 So let's start by implementing the code necessary to produce the output seen above. For this, we need the `plugin_netlist_statistics` class. Let us create both the header and source file.
 
-```cpp  {.line-numbers}
+```cpp
 // include/plugin_netlist_statistics.h
 #ifndef __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
 #define __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
@@ -90,5 +91,80 @@ public:
 ```
 
 Here all methods except `static std::string get_statistics(std::shared_ptr<netlist> n)` are necessary interface functions used by HAL to load the plugin. Besides the name and version of your plugin you need to provide a list of interfaces the plugin implements via the `std::set<interface_type> get_type()` function. There are two notable interfaces you can use in the current version of HAL: 
-* `i_base` for plugins that can be accessed only from other plugins or the framework itself 
-* `i_cli` for plugins that should be executed by command line parameters of the HAL executable.
+* `i_base` for plugins that can be accessed only from other plugins or the framework itself.
+* `i_cli` for plugins that should be executed by command line parameters of the HAL executable. It is a subclass of the `i_base` interface and adds one function `get_cli_options()` to define the CLI parameter and `handle_cli_call()` as an entry point to the plugin.
+
+The actual functionality is implemented in the `get_statistics(std::shared_ptr<netlist> n)` function. This method allows us to use it as a python plugin. So let's take a look at the actual implementation.
+
+```cpp
+// src/plugin_netlist_statistics.cpp
+#include "plugin_netlist_statistics.h"
+#include "core/log.h"
+#include "netlist/gate.h"
+#include "netlist/netlist.h"
+#include <sstream>
+
+std::string plugin_netlist_statistics::get_name()
+{
+    return std::string("netlist_statistics");
+}
+
+std::string plugin_netlist_statistics::get_version()
+{
+    return std::string("0.1");
+}
+
+std::set<interface_type> plugin_netlist_statistics::get_type()
+{
+    std::set<interface_type> type = {interface_type::base, interface_type::cli};
+    return type;
+}
+
+program_options plugin_netlist_statistics::get_cli_options()
+{
+    program_options description;
+    description.add("--netlist_statistics", "executes the netlist_statistics");
+    return description;
+}
+
+bool plugin_netlist_statistics::handle_cli_call(std::shared_ptr<netlist> netlist, program_arguments &args)
+{
+    UNUSED(args);
+
+    log("netlist_statistics executed");
+
+    log_info(this->get_name(), get_statistics(netlist));
+    return true;
+}
+
+std::string plugin_netlist_statistics::get_statistics(std::shared_ptr<netlist> netlist)
+{
+    std::stringstream stream;
+
+    std::map<std::string, u32> type_cnt;
+    std::map<u32, std::shared_ptr<gate>> ordered_gates;
+    for (const auto& gate : netlist->get_gates())
+    {
+        type_cnt[gate->get_type()]++;
+        ordered_gates[gate->get_id()] = gate;
+    }
+
+    for (const auto& it : ordered_gates)
+        stream << it.second->get_id() << " : " << it.second->get_name() << " (" << it.second->get_type() << ")" << std::endl;
+
+    stream << "##########" << std::endl;
+    for (const auto& it : type_cnt)
+        stream << "[" << it.first << "] = " << it.second << std::endl;
+
+    return stream.str();
+}
+```
+
+The plugin we implement here is named `netlist_statistics` in version 0.1 as you can see from the `get_name` and `get_version` methods. In the `get_cli_options()` method we need to return the supported interface types `i_cli`, and it's superclass `i_base`.
+
+The parameters to call this plugin from the command line are specified in `get_cli_options()`. Here we define the parameter by creating a `program_options` object and adding the option via `program_options.add`.  
+
+```cpp
+program_options description;
+description.add("--netlist_statistics", "executes the netlist_statistics");
+```
