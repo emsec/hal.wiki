@@ -52,8 +52,8 @@ So let's start by implementing the code necessary to produce the output seen abo
 
 ```cpp
 // include/plugin_netlist_statistics.h
-#ifndef __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
-#define __HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
+#ifndef __HAL_PLUGIN_NETLIST_STATISTICS_H
+#define __HAL_PLUGIN_NETLIST_STATISTICS_H
 
 #include "core/interface_cli.h"
 #include "def.h"
@@ -87,7 +87,7 @@ public:
     static std::string get_statistics(std::shared_ptr<netlist> n);
 };
 
-#endif //__HAL_PLUGIN_MY_FANCY_NEW_PLUGIN_H
+#endif //__HAL_PLUGIN_NETLIST_STATISTICS_H
 ```
 
 Here all methods except `static std::string get_statistics(std::shared_ptr<netlist> n)` are necessary interface functions used by HAL to load the plugin. Besides the name and version of your plugin you need to provide a list of interfaces the plugin implements via the `std::set<interface_type> get_type()` function. There are two notable interfaces you can use in the current version of HAL: 
@@ -190,3 +190,55 @@ if (vm.is_option_set("--bar"))
     handle_bar(netlist);
 ```
 You might have noticed that for `foo` we specified a parameter which is now sent to the handler function. `bar` in this example does not require a parameter.
+
+For our plugin, we request the statistics data from `get_statistics` and print it out on the command line.
+
+### `get_statistics`
+
+At this point, we can now start to analyze the given netlist. First, we query all gates of the netlist and sort them by its type.
+
+```cpp
+...
+ std::map<std::string, u32> type_cnt;
+    std::map<u32, std::shared_ptr<gate>> ordered_gates;
+    for (const auto& gate : netlist->get_gates())
+    {
+        type_cnt[gate->get_type()]++;
+        ordered_gates[gate->get_id()] = gate;
+    }
+...
+```
+
+For debugging purposes we list all gates with its corresponding type:
+
+```cpp
+...
+for (const auto& it : ordered_gates)
+        stream << it.second->get_id() << " : " << it.second->get_name() << " (" << it.second->get_type() << ")" << std::endl;
+...
+```
+Finally we print out all gate types with its corresponding number of occurences and return the resulting string.
+
+## The plugin factory `factory_netlist_statistics`
+
+To allow HAL to dynamically load the plugin we need to define a conventional factory. The primary purpose is to create a way to create plugins based on its interface type. Let us take a look at the factory header:
+
+```cpp
+// include/factory_netlist_statistics.cpp
+#ifndef __HAL_FACTORY_NETLIST_STATISTICS_H
+#define __HAL_FACTORY_NETLIST_STATISTICS_H
+
+#include "core/interface_factory.h"
+
+class factory_netlist_statistics : public i_factory
+{
+public:
+    /** interface implementation: i_factory */
+    std::shared_ptr<i_base> get_plugin_instance() override;
+};
+
+EXPORT i_factory* get_factory();
+
+#endif //__HAL_FACTORY_NETLIST_STATISTICS_H
+```
+
