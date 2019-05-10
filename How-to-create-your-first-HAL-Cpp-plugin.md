@@ -189,7 +189,7 @@ if (vm.is_option_set("--foo"))
 if (vm.is_option_set("--bar"))
     handle_bar(netlist);
 ```
-You might have noticed that for `foo` we specified a parameter which is now sent to the handler function. `bar` in this example does not require a parameter.
+You might have noticed that for `foo` we specified a parameter which we now sent to the handler function. `bar` in this example does not require a parameter.
 
 For our plugin, we request the statistics data from `get_statistics` and print it out on the command line.
 
@@ -242,3 +242,4 @@ EXPORT i_factory* get_factory();
 #endif //__HAL_FACTORY_NETLIST_STATISTICS_H
 ```
 
+Beside the C-library entrypoint `EXPORT i_factory* get_factory();` the main method in this file is `factory_netlist_statistics::get_plugin_instance`.
