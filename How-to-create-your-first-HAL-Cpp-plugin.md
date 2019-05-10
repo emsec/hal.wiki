@@ -243,3 +243,71 @@ EXPORT i_factory* get_factory();
 ```
 
 Beside the C-library entrypoint `EXPORT i_factory* get_factory();` the main method in this file is `factory_netlist_statistics::get_plugin_instance`.
+
+This is the implementation:
+
+```cpp
+#include "factory_netlist_statistics.h"
+#include "plugin_netlist_statistics.h"
+
+
+std::shared_ptr<i_base> factory_netlist_statistics::get_plugin_instance()
+{
+    return std::dynamic_pointer_cast<i_base>(std::make_shared<plugin_netlist_statistics>());
+}
+
+extern i_factory* get_factory()
+{
+    static factory_netlist_statistics* factory = new factory_netlist_statistics();
+    return (i_factory*)factory;
+}
+```
+
+Usually, you can copy & paste the code for the factory and modify the names. For us, it is a way to dynamically create, delete and create plugins again from the command line interface and the GUI.
+
+## Adding python bindings
+
+As HAL also brings a python shell for scripted analysis with it, you might want to expose your plugin to this environment. For this purpose, we use [pybind11](https://github.com/pybind/pybind11). The actual mapping is done in the `python/python_definitions.cpp` file.
+
+```cpp
+\\ python/python_definitions.cpp
+#include "core/log.h"
+#include "core/utils.h"
+#include "netlist/gate.h"
+#include "netlist/net.h"
+#include "netlist/netlist.h"
+#include "pybind11/operators.h"
+#include "pybind11/pybind11.h"
+#include "pybind11/stl.h"
+#include "pybind11/stl_bind.h"
+
+#include "plugin_netlist_statistics.h"
+
+namespace py = pybind11;
+
+#ifdef PYBIND11_MODULE
+PYBIND11_MODULE(libnetlist_statistics, m)
+{
+    m.doc() = "hal netlist_statistics python bindings";
+#else
+    PYBIND11_PLUGIN(libnetlist_statistics)
+{
+    py::module m("libnetlist_statistics", "hal netlist_statistics python bindings");
+#endif    // ifdef PYBIND11_MODULE
+
+    py::implicitly_convertible<std::string, hal::path>();
+
+    py::class_<plugin_netlist_statistics, std::shared_ptr<plugin_netlist_statistics>>(m, "netlist_statistics")
+        .def(py::init<>())
+        .def_property_readonly("name", &plugin_netlist_statistics::get_name)
+        .def_property_readonly("version", &plugin_netlist_statistics::get_version)
+        .def("get_cli_options", &plugin_netlist_statistics::get_cli_options)
+        .def("handle_cli_call", &plugin_netlist_statistics::handle_cli_call)
+        .def_static("get_statistics", &plugin_netlist_statistics::get_statistics, py::arg("netlist"));
+
+#ifndef PYBIND11_MODULE
+    return m.ptr();
+#endif    // PYBIND11_MODULE
+}
+```
+Here we map the `plugin_netlist_statistics` C++ class to the `netlist_statistics` python class. For further information on how to define mappings see the [pybind11 documentation](https://pybind11.readthedocs.io/).
