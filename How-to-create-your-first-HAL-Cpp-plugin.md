@@ -179,3 +179,14 @@ description.add("--netlist_statistics", "executes the netlist_statistics", {""})
 
 ### `handle_cli_call`
 
+If the command line interpreter detects that an option of a plugin is triggered, it executes the `handle_cli_call` function of every plugin in the order of its appearance in the call string.
+
+In our example, we do not need to check which option is active for the current call. If you specify multiple options, you might need to do that within `handle_cli_call`. If you have specified the parameters `foo` and `bar` that might look like the following:
+
+```cpp
+if (vm.is_option_set("--foo"))
+    handle_foo(netlist, vm.get_parameter("--foo"));
+if (vm.is_option_set("--bar"))
+    handle_bar(netlist);
+```
+You might have noticed that for `foo` we specified a parameter which is now sent to the handler function. `bar` in this example does not require a parameter.
