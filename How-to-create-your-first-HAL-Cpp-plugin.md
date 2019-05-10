@@ -224,7 +224,7 @@ Finally we print out all gate types with its corresponding number of occurences 
 To allow HAL to dynamically load the plugin we need to define a conventional factory. The primary purpose is to create a way to create plugins based on its interface type. Let us take a look at the factory header:
 
 ```cpp
-// include/factory_netlist_statistics.cpp
+// include/factory_netlist_statistics.h
 #ifndef __HAL_FACTORY_NETLIST_STATISTICS_H
 #define __HAL_FACTORY_NETLIST_STATISTICS_H
 
@@ -247,6 +247,7 @@ Beside the C-library entrypoint `EXPORT i_factory* get_factory();` the main meth
 This is the implementation:
 
 ```cpp
+// src/factory_netlist_statistics.cpp
 #include "factory_netlist_statistics.h"
 #include "plugin_netlist_statistics.h"
 
@@ -270,7 +271,7 @@ Usually, you can copy & paste the code for the factory and modify the names. For
 As HAL also brings a python shell for scripted analysis with it, you might want to expose your plugin to this environment. For this purpose, we use [pybind11](https://github.com/pybind/pybind11). The actual mapping is done in the `python/python_definitions.cpp` file.
 
 ```cpp
-\\ python/python_definitions.cpp
+// python/python_definitions.cpp
 #include "core/log.h"
 #include "core/utils.h"
 #include "netlist/gate.h"
