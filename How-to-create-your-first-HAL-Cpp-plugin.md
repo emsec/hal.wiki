@@ -155,16 +155,27 @@ std::string plugin_netlist_statistics::get_statistics(std::shared_ptr<netlist> n
     stream << "##########" << std::endl;
     for (const auto& it : type_cnt)
         stream << "[" << it.first << "] = " << it.second << std::endl;
-
+    stream << "##########" << std::endl;
     return stream.str();
 }
 ```
 
+### `get_cli_options`
+
 The plugin we implement here is named `netlist_statistics` in version 0.1 as you can see from the `get_name` and `get_version` methods. In the `get_cli_options()` method we need to return the supported interface types `i_cli`, and it's superclass `i_base`.
 
-The parameters to call this plugin from the command line are specified in `get_cli_options()`. Here we define the parameter by creating a `program_options` object and adding the option via `program_options.add`.  
+The parameters to call this plugin from the command line is specified in `get_cli_options()`. Here we define the parameter by creating a `program_options` object and adding the option via `program_options.add`.  
 
 ```cpp
 program_options description;
 description.add("--netlist_statistics", "executes the netlist_statistics");
 ```
+`program_options.add` in it's simpelest form just requires the option flag itself and a help string. You can also get some input from the commandline by requireing some command line parameters. For this you must call add as follows:
+
+```cpp
+program_options description;
+description.add("--netlist_statistics", "executes the netlist_statistics", {""});
+```
+
+### `handle_cli_call`
+
