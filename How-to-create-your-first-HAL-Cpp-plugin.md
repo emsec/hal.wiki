@@ -296,8 +296,6 @@ PYBIND11_MODULE(libnetlist_statistics, m)
     py::module m("libnetlist_statistics", "hal netlist_statistics python bindings");
 #endif    // ifdef PYBIND11_MODULE
 
-    py::implicitly_convertible<std::string, hal::path>();
-
     py::class_<plugin_netlist_statistics, std::shared_ptr<plugin_netlist_statistics>>(m, "netlist_statistics")
         .def(py::init<>())
         .def_property_readonly("name", &plugin_netlist_statistics::get_name)
@@ -366,4 +364,20 @@ if(PL_NETLIST_STATISTICS OR BUILD_ALL_PLUGINS)
     # Make sure the plugin is build while running e.g. 'make all'.
     add_dependencies(netlist_statistics ${CMAKE_PROJECT_NAME} ${PYTHON_BINDING_LIB})
 endif()
+```
+
+And that's it. Now you can call your plugin by for example:
+
+```bash
+hal -i examples/fsm.v --netlist_statistics
+```
+
+Alternatively, you can use it via the HAL python interpreter:
+
+```python
+>>> n = netlist_factory.load_netlist("examples/fsm.v", "verilog", "EXAMPLE_LIB")
+>>> from hal_plugins.libnetlist_statistics import netlist_statistics
+>>> stat = netlist_statistics()
+>>> stat.get_statistics(n)
+'1 : CLK_BUF_BUF_inst_inst (BUF)\n2 : CLK_BUF_inst_inst (BUF)\n3 : FSM_sequential_STATE_REG_0_i_2_inst (LUT6)\n4 : FSM_sequential_STATE_REG_0_i_3_inst (LUT6)\n5 : FSM_sequential_STATE_REG_1_i_2_inst (LUT6)\n6 : FSM_sequential_STATE_REG_1_i_3_inst (LUT6)\n7 : FSM_sequential_STATE_REG_reg_0_inst (FFR)\n8 : FSM_sequential_STATE_REG_reg_0_i_1_inst (MUX)\n9 : FSM_sequential_STATE_REG_reg_1_inst (FFR)\n10 : GND_inst (GND)\n11 : FSM_sequential_STATE_REG_reg_1_i_1_inst (MUX)\n12 : INPUT_BUF_0_inst_inst (BUF)\n13 : INPUT_BUF_1_inst_inst (BUF)\n14 : INPUT_BUF_2_inst_inst (BUF)\n15 : INPUT_BUF_3_inst_inst (BUF)\n16 : INPUT_BUF_4_inst_inst (BUF)\n17 : OUTPUT_BUF_0_inst_inst (BUF)\n18 : OUTPUT_BUF_0_inst_i_1_inst (LUT1)\n19 : OUTPUT_BUF_1_inst_inst (BUF)\n20 : OUTPUT_BUF_1_inst_i_1_inst (LUT2)\n21 : VCC_inst (VCC)\n##########\n[BUF] = 9\n[FFR] = 2\n[GND] = 1\n[LUT1] = 1\n[LUT2] = 1\n[LUT6] = 4\n[MUX] = 2\n[VCC] = 1\n##########\n'
 ```
