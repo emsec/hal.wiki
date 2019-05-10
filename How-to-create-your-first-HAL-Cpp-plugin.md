@@ -312,3 +312,43 @@ PYBIND11_MODULE(libnetlist_statistics, m)
 }
 ```
 Here we map the `plugin_netlist_statistics` C++ class to the `netlist_statistics` python class. For further information on how to define mappings see the [pybind11 documentation](https://pybind11.readthedocs.io/).
+
+## `CMakeLists.txt`
+
+To build this plugin using HAL we use the `CMakeLists.txt` from the main HAL project. As mentioned above you can also build the example plugin on a system with HAL installed. For this purpose, the `CMakeLists.txt` of our plugin file adds several directives we will not discuss in this tutorial. In the repository there are also all dependencies included that needs to be shipped with the plugin as we are not using the system libraries for it.
+
+```cmake
+# CMakeLists.txt
+...
+option(PL_NETLIST_STATISTICS "PL_NETLIST_STATISTICS" ON)
+if(PL_NETLIST_STATISTICS OR BUILD_ALL_PLUGINS)
+    include_directories(AFTER "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+
+    set(netlist_statistics_INC
+        ${CMAKE_CURRENT_SOURCE_DIR}/include/factory_netlist_statistics.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/include/plugin_netlist_statistics.h
+        )
+
+    set(netlist_statistics_SRC
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/factory_netlist_statistics.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/plugin_netlist_statistics.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/python/python_definitions.cpp
+        )
+
+    file(WRITE ${CMAKE_BINARY_DIR}/lib/hal_plugins/__init__.py "")
+
+    add_library(netlist_statistics SHARED ${netlist_statistics_SRC} ${netlist_statistics_INC})
+    if(APPLE AND CMAKE_HOST_APPLE)
+        set_target_properties(netlist_statistics PROPERTIES SUFFIX ".so")
+    endif(APPLE AND CMAKE_HOST_APPLE)
+    target_link_libraries(netlist_statistics ${PYTHON_LIBRARIES} pybind11::pybind11 ${LINK_LIBS})
+    install(TARGETS netlist_statistics LIBRARY DESTINATION ${PLUGIN_LIBRARY_INSTALL_DIRECTORY} PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE INCLUDES DESTINATION ${PLUGIN_INCLUDE_INSTALL_DIRECTORY})
+    install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/ DESTINATION ${PLUGIN_INCLUDE_INSTALL_DIRECTORY}/netlist_statistics/)
+    if(${CMAKE_BUILD_TYPE} STREQUAL "Debug")
+        add_sanitizers(netlist_statistics)
+    endif()
+
+    add_dependencies(netlist_statistics ${CMAKE_PROJECT_NAME} ${PYTHON_BINDING_LIB})
+endif()
+```
