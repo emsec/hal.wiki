@@ -366,6 +366,8 @@ if(PL_NETLIST_STATISTICS OR BUILD_ALL_PLUGINS)
 endif()
 ```
 
+## We are done
+
 And that's it. Now you can call your plugin by for example:
 
 ```bash
