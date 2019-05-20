@@ -1,8 +1,8 @@
-To use the full capacity of HAL we need to develop plugins our self. Although we can use scripts to use the HAL API sometimes the speed of C++ is necessary to achieve the desired performance. Here we show you how to develop plugins by implementing the example [hal-netlist-statistics](https://github.com/emsec/hal-netlist-statistics) plugin. Furthermore, we show how to include python bindings to the code.
+To use the full capabilities of HAL you can develop plugins yourself. Although we can use scripts to use the HAL API sometimes the speed of C++ is necessary to achieve the desired performance. Here we show you how to develop plugins by implementing the example [hal-netlist-statistics](https://github.com/emsec/hal-netlist-statistics) plugin. Furthermore, we show how to include python bindings to the code.
 
 ## The Netlist Statistics Plugin
 
-The plugin we will now implement counts all gate types that are available within a netlist. Our goal is to get the following output for the [fsm.v](https://github.com/emsec/hal/examples/fsm.v) file:
+The plugin we will count all gate types that within a netlist. Our goal is to get the following output for the [fsm.v](https://github.com/emsec/hal/examples/fsm.v) file:
 ```
 [BUF] = 9
 [FFR] = 2
@@ -16,7 +16,14 @@ The plugin we will now implement counts all gate types that are available within
 
 Here you can see that the netlist contains 9 `BUF` gates, 4 `LUT6` gates and 1 `LUT2` gate beside other elements.
 
-To implement this, we need a `factory_netlist_statistics` and `plugin_netlist_statistics` class, the file for the `python_definitions` and the `CMakeLists.txt` file containing the build information. Here are the needed files we need to implement the plugin.
+### Quick Start
+In order to set-up a new plugin `cd` to you development directory and run `<pathToHAL>/tools/new_plugin.py <name>`.
+This will create all required directories and files to directly start implementing your new plugin.
+
+For our netlist statistics plugin, we will extend the base plugin (which can only be used from code) to a cli plugin that offers command-line options and implement the functionalities.
+
+### Manual Start
+Of course, we can create all necessary files ourselves: we need a `factory_netlist_statistics` and `plugin_netlist_statistics` class, the file for the `python_definitions` and the `CMakeLists.txt` file containing the build information. Here are the needed files we need to implement the plugin.
 
 ```
 .
