@@ -23,13 +23,13 @@ To allow for LUTs within FPGA netlists, a `lut` group statement can been added t
         }
     }
 
-An example gate instance taken from a VHDL Netlist is given below:
+An example gate instance taken from a Verilog Netlist is given below:
 
     LUT2 #(.INIT(3'h6)) 
-    OUTPUT_BUF_1_inst_i_1_inst(
-        .\I0 (STATE_REG_1 ),
-        .\I1 (STATE_REG_0 ),
-        .\O (OUTPUT_BUF_1 )
+    inst_name (
+        .\I0 (in0),
+        .\I1 (in1),
+        .\O (out)
     );
 
 Similarly, for flip-flops the two simple attribute statements `data_category` and `data_identifier` have been added within the existing `ff` group statement. This enables HAL to deal with a user defined initialization value, which can for example be specified within the generics of an HDL instance. Such a value is commonly used to specify the initial state of a flip-flop upon startup of an FPGA. 
