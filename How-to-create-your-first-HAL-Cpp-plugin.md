@@ -22,30 +22,16 @@ This will create all required directories and files to directly start implementi
 
 For our netlist statistics plugin, we will extend the base plugin (which can only be used from code) to a cli plugin that offers command-line options and implement the functionalities.
 
-### Manual Start
-Of course, we can create all necessary files ourselves: we need a `factory_netlist_statistics` and `plugin_netlist_statistics` class, the file for the `python_definitions` and the `CMakeLists.txt` file containing the build information. Here are the needed files we need to implement the plugin.
-
+The script will generate the following files for you:
 ```
 .
 ├── CMakeLists.txt
 ├── include
-│   ├── factory_netlist_statistics.h
 │   └── plugin_netlist_statistics.h
 ├── python
 │   └── python_definitions.cpp
 └── src
-    ├── factory_netlist_statistics.cpp
     └── plugin_netlist_statistics.cpp
-```
-
-You can create the directory structure as follows:
-
-```bash
-mkdir hal-netlist-statistics
-cd hal-netlist-statistics
-mkdir src
-mkdir include
-mkdir python
 ```
 
 So let's start with adding content to these files.
