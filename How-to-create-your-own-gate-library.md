@@ -1,7 +1,7 @@
 Providing a gate library is necessary to correctly parse HDL netlists into HAL. Since the HDL format does not specify which ports of gates are inputs or outputs, this information has to be provided by a gate library. Additionally, a gate library can specify the Boolean functions implemented by the gates of the library. Special input pins such as clock, enable, set, and reset can also be dealt with accordingly.
 
 # Creating a Gate Library
-For the moment, only a single format for gate libraries is supported by HAL. However, due to the modularity of HAL, adding a parser for a different library format is rather straightforward.
+For the moment, only a single format for gate libraries is supported by HAL. However, due to the modularity of HAL, adding a parser for a different library format is rather straightforward. In general, gate libraries should be placed within the `plugins/gate_libraries/definitions`. They will automatically be loaded when building HAL.
 
 ## Liberty Gate Library
 A gate library can be defined using a liberty file, the standard file format for gate libraries. In addition to the existing standard, we added a few new statements to also facilitate for FPGA libraries.
