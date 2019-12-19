@@ -23,4 +23,4 @@ To allow for LUTs within FPGA netlists, a `lut` group statement can been added t
         }
     }
 
-Similarly, for flip-flops the two simple attribute statements `data_category` and `data_identifier` have been added to enable the user to specify an initialization value that is loaded into the flip-flop upon startup of an FPGA. 
+Similarly, for flip-flops the two simple attribute statements `data_category` and `data_identifier` have been added within the existing `ff` group statement. This enables HAL to deal with a user defined initialization value, which can for example be specified within the generics of an HDL instance. Such a value is commonly used to specify the initial state of a flip-flop upon startup of an FPGA. 
