@@ -155,7 +155,7 @@ std::string plugin_netlist_statistics::get_statistics(std::shared_ptr<netlist> n
 ```
 ### `get_plugin_instance`
 
-This function allows hal to dynamically load the plugin. Here you just need to return an instance of your main plugin object.
+This function allows hal to load the plugin dynamically. Here you need to return an instance of your main plugin object.
 
 ### `get_cli_options`
 
@@ -264,7 +264,7 @@ Here we map the `plugin_netlist_statistics` C++ class to the `netlist_statistics
 
 ## `CMakeLists.txt`
 
-To build this plugin using HAL we use the `CMakeLists.txt` from the main HAL project. As mentioned above you can also build the example plugin on a system with HAL installed. For this purpose, the `CMakeLists.txt` of our plugin file adds several directives we will not discuss in this tutorial.
+To build this plugin using HAL, we use the `CMakeLists.txt` from the main HAL project. As mentioned above, you can also build the example plugin on a system with HAL installed. For this purpose, the `CMakeLists.txt` of our plugin file adds several directives we will not discuss in this tutorial.
 
 ```cmake
 # CMakeLists.txt
