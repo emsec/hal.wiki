@@ -21,5 +21,3 @@ Gates can be added to a module by calling `assign_gate` and removed by using `re
     g.remove_gate(gates[0])                                                 # remove gate with ID 1 from module
 
 **TODO:** get_input_nets, get_output_nets, get_internal_nets, get_gate_by_id
-
-**TODO:** add reference to Python Doc
