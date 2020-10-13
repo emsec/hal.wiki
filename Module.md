@@ -8,23 +8,23 @@ TODO: widget and context menus, coloring
 # Code
 A module can be created by calling `create_module` on the current netlist. When creating a new module, the user always needs to specify its parent module. In the example below, we simply use the "top_module" as a parent module. The ID cannot be changed by the user and may only be read by calling the `get_id` function from C++ or Python. Read and write access to the name is provided by the `get_name` and `set_name` functions respectively. Similarly, the module's type can be accessed using `get_type` and `set_type`. Some example Python code is given below:
 
-    m = netlist.create_module("example_grouping", netlist.get_top_module())   # create a new module within the top module
-    print(m.get_name())                                                       # print the name of the module
-    print(m.get_type())                                                       # print the type of the module
-    print(m.get_id())                                                         # print the ID of the module
+    m = netlist.create_module("example_module", netlist.get_top_module())   # create a new module within the top module
+    print(m.get_name())                                                     # print the name of the module
+    print(m.get_type())                                                     # print the type of the module
+    print(m.get_id())                                                       # print the ID of the module
 
-**TODO** To retrieve a grouping from the netlist that corresponds to a known ID, the `get_grouping_by_id` command can be executed on the netlist. Furthermore, a grouping may be deleted using `delete_grouping` as shown below:
+To retrieve a module from the netlist that corresponds to a known ID, the `get_module_by_id` command can be executed on the netlist. Furthermore, a module may be deleted using `delete_module` as shown below. When deleting a module, all gates assigned to that module are handed over to its parent module.
 
-    g = netlist.get_grouping_by_id(3)                 # get the grouping with ID 3 from the netlist
-    netlist.delete_grouping(g)                        # delete the grouping
+    g = netlist.get_module_by_id(3)                                        # get the module with ID 3 from the netlist
+    netlist.delete_module(g)                                               # delete the module
 
-Elements can be added to a grouping by calling `assign_gate`, `assign_net`, or `assign_module` and removed by using `remove_gate`, `remove_net`, or `remove_module`. Furthermore, the user can check whether an element is part of a grouping by resorting to `contains_gate`, `contains_net`, and `contains_module`. Finally, a list of contained elements is returned by the functions `get_gates`, `get_nets`, and `get_modules`. All these functions also exist in a variant that takes or returns the ID of the respective element(s) instead of the object itself. A short example is given below:
+Gates can be added to a module by calling `assign_gate` and removed by using `remove_gate`. Furthermore, the user can check whether a gate or module is part of a module by resorting to `contains_gate` and `contains_module`. Finally, a list of contained gates and submodules is returned by the functions `get_gates` and `get_submodules`. A short example is given below:
 
-    g = netlist.create_grouping("example_grouping")   # create a new grouping
-    g.assign_gate(netlist.get_gate_by_id(1))          # assign gate with ID 1 to grouping
-    g.assign_module(netlist.get_module_by_id(2))      # assign module with ID 2 to grouping
-    g.contains_gate(nitlist.get_gate_by_id(4))        # return 'false'
-    gates = g.get_gates()                             # return a list containing only the gate with ID 1
-    g.remove_gate(gates[0])                           # remove gate with ID 1 from grouping
+    m = netlist.create_module("example_module", netlist.get_top_module())   # create a new module within the top module
+    m.assign_gate(netlist.get_gate_by_id(1))                                # assign gate with ID 1 to module
+    m.contains_gate(netlist.get_gate_by_id(4))                              # return 'false'
+    gates = m.get_gates()                                                   # return a list containing only the gate with ID 1
+    g.remove_gate(gates[0])                                                 # remove gate with ID 1 from module
 
+TODO: get_input_nets, get_output_nets, get_internal_nets, get_gate_by_id
 TODO: add reference to Python Doc
