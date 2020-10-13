@@ -19,7 +19,7 @@
     * [Python Console Widget](Python-Console-Widget) (TODO) -
   
 * Advanced Functionalities
-  * [Plugins](Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
+  * [Plugins](Plugins) (TODO) - The set of plugins that come with the off-the-shelf variant of HAL.
     * [Netlist Simulator](Netlist-Simulator) (TODO) - A simulator that is capable of simulating selected parts of the netlist.
     * [Graph Algorithms](Graph-Algorithms) (TODO) - A bridge that facilitates the execution of [igraph](https://igraph.org)-algorithms on the netlist.
     * [Dataflow Analysis](Dataflow-Analysis) (TODO) - A tool used to automatically analyze the flow of data through the netlist.
