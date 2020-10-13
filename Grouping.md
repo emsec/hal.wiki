@@ -22,8 +22,10 @@ Elements can be added to a grouping by calling `assign_gate`, `assign_net`, or `
     g = netlist.create_grouping("example_grouping")   # create a new grouping
     g.assign_gate(netlist.get_gate_by_id(1))          # assign gate with ID 1 to grouping
     g.assign_module(netlist.get_module_by_id(2))      # assign module with ID 2 to grouping
-    g.contains_gate(nitlist.get_gate_by_id(4))        # return 'false'
+    g.contains_gate(netlist.get_gate_by_id(4))        # return 'false'
     gates = g.get_gates()                             # return a list containing only the gate with ID 1
     g.remove_gate(gates[0])                           # remove gate with ID 1 from grouping
+
+Each gate, net, and module always known what grouping it resides in. Hence, by calling `get_grouping` on one of these elements, one retrieves the containing grouping. If an element is not part of a grouping, this will simply return `None`.
 
 TODO: add reference to Python Doc
