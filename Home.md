@@ -8,6 +8,14 @@
     * [Module](Module) - 
     * [Grouping](Grouping) - 
   * [GUI](GUI)
+    * [Graph View](Graph-View)
+    * [Modules Widget](Module-Widget)
+    * [View Manager Widget](View-Manager-Widget)
+    * [Groupings Widget](Groupings-Widget)
+    * [Selection Details Widget](Selection-Details-Widget)
+    * [Log Widget](Log-Widget)
+    * [Python Editor Widget](Python-Editor-Widget)
+    * [Python Console Widget](Python-Console-Widget)
   
 * Advanced
   * [How to create your first HAL C++ plugin?](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
