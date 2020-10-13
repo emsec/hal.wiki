@@ -3,7 +3,7 @@ A **module** is a functional unit comprising [gates](Gate) and their connected [
 # GUI
 Within the [GUI](GUI), modules can be managed using the [Modules Widget](Modules-Widget). The user can create, manipulate, and remove modules from within the GUI using either GUI functionalities or the provided Python bindings.
 
-*TODO:* widget and context menus, coloring
+**TODO:** widget and context menus, coloring
 
 # Code
 A module can be created by calling `create_module` on the current netlist. When creating a new module, the user always needs to specify its parent module. In the example below, we simply use the "top_module" as a parent module. The ID cannot be changed by the user and may only be read by calling the `get_id` function from C++ or Python. Read and write access to the name is provided by the `get_name` and `set_name` functions respectively. Similarly, the module's type can be accessed using `get_type` and `set_type`. Some example Python code is given below:
@@ -26,5 +26,6 @@ Gates can be added to a module by calling `assign_gate` and removed by using `re
     gates = m.get_gates()                                                   # return a list containing only the gate with ID 1
     g.remove_gate(gates[0])                                                 # remove gate with ID 1 from module
 
-*TODO:* get_input_nets, get_output_nets, get_internal_nets, get_gate_by_id
-*TODO:* add reference to Python Doc
+**TODO:** get_input_nets, get_output_nets, get_internal_nets, get_gate_by_id
+
+**TODO:** add reference to Python Doc
