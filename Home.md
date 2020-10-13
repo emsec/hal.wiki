@@ -1,13 +1,13 @@
 * [Getting Started](Getting-Started) (TODO) - An introduction to the basic functionality of HAL.
-  * [Starting HAL](Starting-HAL) (TODO) - Overview of the command line options available at startup.
+  * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
   * [Netlist](Netlist) (TODO) -
-    * [Gate](Gate) (TODO) -
-      * [Gate Type](Gate-Type) (TODO) -
-      * [Boolean Function](Boolean-Function) (TODO) - Introduction to the Boolean functions used within gates.
-    * [Net](Net) (TODO) - 
-    * [Module](Module) (TODO) - A functional unit of gates fulfilling a dedicated purpose.
-    * [Grouping](Grouping) - An easy way to group gates, nets, and modules.
-  * [GUI](GUI) (TODO) -
+    * [Gate](Gate) (TODO) - Represent the function or sequential building blocks of a netlist.
+      * [Gate Type](Gate-Type) (TODO) - Specify details of the underlying type of a gate.
+      * [Boolean Function](Boolean-Function) (TODO) - Specify the function that a gate is fulfilling.
+    * [Net](Net) (TODO) - Serve as connections between gates within the netlist.
+    * [Module](Module) (TODO) - Represent a functional unit of gates fulfilling a dedicated purpose.
+    * [Grouping](Grouping) - Provide an easy way to group gates, nets, and modules.
+  * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
     * [Graph View](Graph-View) (TODO) -
     * [Modules Widget](Module-Widget) (TODO) -
     * [View Manager Widget](View-Manager-Widget) (TODO) -
