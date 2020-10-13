@@ -4,9 +4,9 @@
     * [Gate](Gate) (TODO) -
       * [Gate Type](Gate-Type) (TODO) -
       * [Boolean Function](Boolean-Function) (TODO) - Introduction to the Boolean functions used within gates.
-    * [Net](Net) (TODO) -
-    * [Module](Module) (TODO) -
-    * [Grouping](Grouping) (TODO) -
+    * [Net](Net) (TODO) - 
+    * [Module](Module) (TODO) - A functional unit of gates fulfilling a dedicated purpose.
+    * [Grouping](Grouping) (TODO) - An easy way to group gates, nets, and modules.
   * [GUI](GUI) (TODO) -
     * [Graph View](Graph-View) (TODO) -
     * [Modules Widget](Module-Widget) (TODO) -
@@ -17,6 +17,7 @@
     * [Python Editor Widget](Python-Editor-Widget) (TODO) -
     * [Python Console Widget](Python-Console-Widget) (TODO) -
   
-* Advanced
-  * [How to create your first HAL C++ plugin?](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
-  * [How to create your own gate library?](How-to-create-your-own-gate-library) (outdated)
+* Advanced Functionalities
+  * [Plugin System](Plugin-System)
+    * [How to create your first HAL C++ plugin?](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
+    * [How to create your own gate library?](How-to-create-your-own-gate-library) (outdated)
