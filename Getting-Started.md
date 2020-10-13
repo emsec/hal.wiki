@@ -1,3 +1,2 @@
-TODO
-
-[Boolean Functions](Boolean-Functions)
+* [Starting HAL](Starting-HAL)
+* [Boolean Functions](Boolean-Functions)
