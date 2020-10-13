@@ -1,9 +1,9 @@
 A **grouping** is a loose collection of [gates](Gate), [nets](Net), and [modules](Module). The elements within a grouping do not need to stand in any kind of relationship to each other and do not have to be connected. In contrast to modules, groupings do not allow for any kind of hierarchization and each element of the [netlist](Netlist) can be in at most one grouping at the same time. Each grouping comes with a unique ID and a name.
 
+# GUI
 Within the [GUI](GUI), groupings can be managed using the [Groupings Widget](Groupings-Widget). The user can create, manipulate, and remove groupings from within the GUI using either GUI functionalities or the provided Python bindings.
 
-# GUI
-TODO: widmet and context menus, coloring
+TODO: widget and context menus, coloring
 
 # Code
 A grouping can be created by calling `create_grouping` on the current netlist. The ID cannot be changed by the user and may only be read by calling the `get_id` function from C++ or Python. Read and write access to the name is provided by the `get_name` and `set_name` functions respectively. Some example Python code is given below:
