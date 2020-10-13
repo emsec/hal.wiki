@@ -9,10 +9,12 @@ A grouping can be created by calling `create_grouping` on the current netlist. T
 
 Some example Python code is given below:
 
-    g = netlist.create_grouping("example_grouping")
-    g.get_name()
-    g.get_id()
+    g = netlist.create_grouping("example_grouping")   # create a new grouping going by the name "example_grouping"
+    print(g.get_name())                               # print the name of the grouping
+    print(g.get_id())                                 # print the ID of the grouping
 
 To retrieve a grouping from the netlist that corresponds to a known ID, the `get_grouping_by_id` command can be executed on the netlist. Furthermore, a grouping may be deleted using `delete_grouping`.
 
-    g.
+    g = netlist.get_grouping_by_id(3)                 # get the grouping with ID 3 from the netlist
+    netlist.delete_grouping(g)                        # delete the grouping
+
