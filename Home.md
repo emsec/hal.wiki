@@ -3,7 +3,7 @@
   * [Netlist](Netlist) - 
     * [Gate](Gate) - 
       * [Gate Type](Gate-Type) -
-      * [Boolean Functions](Boolean-Functions) - Introduction to the Boolean functions used within gates.
+      * [Boolean Function](Boolean-Function) - Introduction to the Boolean functions used within gates.
     * [Net](Net) - 
     * [Module](Module) - 
     * [Grouping](Grouping) - 
