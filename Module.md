@@ -9,8 +9,8 @@ A module can be created by calling `create_module` on the current netlist. When 
 
 To retrieve a module from the netlist that corresponds to a known ID, the `get_module_by_id` command can be executed on the netlist. Furthermore, a module may be deleted using `delete_module` as shown below. When deleting a module, all gates assigned to that module are handed over to its parent module.
 
-    g = netlist.get_module_by_id(3)                                        # get the module with ID 3 from the netlist
-    netlist.delete_module(g)                                               # delete the module
+    g = netlist.get_module_by_id(3)                                         # get the module with ID 3 from the netlist
+    netlist.delete_module(g)                                                # delete the module
 
 Gates can be added to a module by calling `assign_gate` and removed by using `remove_gate`. Furthermore, the user can check whether a gate or module is part of a module by resorting to `contains_gate` and `contains_module`. Finally, a list of contained gates and submodules is returned by the functions `get_gates` and `get_submodules`. A short example is given below:
 
