@@ -1,3 +1,3 @@
 TODO
 
-[Boolean Functions]
+[Boolean Functions](Boolean-Functions)
