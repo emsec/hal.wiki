@@ -22,4 +22,5 @@ Elements can be added to a grouping by calling `assign_gate`, `assign_net`, or `
 
 Each gate, net, and module always known what grouping it resides in. Hence, by calling `get_grouping` on one of these elements, one retrieves the containing grouping. If an element is not part of a grouping, this will simply return `None`.
 
-TODO: add reference to Python Doc
+    gate = netlist.get_gate_by_id(1)                  # get the gate with ID 1
+    g = gate.get_grouping()                           # get the grouping of that gate
