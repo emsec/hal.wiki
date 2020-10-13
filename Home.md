@@ -6,7 +6,7 @@
       * [Boolean Function](Boolean-Function) (TODO) - Introduction to the Boolean functions used within gates.
     * [Net](Net) (TODO) - 
     * [Module](Module) (TODO) - A functional unit of gates fulfilling a dedicated purpose.
-    * [Grouping](Grouping) (TODO) - An easy way to group gates, nets, and modules.
+    * [Grouping](Grouping) - An easy way to group gates, nets, and modules.
   * [GUI](GUI) (TODO) -
     * [Graph View](Graph-View) (TODO) -
     * [Modules Widget](Module-Widget) (TODO) -
