@@ -1,6 +1,7 @@
 * [Getting Started](Getting-Started) (TODO) - An introduction to the basic functionality of HAL.
   * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
   * [Netlist](Netlist) (TODO) -
+    * [Data Container](Data-Container) (TODO) - A general structure to hold arbitrary data.
     * [Gate](Gate) (TODO) - Represent the function or sequential building blocks of a netlist.
       * [Gate Type](Gate-Type) (TODO) - Specify details of the underlying type of a gate.
       * [Boolean Function](Boolean-Function) - Specify the function that a gate is fulfilling.
