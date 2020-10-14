@@ -12,7 +12,7 @@ The reverse engineer may also create new Boolean functions by constructing them 
 
     func = hal_py.BooleanFunction.from_string("(A & B) + C").  # constructs a Boolean function object from string
 
-In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets ("(", ")") when being parsed from a string. If any of the variables used within the function contains brackets, it is required to additionally specify the variable names of the function as follows:
+In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets (`"("`, `")"`) when being parsed from a string. If any of the variables used within the function contains brackets, it is required to additionally specify the variable names of the function as follows:
 
     func = hal_py.BooleanFunction.from_string("A(1) & A(2)", ["A(1)", "A(2)"])
 
