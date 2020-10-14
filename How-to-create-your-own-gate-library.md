@@ -1,10 +1,10 @@
 Providing a gate library is necessary to correctly parse HDL netlists into HAL. Since the HDL format does not specify which ports of gates are inputs or outputs, this information has to be provided by a gate library. Additionally, a gate library can specify the Boolean functions implemented by the gates of the library. Special input pins such as clock, enable, set, and reset can also be dealt with accordingly.
 
 # Creating a Gate Library
-For the moment, only a single format for gate libraries is supported by HAL. However, due to the modularity of HAL, adding a parser for a different library format is rather straightforward. In general, gate libraries should be placed within the `plugins/gate_libraries/definitions`. They will automatically be loaded when building HAL.
+For the moment, only a single format for gate libraries is supported by HAL. However, due to the modularity of HAL, [adding a parser](Writing-Gate-Library_parser) for a different library format is rather straightforward. In general, gate libraries should be placed within the `plugins/gate_libraries/definitions` folder. They will automatically be loaded when building HAL.
 
 ## Liberty Gate Library
-A gate library can be defined using a liberty file, the standard file format for gate libraries. In addition to the existing standard, we added a few new statements to also facilitate for FPGA libraries.
+A gate library can be defined using a liberty file, the standard file format for standard cell libraries. In addition to the existing standard, we added a few new statements to also facilitate FPGA libraries.
 
 ### Additional liberty group statements
 To allow for LUTs within FPGA netlists, a `lut` group statement can been added to the `cell` statement. This statement works quite similar to the `ff` statement. It allows for a function name to be specified within the `()` braces of the `lut` statement. The name can then be used in place of the function of an output pin to make the function of the pin being defined by the configuration string of the LUT. Within the `lut` group statement, three attributes concerning the configuration string of a LUT can be configured. While `data_category` and `data_identifier` handle the location in which the configuration string is stored, the `bit_order` specifies the order of the configuration string. An example for a LUT2, which specifies its configuration string in the generics of the respective HDL instance using the identifier `INIT`, is given in the following:
