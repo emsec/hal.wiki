@@ -39,3 +39,9 @@ Evaluation of a Boolean function can be done using the `evaluate` function. It t
     func = hal_py.BooleanFunction.from_string("A & B")                                                       # create Boolean function
     res = func.evaluate({"A" : hal_py.BooleanFunction.Value.ONE, "B" : hal_py.BooleanFunction.Value.ZERO})   # return hal_py.BooleanFunction.Value.ZERO
     const_one = func.is_constant_one()                                                                       # return false
+
+Finally, `get_truth_table` may be used to generate the truth table outputs of a Boolean function. If provided with a list of variables, the truth table is generated using the variable order of that list for the inputs. Otherwise, the variables are ordered alphabetically. 
+
+    func = hal_py.BooleanFunction.from_string("(A + B) & C")   # create Boolean function
+    tt_alph = func.get_truth_table()                           # get truth table outputs for input order A, B, C
+    tt_cust = func.get_truth_table(["A", "C", "B"])            # get truth table outputs for input order A, C, B
