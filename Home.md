@@ -31,8 +31,7 @@
     * [Writing a C++ Plugin](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
     * [Writing a Netlist Parser](Writing-Netlist-Parser) (TODO)
     * [Writing a Gate Library Parser](Writing-Gate-Library-Parser) (TODO)
-  * [Gate Libraries](Gate-Libraries) (TODO)
-    * [How to create your own gate library?](How-to-create-your-own-gate-library) (outdated)
+    * [Writing a Gate Library](How-to-create-your-own-gate-library) (outdated)
 
 * [Contributing](Contributing) (TODO)
   * [Coding Guidelines](Coding-Guidelines) (TODO)
