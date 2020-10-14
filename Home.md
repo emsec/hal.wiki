@@ -2,12 +2,12 @@
   * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
   * [Netlist](Netlist) (TODO) -
     * [Data Container](Data-Container) - A general structure to hold arbitrary data.
-    * [Gate](Gate) (TODO) - Represent the function or sequential building blocks of a netlist.
-      * [Gate Type](Gate-Type) (TODO) - Specify details of the underlying type of a gate.
-      * [Boolean Function](Boolean-Function) - Specify the function that a gate is fulfilling.
-    * [Net](Net) - Serve as connections between gates within the netlist.
-    * [Module](Module) - Represent a functional unit of gates fulfilling a dedicated purpose.
-    * [Grouping](Grouping) - Provide an easy way to group gates, nets, and modules.
+    * [Gate](Gate) (TODO) - Represents the functional or sequential building blocks of a netlist.
+      * [Gate Type](Gate-Type) (TODO) - Specifies details of the underlying type of a gate.
+      * [Boolean Function](Boolean-Function) - Specifies the function that a gate is fulfilling.
+    * [Net](Net) - Serves as a connection between gates within the netlist.
+    * [Module](Module) - Represents a functional unit of gates fulfilling a dedicated purpose.
+    * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
     * [Endpoint](Endpoint) - The point where a net connects to a gate.
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
     * [Graph View](Graph-View) (TODO) -
