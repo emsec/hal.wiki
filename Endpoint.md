@@ -9,3 +9,4 @@ Access to the gate, pin, and net are provided by `get_gate`, `get_pin`, and `get
     print(e.get_net().get_name())    # print the name of the connected net
     e.is_source_pin()                # return True
 
+New endpoints can only be created by assigning new sources and destinations to nets.
