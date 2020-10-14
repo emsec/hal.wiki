@@ -6,7 +6,7 @@
       * [Gate Type](Gate-Type) (TODO) - Specify details of the underlying type of a gate.
       * [Boolean Function](Boolean-Function) - Specify the function that a gate is fulfilling.
     * [Net](Net) (TODO) - Serve as connections between gates within the netlist.
-    * [Module](Module) (TODO) - Represent a functional unit of gates fulfilling a dedicated purpose.
+    * [Module](Module) - Represent a functional unit of gates fulfilling a dedicated purpose.
     * [Grouping](Grouping) - Provide an easy way to group gates, nets, and modules.
     * [Endpoint](Endpoint) (TODO) - 
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
