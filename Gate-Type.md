@@ -33,7 +33,19 @@ A gate type should feature one [Boolean function](Boolean-Function) for each of 
 
 # LUT Gate Type
 
-INIT string logic
+It lies within the nature of LUTs that their implemented function varies depending on an initialization string provided to each LUT at device configuration. Thus, gates of a LUT gate type do not necessarily need to implement the same function. Within HAL, a LUT gate type can be created using the constructor `GateTypeLut` by providing a name for the gate type. The base type of the gate type is automatically set to `lut` in that case. 
+
+In addition to the functions described above, these special gate types need to implement some logic to deal with initialization strings that are read from the netlist file during parsing. At least for Xilinx devices, the initialization of a LUT usually ends up in the generics of the respective gate instance. Thus, we expect such data to be stored within the [data container](Data-Container) functionality inherited by each gate. The functions `set_config_data_category` and `set_config_data_identifier` may then be used to set up the search path within the data container. HAL will then look for the data entry specified by the tuple `(config_data_category, config_data_identifier)` to load the bitstream from the respective value. Using 'set_config_data_ascending_order' HAL can be told to interpret the initialization string in ascending or descending order. Corresponding `get`functions are provided as well and are used internally by HAL. For the Xilinx UNISIM gate library, the respective configuration looks as follows:
+
+    gt_lut = GateTypeLut("example_lut_type")       # create an empty LUT gate type
+    gt_lut.set_config_data_category("generic")     # set data category to "generic"
+    gt_lut.set_config_data_identifier("INIT")      # set data identifier to "INIT"
+    gt_lut.set_config_data_ascending_order(True)   # set ascending order
+
+To tell an output pin to generate its Boolean function from the initialization string during netlist parsing, simply add it to the set of respective outputs pins by calling 'add_output_from_init_string_pin'.
+
+    gt_lut.add_output_pin("O")
+    gt_lut.add_output_from_init_string_pin("O")
 
 # Sequential Gate Type
 
