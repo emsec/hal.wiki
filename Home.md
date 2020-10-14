@@ -26,6 +26,7 @@
     * [Dataflow Analysis](Dataflow-Analysis) (TODO) - A tool used to automatically analyze the flow of data through the netlist.
   * [Custom Plugins](Custom-Plugins)
     * [How to create your first HAL C++ plugin?](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
+  * [Gate Libraries](Gate-Libraries)
     * [How to create your own gate library?](How-to-create-your-own-gate-library) (outdated)
 
 * [Contributing](Contributing) (TODO)
