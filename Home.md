@@ -3,7 +3,7 @@
   * [Netlist](Netlist) (TODO) -
     * [Gate](Gate) (TODO) - Represent the function or sequential building blocks of a netlist.
       * [Gate Type](Gate-Type) (TODO) - Specify details of the underlying type of a gate.
-      * [Boolean Function](Boolean-Function) (TODO) - Specify the function that a gate is fulfilling.
+      * [Boolean Function](Boolean-Function) - Specify the function that a gate is fulfilling.
     * [Net](Net) (TODO) - Serve as connections between gates within the netlist.
     * [Endpoint](Endpoint) (TODO) - 
     * [Module](Module) (TODO) - Represent a functional unit of gates fulfilling a dedicated purpose.
