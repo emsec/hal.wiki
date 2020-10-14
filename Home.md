@@ -1,4 +1,5 @@
 * Getting Started
+  * [Installing HAL](Installing-HAL) (TODO) - 
   * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
   * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
