@@ -19,3 +19,10 @@ Each net keeps track of its source (gate output) and destination (gate input) en
     net.add_destination(gate, "A")            # add pin "A" of gate with ID 3 as destination of net
     dest = net.get_destinations()[0]          # get first (and in this case only) destination
     net.remove_destination(dest)              # remove the destination again
+
+All nets that have no source and no destination should be marked as global input or output nets. This can be done using `mark_global_input_net` and `mark_global_output_net` and can be reversed using `unmark_global_input_net` and `unmark_global_output_net`. the current status of a net in that regard can be checked using `is_global_input_net` and `is_global_output_net`.
+
+    net = netlist.get_net_by_id(3)   # get net with ID 3
+    net.mark_global_input_net()      # mark net as global input net
+    net.is_global_input_net()        # return True
+    net.unmark_global_input_net()    # unmark net
