@@ -22,8 +22,14 @@ So called *pin groups* are used to facilitate multi-bit pins. Before being able 
     gt.add_input_pin("A(1)")                                   # add an input pin called "A(1)"
     gt.assign_input_pin_group("A", {0 : "A(0)", 1 : "A(1)"})   # assign both pins to a pin group with name "A"
 
+A gate type should feature one [Boolean function](Boolean-Function) for each of its output pins to describe the output's value as a function of its inputs. A Boolean function may be added using `add_boolean_function` by providing a name for the function and the Boolean function itself. The variables of the Boolean function should correspond to the names of the input pins of the gate. To get all Boolean function of a gate type, `get_boolean_functions` should be used.
 
-boolean_function
+    gt = hal_py.GateType("AND_2_1")                    # create new gate type for a 2-bit AND
+    gt.add_input_pin("A")                              # create input pin "A"
+    gt.add_input_pin("B")                              # create input pin "B"
+    gt.add_output_pin("O")                             # create output pin "O"
+    bf = hal_py.BooleanFunction.from_string("A & B")   # create a new Boolean function representing an AND
+    gt.add_boolean_function("O", bf)                   # add the Boolean function named after the output pin
 
 # LUT Gate Type
 
