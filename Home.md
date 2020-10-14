@@ -35,5 +35,5 @@
     * [Writing a Gate Library Parser](Writing-Gate-Library-Parser) (TODO)
     * [Creating a custom Gate Library](Creating-a-custom-Gate-Library) - How to create a gate library file that can be read by HAL.
 
-* [Contributing](Contributing) (TODO)
+* Contributing (TODO)
   * [Coding Guidelines](Coding-Guidelines) (TODO)
