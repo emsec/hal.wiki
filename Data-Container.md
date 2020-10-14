@@ -1,4 +1,4 @@
-The **data container** is used as a base class for [gates](Gate), [nets](Net), and [modules](Module) and provides a basic functionality to store any arbitrary data with those [netlist](Netlist) components. Hence, all functions presented below are available for gates, nets, and modules.
+The **data container** is used as a base class for [gates](Gate), [nets](Net), and [modules](Module) and provides a basic functionality to store any arbitrary data along with those [netlist](Netlist) components. Hence, all functions presented below are available for gates, nets, and modules.
 
 Each data entry is composed of a *data category*, a *data key*, the *data type*, and the *data value* itself. The data category is, for example, used to distinguish between data parsed from generics and attributes within an HDL file and is rather irrelevant for the user. A data key uniquely addresses a data entry within its category. Hence, a key may be used once within each category. The data type specifies whether the entry contains an integer number, a float, a string, or something else. The data value finally gives the actual value of the data entry.
 
