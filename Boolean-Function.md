@@ -1,4 +1,4 @@
-**Boolean functions** are used to represent the functionality of a [gate](Gate) within the [netlist](Netlist). HAL enables the reverse engineer to operate upon these functions by providing a set of functions to extend, optimize, and evaluate them. In general, they consist of a set of variables that are connected using Boolean operators.
+**Boolean functions** are used to represent the functionality of each [gate](Gate) within the [netlist](Netlist). HAL enables the reverse engineer to operate upon these functions by providing a set of functions to extend, optimize, and evaluate them. In general, they consist of a set of variables that are connected using Boolean operators.
 
 If available, the user can retrieve the Boolean functions of a gate by using `get_boolean_function` and `get_boolean_functions` respectively. While the first command requires the name of the desired Boolean function as input, the latter simply returns a list of all available Boolean functions.
 
