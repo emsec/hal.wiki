@@ -8,7 +8,7 @@
     * [Net](Net) (TODO) - Serve as connections between gates within the netlist.
     * [Module](Module) - Represent a functional unit of gates fulfilling a dedicated purpose.
     * [Grouping](Grouping) - Provide an easy way to group gates, nets, and modules.
-    * [Endpoint](Endpoint) (TODO) - 
+    * [Endpoint](Endpoint) - The point where a net connects to a gate.
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
     * [Graph View](Graph-View) (TODO) -
     * [Modules Widget](Module-Widget) (TODO) -
