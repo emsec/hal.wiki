@@ -18,6 +18,19 @@ Gates can be added to a module by calling `assign_gate` and removed by using `re
     m.assign_gate(netlist.get_gate_by_id(1))                                # assign gate with ID 1 to module
     m.contains_gate(netlist.get_gate_by_id(4))                              # return 'false'
     gates = m.get_gates()                                                   # return a list containing only the gate with ID 1
-    g.remove_gate(gates[0])                                                 # remove gate with ID 1 from module
+    m.remove_gate(gates[0])                                                 # remove gate with ID 1 from module
 
-**TODO:** get_input_nets, get_output_nets, get_internal_nets, get_gate_by_id
+A module's parent module can be obtained using `get_parent_module`. For the top module, this will return `None`. Furthermore, the gates of a module may also be accessed by ID using `get_gate_by_id`.
+
+    top = netlist.get_top_module()                     # get the top module of the netlist
+    m = netlist.create_module("example_module", top)   # create a new submodule of the top module 
+    m.get_parent_module()                              # return the top module
+    top.get_parent_module()                            # return None
+    top.get_gate_by_id(4)                              # get gate with ID 4 from top module if present within the module
+
+The nets within a module are dynamically classified depending on the gates contained within the module. Nets can either be inputs, outputs, or internal to the module. However, a net may fall into multiple of these categories at the same time. Input nets are all those nets that are either a global input to the netlist or have one of its sources outside of the module. Similarly, output nets either represent a global output or have at least one destination outside of the module. Internal nets do have at least one source and one destination within the module. Hence, a net with sources and destinations both inside and outside of the module is regarded as input, output, and internal. To access those nets, the functions `get_input_nets`, `get_output_nets`, and `get_internal_nets` each returning a list of nets are provided.
+
+    input_nets = m.get_input_nets()         # get all input nets of the module
+    internal_nets = m.get_internal_nets()   # get all internal nets of the module
+
+Additional functions to operate on the port names of a module are available, though will not be discussed in detail here. For additional information on these, refer to the Python API documentation.
