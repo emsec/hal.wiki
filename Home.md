@@ -1,6 +1,6 @@
 * [Getting Started](Getting-Started) (TODO) - An introduction to the basic functionality of HAL.
   * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
-  * [Netlist](Netlist) (TODO) -
+  * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Gate Library](Gate-Library) (TODO) - Holds all available gate types of a specific process design kit.
       * [Gate Type](Gate-Type) (TODO) - Specifies details of the underlying type of a gate.
       * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
