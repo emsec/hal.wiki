@@ -1,7 +1,7 @@
 * Getting Started
   * [Installing HAL](Installing-HAL) (TODO) - 
   * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
-  * [Python API](Python-API)
+  * [Python API](Python-API) (TODO) - A Python API providing full access to the HAL internals.
     * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
     * [Gate Type](Gate-Type) (TODO) - Specifies details of the underlying type of a gate.
