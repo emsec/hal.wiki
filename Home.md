@@ -24,9 +24,9 @@
     * [Netlist Simulator](Netlist-Simulator) (TODO) - A simulator that is capable of simulating selected parts of the netlist.
     * [Graph Algorithms](Graph-Algorithms) (TODO) - A bridge that facilitates the execution of [igraph](https://igraph.org)-algorithms on the netlist.
     * [Dataflow Analysis](Dataflow-Analysis) (TODO) - A tool used to automatically analyze the flow of data through the netlist.
-  * [Custom Plugins](Custom-Plugins)
+  * [Custom Plugins](Custom-Plugins) (TODO)
     * [How to create your first HAL C++ plugin?](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
-  * [Gate Libraries](Gate-Libraries)
+  * [Gate Libraries](Gate-Libraries) (TODO)
     * [How to create your own gate library?](How-to-create-your-own-gate-library) (outdated)
 
 * [Contributing](Contributing) (TODO)
