@@ -27,3 +27,6 @@
   * [Plugin System](Plugin-System)
     * [How to create your first HAL C++ plugin?](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
     * [How to create your own gate library?](How-to-create-your-own-gate-library) (outdated)
+
+* [Contributing](Contributing) (TODO)
+  * [Coding Guidelines](Coding-Guidelines) (TODO)
