@@ -1,5 +1,10 @@
-only coding stuff in the entire [netlist](Netlist) section, GUI stuff only in [GUI](GUI).
+A **netlist** comprises of [gates](Gate) and [nets](Nets) and describes the connectivity of an electronic circuit. In hardware reverse engineering, a netlist may either be extracted from the images taken of each layer of an [*integrated circuit* (IC)](https://en.wikipedia.org/wiki/Integrated_circuit) or from the bitstream of a [*field-programmable gate array* (FPGA)](https://en.wikipedia.org/wiki/Field-programmable_gate_array). The netlist itself can be interpreted as a graph with the gates representing its nodes and the nets representing their connections. 
 
-Only Python examples, clarify here.
+In HAL, a netlist holds its ID, the path to the file the netlist has been read from, the name of the design, and the name of the targeted device. Additionally, it holds information about the underlying [gate library](Gate-Library) and keeps track of all its gates and nets. The ID can be retrieved using `get_id` and set using `set_id`. To get or set the path to the input file, use `get_input_filename` or `set_input_filename` respectively. Access to the design name and target device is provided by `get_design_name`, `set_design_name`, `get_device_name`, and `set_device_name`. The gate library can be retrieved using `get_gate_library`.
 
-Additional infos on API only in official [Python doc](https://emsec.github.io/hal/pydoc/)
+    id = netlist.get_id()                     # get the id of the netlist
+    name = netlist.get_design_name()          # get the name of the design
+    netlist.set_device_name("example_chip")   # set the name of the target device
+    gl = netlist.get_gate_library()           # get the underlying gate library
+
+Furthermore, HAL provides the reverse engineer with the ability to add structure to the netlist during reversing. Therefore, [modules](Module) provide an easy way for modularization and hierarchization of the design. Additionally, [groupings](Grouping) can be used to temporarily store unordered sets of gates, nets, and modules during the reversing process. Both modules and groupings are actually part of the netlist and may be managed through functions provided by the netlist. These functions enable the creation, deletion, and retrieval of [gates](Gate), [nets](Net), [modules](Module), and [groupings](Grouping) and are describe in the respective chapters of this Wiki.
