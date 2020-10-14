@@ -1,1 +1,1 @@
-TODO
+A **net** may either be a connection of at least two [gates](Gate) or a global input or output to the entire [netlist](Netlist). A net connects to a gate via the pins provided by the gate. The association of a net to a pin and its gate is stored within a so called [endpoint](Endpoint).
