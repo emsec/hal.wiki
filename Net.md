@@ -12,13 +12,15 @@ A net can be accessed by ID using the `get_net_by_id` function and may be delete
     net = netlist.get_net_by_id(3)
     netlist.delete_net(net)
 
-Each net keeps track of its source (gate output) and destination (gate input) endpoints. Such endpoints may be added using `add_source` and `add_destination`. A list of source and destination endpoints can be retrieved using `get_sources` and `get_destinations`. Endpoints may also be removes from a net using `remove_source` and `remove_destination`. Additional commands to determine whether an endpoint is a source or a destination of a net and to get the total number of sources and destinations of a net are described in the corresponding Python API documentation in detail.
+Each net keeps track of its source (gate output) and destination (gate input) endpoints. Such endpoints may be added using `add_source` and `add_destination`. A list of source and destination endpoints can be retrieved using `get_sources` and `get_destinations`. Endpoints may also be removes from a net using `remove_source` and `remove_destination`.
 
     net = netlist.create_net("example_net")   # create a new net
     gate = netlist.get_gate_by_id(3)          # get gate with ID 3 (assumed to have a pin called "A")
     net.add_destination(gate, "A")            # add pin "A" of gate with ID 3 as destination of net
     dest = net.get_destinations()[0]          # get first (and in this case only) destination
     net.remove_destination(dest)              # remove the destination again
+
+Additional commands allow to determine whether an endpoint is a source or a destination of a net and to get the total number of sources and destinations. These are given by `is_a_source`, `is_a_destination`, `get_num_of_sources`, and `get_num_of_destinations`.
 
 All nets that have no source and no destination should be marked as global input or output nets. This can be done using `mark_global_input_net` and `mark_global_output_net` and can be reversed using `unmark_global_input_net` and `unmark_global_output_net`. the current status of a net in that regard can be checked using `is_global_input_net` and `is_global_output_net`.
 
