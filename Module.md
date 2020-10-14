@@ -12,6 +12,11 @@ To retrieve a module from the netlist that corresponds to a known ID, the `get_m
     g = netlist.get_module_by_id(3)                                         # get the module with ID 3 from the netlist
     netlist.delete_module(g)                                                # delete the module
 
+In addition, a module can also be part of a [grouping](Grouping) itself. While details on how to assign a module can be found [here](Grouping), the easiest way to retrieve the current grouping of a module is given by the `get_grouping` function.
+
+    m = netlist.get_module_by_id(3)   # get the module with ID 3
+    grouping = m.get_grouping()       # get the current grouping of the module
+
 Gates can be added to a module by calling `assign_gate` and removed by using `remove_gate`. Furthermore, the user can check whether a gate or module is part of a module by resorting to `contains_gate` and `contains_module`. Finally, a list of contained gates and submodules is returned by the functions `get_gates` and `get_submodules`. A short example is given below:
 
     m = netlist.create_module("example_module", netlist.get_top_module())   # create a new module within the top module
