@@ -1,4 +1,4 @@
-**Boolean functions** are used to represent the functionality of a [gate](Gate) within the [netlist](Netlist). HAL enables the reverse engineer to operate upon these functions by providing a set of functions to extend, optimize, and evaluate them.
+**Boolean functions** are used to represent the functionality of a [gate](Gate) within the [netlist](Netlist). HAL enables the reverse engineer to operate upon these functions by providing a set of functions to extend, optimize, and evaluate them. In general, they consist of a set of variables that are connected using Boolean operators.
 
 If available, the user can retrieve the Boolean functions of a gate by using `get_boolean_function` and `get_boolean_functions` respectively. While the first command requires the name of the desired Boolean function as input, the latter simply returns a list of all available Boolean functions.
 
@@ -12,7 +12,7 @@ The reverse engineer may also create new Boolean functions by constructing them 
 
     func = hal_py.BooleanFunction.from_string("(A & B) + C").  # constructs a Boolean function object from string
 
-In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets ("(", ")") when being parsed from a string. If any of the variables used within the function comprises brackets, it is required to addidionally specify the variable names of the function as follows:
+In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets ("(", ")") when being parsed from a string. If any of the variables used within the function contains brackets, it is required to additionally specify the variable names of the function as follows:
 
     func = hal_py.BooleanFunction.from_string("A(1) & A(2)", ["A(1)", "A(2)"])
 
@@ -34,4 +34,8 @@ A Boolean function may be optimized by either converting it to *disjunctive norm
     func_dnf = func.to_dnf()
     func_opt = func.optimize()
 
+Evaluation of a Boolean function can be done using the `evaluate` function. It takes a dict from variable names to values as input and outputs the result. Values are always given using the `Value` enum. Furthermore, the functions `is_constant_one` and `is_constant_zero` can be used to determine whether a Boolean function always returns a constant output. 
 
+    func = hal_py.BooleanFunction.from_string("A & B")                                                       # create Boolean function
+    res = func.evaluate({"A" : hal_py.BooleanFunction.Value.ONE, "B" : hal_py.BooleanFunction.Value.ZERO})   # return hal_py.BooleanFunction.Value.ZERO
+    const_one = func.is_constant_one()                                                                       # return false
