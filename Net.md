@@ -28,3 +28,11 @@ All nets that have no source and no destination should be marked as global input
     net.mark_global_input_net()      # mark net as global input net
     net.is_global_input_net()        # return True
     net.unmark_global_input_net()    # unmark net
+
+By providing the net as input, all these functions can also be executed on the netlist itself. In addition, calling `get_global_input_nets` or `get_global_output_nets` on the netlist returns a list of all global input or output nets respectively.
+
+    net = netlist.get_net_by_id(3)         # get net with ID 3
+    netlist.mark_global_input_net(net)     # mark net as global input net
+    netlist.is_global_input_net(net)       # return True
+    netlist.unmark_global_input_net(net)   # unmark net
+    netlist.get_global_output_nets()       # return all global output nets
