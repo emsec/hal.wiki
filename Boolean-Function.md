@@ -29,6 +29,14 @@ In addition to the construction from a string, Boolean functions can also be com
     nand_func = !(func_A & func_B)                                      # build a NAND from A and B
     nand_func |= func_1                                                 # in-place OR
 
+Additionally, two Boolean functions may also be combined by replacing a variable in one function with the other function using `substitute`. This allows to retrieve the combined Boolean function of gates that are connected in series. Combining two Boolean functions in this way may require the renaming of some variables before substitution. In the example below, `func_1` represents the function of an OR gate, while `func_2` gives the function of an AND gate. Both gates use the variables `"A"`and `"B"` as inputs, although they are not connected to the same net and may thus have different values. Therefore, when replacing `"B"` of `func_1` with `func_2`, at least `"A"` of `func_2` should be renamed.
+
+    func_1 = hal_py.BooleanFunction.from_string("A + B")   # create OR function
+    func_2 = hal_py.BooleanFunction.from_string("A & B")   # create AND function
+    func_2 = func_2.substitute("A", "C")                   # rename "A" of func_2 to "C"
+    func_1 = func_1.substitute("B", func_2)                # substitute "B" of func_1 with func_2
+    print(func_1)                                          # prints "A + (C & B)"
+
 A Boolean function may be optimized by either converting it to *disjunctive normale form* (DNF) using `to_dnf` or applying the Quine-McCluskey algorithm using `optimize`. Furthermore, `is_dnf` can be used to verify whether a function is already in DNF.
 
     func_dnf = func.to_dnf()
