@@ -12,7 +12,18 @@ The reverse engineer may also create new Boolean functions by constructing them 
 
     func = hal_py.BooleanFunction.from_string("(A & B) + C").  # constructs a Boolean function object from string
 
-In general, Boolean functions support NOT ("!", "'"), AND ("&", "*", " "), OR ("|", "+"), and XOR ("^") operations as well as brackets ("(", ")") when being parsed from a string. If any of the variables used within the function comprises brackets, it is required to addidionally specify the variable names of the function as follows:
+In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets ("(", ")") when being parsed from a string. If any of the variables used within the function comprises brackets, it is required to addidionally specify the variable names of the function as follows:
 
     func = hal_py.BooleanFunction.from_string("A(1) & A(2)", ["A(1)", "A(2)"])
 
+The string representation of a Boolean function is available via the `str` function. To print a Boolean function, it suffices to call `print` on the function itself.
+
+    func_str = str(func)   # returns the string representation of the Boolean function
+    print(func)            # prints the Boolean function
+
+In addition to the construction from a string, Boolean functions can also be composed by using their constructors and provided operators. By calling the Boolean function constructor on a string like `"A"`, a Boolean function containing only that variable is constructed. To construct a constant Boolean function, the enum `Value` may be used instead. Two Boolean functions can be joined using the `&`, `|`, and `^` operators and negated using the `!` operator. These operations are also available in-place.
+
+    func_A = hal_py.BooleanFunction("A")                                # Boolean function containing only variable A
+    func_B = hal_py.BooleanFunction("B")                                # Boolean function containing only variable B
+    func_1 = hal_py.BooleanFunction(hal_py.BooleanFunction.Value.ONE)   # constant 1
+    nand_func = !(func_A & func_B)                                      # build a NAND from A and B
