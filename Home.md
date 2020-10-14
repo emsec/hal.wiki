@@ -1,11 +1,11 @@
 * Getting Started
   * [Installing HAL](Installing-HAL) (TODO) - 
   * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
-  * Python API
+  * [Python API](Python-API)
     * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
-      * [Gate Type](Gate-Type) (TODO) - Specifies details of the underlying type of a gate.
-      * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
+    * [Gate Type](Gate-Type) (TODO) - Specifies details of the underlying type of a gate.
+    * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
     * [Data Container](Data-Container) - A general structure to hold arbitrary data.
     * [Gate](Gate) (TODO) - Represents the functional or sequential building blocks of a netlist.
     * [Net](Net) - Serves as a connection between gates within the netlist.
