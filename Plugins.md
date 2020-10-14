@@ -1,0 +1,3 @@
+HAL already comes with a number of supplementary plugins to, for example, simulate parts of a netlist or analyze its data flow. These plugins may need to be enabled before building HAL from the sources as they can have significant impact on the time required to build HAL. This page briefly describes how to enable plugins for build and how to use them from within the Python environment.
+
+**TODO** do what is described above
