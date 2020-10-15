@@ -1,7 +1,7 @@
 * Getting Started
   * [Installing HAL](Installing-HAL) (TODO) - 
   * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
-  * [Core](Core) (TODO) - A Python API providing full access to the HAL internals.
+  * [Core](Core) - The main part of HAL providing its underlying functionality.
     * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
     * [Gate Type](Gate-Type) - Specifies details of the underlying type of a gate.
