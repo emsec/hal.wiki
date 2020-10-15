@@ -7,7 +7,7 @@
     * [Gate Type](Gate-Type) - Specifies details of the underlying type of a gate.
     * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
     * [Data Container](Data-Container) - A general structure to hold arbitrary data.
-    * [Gate](Gate) (TODO) - Represents the functional or sequential building blocks of a netlist.
+    * [Gate](Gate) - Represents the functional or sequential building blocks of a netlist.
     * [Net](Net) - Serves as a connection between gates within the netlist.
     * [Module](Module) - Represents a functional unit of gates fulfilling a dedicated purpose.
     * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
