@@ -1,5 +1,7 @@
 An **endpoint** represents the point where a [net](Net) connects to a [gate](Gate). Each endpoint comprises the associated gate, the name of the respective pin of the gate, and the connected net. In addition, it distinguishes between inputs (*destinations*) and outputs (*sources*).
 
+# Endpoint Information
+
 New endpoints can only be created by assigning new sources and destinations to nets. Access to the gate, pin, and net are provided by `get_gate`, `get_pin`, and `get_net`. To figure out whether an endpoint is a source or a destination, the functions `is_source_pin` and ìs_destination_pin` are provided.
 
     net = netlist.get_net_by_id(3)   # get the net with ID 3
