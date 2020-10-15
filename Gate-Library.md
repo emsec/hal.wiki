@@ -13,4 +13,4 @@ New gate types can be added using the `add_gate_type` function. Additionally, `c
     gate_types = gl.get_gate_types()                        # get all gate types of that library
     print(gl.contains_gate_type(some_gate_type))            # prints True
 
-Since the gate library keeps track of types that act as Vcc or GND, it checks for each added gate type whether its output function emits a constant `1` or `0`. Hence, using `get_vcc_gate_types` and `get_vcc_gate_types` the user can retrieve these special gate types separately.
+Since the gate library keeps track of types that act as Vcc or GND, it checks for each added gate type whether its output function emits a constant `1` or `0`. Hence, using `get_vcc_gate_types` and `get_vcc_gate_types` the user can retrieve these special gate types separately. Each gate library needs to provide at least one Vcc and one GND gate type. If no such type is present within the gate library file that is parsed by HAL, a new gate type fulfilling that purpose is created by HAL automatically.
