@@ -30,7 +30,7 @@ The function(s) implemented by a gate are defined by their Boolean function(s). 
     func = gate.get_boolean_function("O")      # get Boolean function with name "O"
     all_funcs = gate.get_boolean_functions()   # get all Boolean functions associated with gate and its type
 
-Each gate library is required to provide dedicated gate types for Vcc and GND. Instances of these gate type are connected to constant `1` or `0` signals and need to be marked as such by using `mark_vcc_gate` and `mark_gnd_gate`. This process can be reversed using `unmark_vcc_gate` and `unmark_gnd_gate`. Whether a gate is a Vcc or GND gate can be determined using `is_vcc_gate` and `is_gnd_gate`. Marking gates as Vcc or GND gates is usually taken care by the [netlist parser](Netlist-Parsers).
+Each gate library is required to provide dedicated gate types for Vcc and GND. Instances of these gate type are connected to constant `1` or `0` signals and need to be marked as such by using `mark_vcc_gate` and `mark_gnd_gate`. This process can be reversed using `unmark_vcc_gate` and `unmark_gnd_gate`. Whether a gate is a Vcc or GND gate can be determined using `is_vcc_gate` and `is_gnd_gate`. Marking gates as Vcc or GND gates is usually taken care of by the [netlist parser](Netlist-Parsers) and should not be done by the user.
 
     gate.mark_vcc_gate()        # mark a gate as a Vcc gate
     print(gate.is_vcc_gate())   # prints True
