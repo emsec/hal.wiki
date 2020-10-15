@@ -49,13 +49,16 @@ To tell an output pin to generate its Boolean function from the initialization s
 
 # Sequential Gate Type
 
-Constructor
+A sequential gate type may either be a flip-flop (`ff`) or a latch (`latch`) with the difference being that a flip-flop adheres to a clock signal while a latch can merely be enabled and disabled. Since the sequential gate type comprises two potential base types (`ff` and `latch`), it requires the base type to be specified at creation using its constructor `GateTypeSequential`. Some FPGA netlists also contain an initialization value for the respective flip-flop or latch. Similar to LUTs, the location of this value needs to be specified for each gate type such that HAL can extract it from the data stored alongside the gate. Since this initial value comprises only a single bit, just the functions `set_init_data_category` and `set_init_data_identifier` are provided and no order needs to be specified.
+
+    gt_ff = hal_py.GateTypeSequential("example_ff", hal_py.GateType.BaseType.ff)   # create an empty FF gate type
+    gt_ff.set_config_data_category("generic")                                      # set data category to "generic"
+    gt_ff.set_config_data_identifier("INIT")                                       # set data identifier to "INIT"
+
 
 next_state pins, inverted next_state pins, clock pins
 
 set_reset_behav
-
-INIT value
 
 common Boolean functions (clear, preset)
 
