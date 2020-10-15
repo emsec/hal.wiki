@@ -25,3 +25,7 @@ Easy access to the predecessors and successors of a gate is provided by the func
     pred = g.get_predecessors()               # get all predecessor endpoints
     unique_succ = g.get_unique_successors()   # get all unique successor gates
     
+The function(s) implemented by a gate are defined by their Boolean function(s). Usually, these Boolean functions are specified by the gate type and not the gate itself. However, for FPGA netlists containing LUTs it is not sufficient to store the Boolean function solely with the gate type since different gates of the same LUT gate type may implement different functions. Therefore, the functions `get_boolean_function`, `get_boolean_functions` and 'add_boolean_function` may be used to add and retrieve Boolean functions associated with a gate *and* its gate type. Hence we recommend always retrieving Boolean functions from individual gates and not gate types. For the LUT gate type, Boolean functions are automatically automatically created from their initialization string and cached until this string changes.
+
+    func = gate.get_boolean_function("O")      # get Boolean function with name "O"
+    all_funcs = gate.get_boolean_functions()   # get all Boolean functions associated with gate and its type
