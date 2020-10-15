@@ -30,7 +30,7 @@
     * [Netlist Parsers](Netlist-Parsers) (TODO)
     * [Gate Library Parsers](Gate-Library-Parsers) (TODO)
   * [Custom Plugins](Custom-Plugins) (TODO)
-    * [Writing a C++ Plugin](How-to-create-your-first-HAL-Cpp-plugin) (outdated)
+    * [Writing a C++ Plugin](Writing-a-Cpp-Plugin) (outdated)
     * [Writing a Netlist Parser](Writing-Netlist-Parser) (TODO)
     * [Writing a Gate Library Parser](Writing-Gate-Library-Parser) (TODO)
     * [Creating a Gate Library](Creating-a-Gate-Library) - How to create a gate library file that can be read by HAL.
