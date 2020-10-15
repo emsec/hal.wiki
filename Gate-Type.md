@@ -73,7 +73,7 @@ Both flip-flops and latches require additional Boolean functions to fully specif
 
 Some Boolean functions are specific to a flip-flop or a latch and thus require distinguishing between them. A flip-flop requires the specification of the Boolean functions `clock` and a `next_state` function while a latch requires `enable` and `data` functions. 
 
-## Flip-Flop
+### Flip-Flop
 Whenever `clock` evaluates to true, the result of the Boolean function called `next_state` is forwarded to the previously specified output pins. This also allows for a clock enable signal to be taken into consideration within the `clock` function as shown below.
 
     gt_ff.add_input_pin("C")                                                            # clock pin
