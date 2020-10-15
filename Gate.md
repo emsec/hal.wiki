@@ -19,3 +19,9 @@ Each gate offers functions has multiple input and output pins that are potential
     out_net = g.get_fan_out_net(out_pins[0])       # get net connected to first output pin
     out_ep = g.get_fan_out_endpoint(out_pins[0])   # get endpoint of first output pin
     in_eps = g.get_fan_in_endpoints()              # get all endpoints at input pins
+
+Easy access to the predecessors and successors of a gate is provided by the functions `get_predecessors`, `get_unique_predecessors`, `get_successors`, and `get_unique_successors`. The functions retrieving unique predecessors or successors return a list of gates while all remaining function return a list of endpoints of the predecessor or successor gate.
+
+    pred = g.get_predecessors()               # get all predecessor endpoints
+    unique_succ = g.get_unique_successors()   # get all unique successor gates
+    
