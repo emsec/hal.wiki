@@ -1,5 +1,7 @@
 A **grouping** is a loose collection of [gates](Gate), [nets](Net), and [modules](Module). The elements within a grouping do not need to stand in any kind of relationship to each other and do not have to be connected. In contrast to modules, groupings do not allow for any kind of hierarchization. Each element of the [netlist](Netlist) can be in at most one grouping at the same time. Each grouping comes with a unique ID and a name.
 
+# Grouping Information and Management
+
 A grouping can be created by calling `create_grouping` on the current netlist. The ID cannot be changed by the user and may only be read by calling the `get_id` function from Python. Read and write access to the name is provided by the `get_name` and `set_name` functions respectively. Some example Python code is given below:
 
     g = netlist.create_grouping("example_grouping")   # create a new grouping
@@ -10,6 +12,8 @@ To retrieve a grouping from the netlist that corresponds to a known ID, the `get
 
     g = netlist.get_grouping_by_id(3)                 # get the grouping with ID 3 from the netlist
     netlist.delete_grouping(g)                        # delete the grouping
+
+# Managing Elements
 
 Elements can be added to a grouping by calling `assign_gate`, `assign_net`, or `assign_module` and removed by using `remove_gate`, `remove_net`, or `remove_module`. Furthermore, the user can check whether an element is part of a grouping by resorting to `contains_gate`, `contains_net`, and `contains_module`. Finally, a list of contained elements is returned by the functions `get_gates`, `get_nets`, and `get_modules`. All these functions also exist in a variant that takes or returns the ID of the respective element(s) instead of the object itself. A short example is given below:
 
