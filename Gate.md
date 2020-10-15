@@ -12,3 +12,10 @@ Additionally, a gate can be retrieved from the netlist by ID using `get_gate_by_
 
     g = netlist.get_gate_by_id(3)   # get the gate with ID 3 from the netlist
     netlist.delete_gate(g)          # delete the gate
+
+Each gate offers functions has multiple input and output pins that are potentially connected to a variety of nets. The user can retrieve the names of the in- and output pins by using `get_input_pins` or `get_output_pins` respectively. Furthermore, the net connected to such a pin can be retrieved using `get_fan_in_net` and `get_fan_out_net`. If required, even the whole [endpoint](Endpoint) of a pin is accessible via `get_fan_in_endpoint` and `get_fan_out_endpoint`. A list of all connected nets or endpoints is also available via `get_fan_in_nets', 'get_fan_out_nets`, `get_fan_in_endpoints` and `get_fan_out_endpoints`.
+
+    out_pins = g.get_output_pins()                 # get all output pins
+    out_net = g.get_fan_out_net(out_pins[0])       # get net connected to first output pin
+    out_ep = g.get_fan_out_endpoint(out_pins[0])   # get endpoint of first output pin
+    in_eps = g.get_fan_in_endpoints()              # get all endpoints at input pins
