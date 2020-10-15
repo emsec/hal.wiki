@@ -64,12 +64,22 @@ For sequential gates, the output signal depends on the internal state of the gat
     gt_ff.add_state_output_pin("Q")
     gt_ff.add_inverted_state_output_pin("QN")
 
+Both flip-flops and latches require additional Boolean functions to fully specify their internal workings. They both share functions for asynchronous set and reset called `preset` and `clear`. Those functions operate on the input signals of the gate and set the internal state to `1` (`preset`) or `0` (`clear`) whenever evaluating to `1` independent of the clock. The example below shows the definition of a high-active preset and a low-active clear signal. A special case arises if both clear and preset evaluate to true at the same time. For this purpose, `set_set_reset_behavior` can be used to define the action that is taken in that case. More information on this can be found in the official Python API documentation.
 
-next_state pins, inverted next_state pins, clock pins
+    gt_ff.add_input_pin("S")
+    gt_ff_add_input_pin("R")
+    gt_ff.add_boolean_function("preset", hal_py.BooleanFunction.from_string("S"))   # high-active asynchronous set
+    gt_ff.add_boolean_function("clear", hal_py.BooleanFunction.from_string("!R"))   # low-active asynchronous reset
 
-set_reset_behav
+Some Boolean functions are specific to a flip-flop or a latch and thus require distinguishing between them. A flip-flop requires the specification of the Boolean functions `clock` and a `next_state` function while a latch requires `enable` and `data` functions. 
 
-common Boolean functions (clear, preset)
+## Flip-Flop
+Whenever `clock` evaluates to true, the result of the Boolean function called `next_state` is forwarded to the previously specified output pins. This also allows for a clock enable signal to be taken into consideration within the `clock` function as shown below.
+
+    gt_ff.add_input_pin("C")                                                            # clock pin
+    gt_ff.add_input_pin("CE")                                                           # clock enable pin
+    gt_ff.add_clock_pin("C")                                                            # mark "C" as clock pin
+    gt_ff.add_boolean_function("clock", hal_py.BooleanFunction.from_string("C & CE")    # clock function
 
 FF Boolean functions (clock, next_state, clear, preset)
 Latch Boolean functions (enable, data, clear, preset)
