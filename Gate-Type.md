@@ -73,14 +73,24 @@ Both flip-flops and latches require additional Boolean functions to fully specif
 
 Some Boolean functions are specific to a flip-flop or a latch and thus require distinguishing between them. A flip-flop requires the specification of the Boolean functions `clock` and a `next_state` function while a latch requires `enable` and `data` functions. 
 
-### Flip-Flop
+## Flip-Flop
 Whenever `clock` evaluates to true, the result of the Boolean function called `next_state` is forwarded to the previously specified output pins. This also allows for a clock enable signal to be taken into consideration within the `clock` function as shown below.
 
-    gt_ff.add_input_pin("C")                                                            # clock pin
-    gt_ff.add_input_pin("CE")                                                           # clock enable pin
-    gt_ff.add_clock_pin("C")                                                            # mark "C" as clock pin
-    gt_ff.add_boolean_function("clock", hal_py.BooleanFunction.from_string("C & CE")    # clock function
+    gt_ff.add_input_pin("I1")
+    gt_ff.add_input_pin("I2")
+    gt_ff.add_input_pin("C")                                                                 # clock pin
+    gt_ff.add_input_pin("CE")                                                                # clock enable pin
+    gt_ff.add_clock_pin("C")                                                                 # mark "C" as clock pin
+    gt_ff.add_boolean_function("clock", hal_py.BooleanFunction.from_string("C & CE")         # clock function
+    gt_ff.add_boolean_function("next_state", hal_py.BooleanFunction.from_string("I1 + I2")   # compute next state
+    
 
-FF Boolean functions (clock, next_state, clear, preset)
-Latch Boolean functions (enable, data, clear, preset)
+## Latch
+Latches are not controlled by a clock and simply emit their state whenever they are enabled. Hence, as soon as `enable` evaluates to true, the result of the `data` function is passed to the previously specified output pins.
+
+    gt_latch.add_input_pin("I1")
+    gt_latch.add_input_pin("I2")
+    gt_latch.add_input_pin("EN")                                                          # enable pin
+    gt_latch.add_boolean_function("enable", hal_py.BooleanFunction.from_string("EN")      # enable function
+    gt_latch.add_boolean_function("data", hal_py.BooleanFunction.from_string("I1 + I2")   # compute next state
 
