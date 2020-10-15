@@ -35,3 +35,6 @@ Each gate library is required to provide dedicated gate types for Vcc and GND. I
     gate.mark_vcc_gate()        # mark a gate as a Vcc gate
     print(gate.is_vcc_gate())   # prints True
     gate.unmark_vcc_gate()      # unmark the Vcc gate
+
+By providing the gate as input, all these functions can also be executed on the netlist itself. In addition, calling `get_vcc_gates` or `get_gnd_gates` on the netlist returns a list of all Vcc or GND gates respectively.
+
