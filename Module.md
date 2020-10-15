@@ -19,7 +19,7 @@ In addition, a module can also be part of a [grouping](Grouping) itself. While d
     m = netlist.get_module_by_id(3)   # get the module with ID 3
     grouping = m.get_grouping()       # get the current grouping of the module
 
-# Managing Gates, Parent- and Submodules
+# Managing Gates, Parent-, and Submodules
 
 Gates can be added to a module by calling `assign_gate` and removed by using `remove_gate`. Furthermore, the user can check whether a gate or module is part of a module by resorting to `contains_gate` and `contains_module`. Finally, a list of contained gates and submodules is returned by the functions `get_gates` and `get_submodules`. A short example is given below:
 
