@@ -55,12 +55,10 @@ A sequential gate type may either be a flip-flop (`ff`) or a latch (`latch`) wit
     gt_ff.set_config_data_category("generic")                                      # set data category to "generic"
     gt_ff.set_config_data_identifier("INIT")                                       # set data identifier to "INIT"
 
-For sequential gates, the output signal depends on the internal state of the gate itself and is controlled by, e.g., a clock or an enable signal. Since this cannot appropriately be described using a single Boolean function for each output pin, a dedicated mechanism to determine the output is implemented within HAL. For this reason, output pins that depend on the internal state are collected within dedicated sets and may be assigned to them using `add_state_output_pin` and `add_inverted_state_output_pin`. The latter command assigns the pin to a group that inverts the state before applying it to the output. Note that HAL itself only stores these information and it is up to the user to make sense of them. For example, the [Netlist Simulator Plugin](Netlist-Simulator) shipped alongside HAL uses these information to simulate sequential circuits. In the example below, the output of pins `"Q"` and `"QN"` are fully determined by the internal state of the flip-flop with `"QN"` additionally inverting the output. Furthermore, input pins carrying a clock signal such as `"C"` need to be specified separately to enable netlist simulation.
+For sequential gates, the output signal depends on the internal state of the gate itself and is controlled by, e.g., a clock or an enable signal. Since this cannot appropriately be described using a single Boolean function for each output pin, a dedicated mechanism to determine the output is implemented within HAL. For this reason, output pins that depend on the internal state are collected within dedicated sets and may be assigned to them using `add_state_output_pin` and `add_inverted_state_output_pin`. The latter command assigns the pin to a group that inverts the state before applying it to the output. Note that HAL itself only stores these information and it is up to the user to make sense of them. For example, the [Netlist Simulator Plugin](Netlist-Simulator) shipped alongside HAL uses these information to simulate sequential circuits. In the example below, the output of pins `"Q"` and `"QN"` are fully determined by the internal state of the flip-flop with `"QN"` additionally inverting the output. 
 
-    gt_ff.add_output_pin("C")
     gt_ff.add_output_pin("Q")
     gt_ff.add_output_pin("QN")
-    gt_ff.add_clock_pin("C")
     gt_ff.add_state_output_pin("Q")
     gt_ff.add_inverted_state_output_pin("QN")
 
@@ -74,7 +72,7 @@ Both flip-flops and latches require additional Boolean functions to fully specif
 Some Boolean functions are specific to a flip-flop or a latch and thus require distinguishing between them. A flip-flop requires the specification of the Boolean functions `clock` and a `next_state` function while a latch requires `enable` and `data` functions. 
 
 ## Flip-Flop
-Whenever `clock` evaluates to true, the result of the Boolean function called `next_state` is forwarded to the previously specified output pins. This also allows for a clock enable signal to be taken into consideration within the `clock` function as shown below.
+Whenever `clock` evaluates to true, the result of the Boolean function called `next_state` is forwarded to the previously specified output pins. This also allows for a clock enable signal to be taken into consideration within the `clock` function as shown below. Furthermore, input pins carrying a clock signal such as `"C"` need to be specified separately to enable netlist simulation.
 
     gt_ff.add_input_pin("I1")
     gt_ff.add_input_pin("I2")
