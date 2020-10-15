@@ -9,8 +9,8 @@ A module can be created by calling `create_module` on the current netlist. When 
 
 To retrieve a module from the netlist that corresponds to a known ID, the `get_module_by_id` command can be executed on the netlist. Furthermore, a module may be deleted using `delete_module` as shown below. When deleting a module, all gates assigned to that module are handed over to its parent module.
 
-    g = netlist.get_module_by_id(3)   # get the module with ID 3 from the netlist
-    netlist.delete_module(g)          # delete the module
+    m = netlist.get_module_by_id(3)   # get the module with ID 3 from the netlist
+    netlist.delete_module(m)          # delete the module
 
 In addition, a module can also be part of a [grouping](Grouping) itself. While details on how to assign a module can be found [here](Grouping), the easiest way to retrieve the current grouping of a module is given by the `get_grouping` function.
 
