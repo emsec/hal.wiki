@@ -1,1 +1,1 @@
-TODO
+A (logical) **gate** is an electronic component comprising multiple in- and outputs that implements one or more [Boolean fucntion(s)](Boolean-Function). It is connected to a number of [nets](Net) via its pins and can thus be used in larger circuits to implement complex logic operations. Such a circuit on gate-level is usually referred to as a [netlist](Netlist).
