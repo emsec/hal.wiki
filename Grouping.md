@@ -13,7 +13,7 @@ To retrieve a grouping from the netlist that corresponds to a known ID, the `get
     g = netlist.get_grouping_by_id(3)                 # get the grouping with ID 3 from the netlist
     netlist.delete_grouping(g)                        # delete the grouping
 
-# Managing Elements
+# Managing Gates, Nets, and Modules
 
 Elements can be added to a grouping by calling `assign_gate`, `assign_net`, or `assign_module` and removed by using `remove_gate`, `remove_net`, or `remove_module`. Furthermore, the user can check whether an element is part of a grouping by resorting to `contains_gate`, `contains_net`, and `contains_module`. Finally, a list of contained elements is returned by the functions `get_gates`, `get_nets`, and `get_modules`. All these functions also exist in a variant that takes or returns the ID of the respective element(s) instead of the object itself. A short example is given below:
 
