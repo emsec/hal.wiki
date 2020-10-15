@@ -40,6 +40,6 @@ By providing the gate as input, all these functions can also be executed on the 
 
     gate = netlist.get_gate_by_id(3)   # get gate with ID 3
     netlist.mark_vcc_gate(gate)        # mark gate as Vcc gate
-    netlist.is_vcc_gate(net)           # returns True
-    netlist.unmark_vcc_gate(net)       # unmark gate
+    netlist.is_vcc_gate(gate)          # returns True
+    netlist.unmark_vcc_gate(gate)      # unmark gate
     netlist.get_gnd_gates()            # return all GND gates
