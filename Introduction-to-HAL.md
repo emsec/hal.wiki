@@ -39,4 +39,6 @@ HAL facilitates customization by providing a sophisticated plugin interface that
 - **Gate Libraries:** Adds support for the XILINX Unisim and Simprim gate libraries
 
 # Additional Ressources
-This wiki provides an overview of HAL and its most important applications. It presents small code snippets written using the Python API to teach the underlying concepts. Additionally, a detailed description of the C++ API can be found [here](https://emsec.github.io/hal/doc/) and more information on the Python API is available [here](https://emsec.github.io/hal/pydoc/).
+This wiki provides an overview of HAL and its most important applications. It presents small code snippets written using the Python API to teach the underlying concepts. Additionally, a detailed description of the APIs can be found here:
+- [C++ API documentation](https://emsec.github.io/hal/doc/)
+- [Python API documentation](https://emsec.github.io/hal/pydoc/).
