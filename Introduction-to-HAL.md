@@ -15,10 +15,10 @@ Apart from multiple research projects, it is also used in our university lecture
 Note that we also have a set of **modern** state-of-the-art benchmark circuits for the evaluation of netlist reverse engineering techniques available in a seperate [repository](https://github.com/emsec/hal-benchmarks).
 
 # GUI
-TODO
+While the core functionality of HAL resides within the so called **HAL Core** and is available only via the C++ and Python APIs, the GUI provides an easy interface for users to interact with the netlist. It provides a graphical representation of the netlist enabling the user to navigate through the sea-of-gates or even manipulate it during investigation. Providing a set of widgets, it gives access to all kinds of information about the netlist and its components. Additionally, it provides access to the Python API via an embedded Python editor and a respective shell.
 
 # Python Bindings
-TODO
+The Python API provides easy access to the underlying core functionalities from within the GUI and the integrated Python shell. It presents the user with a powerful tooling to easily run small experiments on the netlist for which the C++ Plugin system emerges to be too cumbersome. The Python API is provided via so called Python bindings that basically translate (almost) all C++ API functions into Python.
 
 # Plugin System
 HAL facilitates customization by providing a sophisticated plugin interface that allows to its extend its functionality using plugins written in C++. Via the plugin system, the developer has full access to HAL's rich C++ API providing access to all components of its internal netlist representation. Furthermore, Python bindings for plugin functionality can easily be deployed to be used within the GUI or from the build-in Python shell. By default, HAL comes with a set of plugins that have been developed at our research group and enrich HAL's capabilities.
