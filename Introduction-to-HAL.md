@@ -40,4 +40,5 @@ HAL facilitates customization by providing a sophisticated plugin interface that
 This wiki provides an overview of HAL and its most important applications. It presents small code snippets written using the Python API to teach the underlying concepts. Additionally, a detailed description of the APIs can be found here:
 - [C++ API documentation](https://emsec.github.io/hal/doc/)
 - [Python API documentation](https://emsec.github.io/hal/pydoc/).
+
 Note that we also have a set of **modern** state-of-the-art benchmark circuits for the evaluation of netlist reverse engineering techniques available in a seperate [repository](https://github.com/emsec/hal-benchmarks).
