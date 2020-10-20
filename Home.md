@@ -16,7 +16,7 @@
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
     * [Graph View](Graph-View) (TODO) -
     * [Modules Widget](Module-Widget) (TODO) -
-    * [View Manager Widget](View-Manager-Widget) (WIP) -
+    * [View Manager Widget](View-Manager-Widget) (WIP) - See, search, open, rename and delete views.
     * [Groupings Widget](Groupings-Widget) (TODO) -
     * [Selection Details Widget](Selection-Details-Widget) (TODO) -
     * [Log Widget](Log-Widget) (TODO) -
