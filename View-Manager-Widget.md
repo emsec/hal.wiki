@@ -1,0 +1,37 @@
+The **View Manager Widget** provides a table of all existing [views](https://github.com/emsec/hal/wiki/View). From there views can be created, (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched and deleted.
+
+# The Toolbar
+
+The toolbar on the top of the widget allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view), [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view) and [Search View](https://github.com/emsec/hal/wiki/View-Manager-Widget#search-view).
+
+# The Context Menu
+
+Right clicking a view in the table opens the context menu. It allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view) and [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view).
+
+# Create New View
+
+Create a new view. It’s added to the table and a new tab showing that view is added to the Graph View.
+
+# Open View
+
+Open the selected view in the Graph View.
+
+# Duplicate View
+
+Duplicate the selected view. It’s added to the table and a new tab showing that view is added to the Graph View.
+
+# Rename View
+
+Open a prompt to change the name of the selected view. The new name must be unique.
+
+# Delete View
+
+Delete the selected view both from the table and the Graph View.
+
+# Search View
+
+To find a specific view, the table can be filtered. Pressing the shortcut _CTRL+F_ while the widget is focused or left clicking the magnifying glass in the toolbar of the widget toggles the search bar. Only views matching the text in the search bar are shown in the table. The views can be filtered by either name or timestamp. The filter stays active regardless of the search bar being visible or not. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+
+# Sort Views
+
+By default, the views are ordered by time of creation. Earlier created views are shown further up the table. The order can be reversed by left clicking the _Timestamp_ header. Left clicking the _View Name_ header sorts the views alphabetically by its name.
