@@ -1,14 +1,14 @@
 The **View Manager Widget** provides a table of all existing [views](https://github.com/emsec/hal/wiki/View). From there views can be created, (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched and deleted.
 
-### The Toolbar
+# The Toolbar
 
 The toolbar on the top of the widget allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view), [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view) and [Search View](https://github.com/emsec/hal/wiki/View-Manager-Widget#search-view).
 
-# The Context Menu
+## The Context Menu
 
 Right clicking a view in the table opens the context menu. It allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view) and [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view).
 
-# Create New View
+### Create New View
 
 Create a new view. It’s added to the table and a new tab showing that view is added to the Graph View.
 
