@@ -47,7 +47,9 @@ To finally run the simulation, logical values should be assigned to all of the i
 
 # Retrieving Simulation Results
 
-To get the results of the simulation, the function `get_simulation_state` may be called to retrieve the entire simulation result. It returns a simulation instance containing detailed information of the simulation including all incurred events. By calling `get_net_value` on that instance, the user can query the value of each net included in the subgraph at every point in time during simulation. 
+To get the results of the simulation, the function `get_simulation_state` may be called to retrieve the entire simulation result. It returns a simulation state containing detailed information of the simulation including all incurred events. By calling `get_net_value` on that instance, the user can query the value of each net included in the subgraph at every point in time during simulation. 
 
     state = sim.get_simulation_state()     # retrieve the simulation state
     val = state.get_net_value(net, 1000)   # get the value of net 'net' after 1000 ps
+
+Furthermore, the simulation state holds a list of all events incurred during simulation that can be obtained using `get_events`. This list may also be expanded by the user by creating and adding a new event using `add_event`. The current simulation state of the simulator instance may be overwritten using `set_simulation_state`. More on these operations can be found in the official Python API documentation.
