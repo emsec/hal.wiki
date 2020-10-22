@@ -1,13 +1,23 @@
 The **netlist simulator** enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion. It operates on a user-defined set of [gates](Gate) and allows for all kinds of customization. The netlist simulator is not build automatically and needs to be enabled before starting the build process using the `-DPL_NETLIST_SIMULATOR=1` flag when calling `cmake`.
 
-# Initializing the Plugin
+# Loading the Plugin
 
 Similar to all other plugins, the netlist simulator can be loaded using the following Python snippet:
 
     from hal_plugins import netlist_simulator
     pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator")
 
-Next, a simulation instance needs to be created by calling 'create_simulator' on the plugin instance as follows:
+# Setting up the Simulator
+
+Before the simulation starts, a simulation instance needs to be created by calling 'create_simulator' on the plugin instance as follows:
 
     sim = pl_sim.create_simulator()
 
+Now the user must specify the subset of the netlist he wants to simulate. For this purpose, a list of gates must be specified and passed to the simulation instance `sim` such that it can automatically determine input and output [nets](Net) of the subgraph. This can be done using the `add_gates` function as shown below.
+
+    gate_list = [g1, g2, g3, g4]   # collect gates to simulate in a list
+    sim.add_gates(sim_list)        # add the gates to the simulation instance
+
+Next, the clock signal needs to be specified. This can be done using either `add_clock_frequency` or `add_clock_period`, which take the net connected to the clock and a clock frequency or period as input. Hence, the function assignes a specific clock frequency to the given net and thus allows for different clock domains.
+    
+    sim.add_clock_frequency(clk, 1000000)   # assign a clock frequency of 1 MHz to input net 'clk'
