@@ -9,14 +9,19 @@ Similar to all other plugins, the netlist simulator can be loaded using the foll
 
 # Setting up the Simulator
 
-Before the simulation starts, a simulation instance needs to be created by calling 'create_simulator' on the plugin instance as follows:
+Before the simulation starts, a simulator instance needs to be created by calling 'create_simulator' on the plugin instance as follows:
 
     sim = pl_sim.create_simulator()
 
-Now the user must specify the subset of the netlist he wants to simulate. For this purpose, a list of gates must be specified and passed to the simulation instance `sim` such that it can automatically determine input and output [nets](Net) of the subgraph. This can be done using the `add_gates` function as shown below.
+Now the user must specify the subset of the netlist he wants to simulate. For this purpose, a list of gates must be specified and passed to the simulator instance `sim` such that it can automatically determine input and output [nets](Net) of the subgraph. This can be done using the `add_gates` function as shown below.
 
     gate_list = [g1, g2, g3, g4]   # collect gates to simulate in a list
     sim.add_gates(sim_list)        # add the gates to the simulation instance
+
+As stated before, the simulator will automatically detect all inputs and outputs to the simulated subgraph. Using `get_input_nets` and `get_output_nets`, the user can retrieve those nets and may use them later on to, e.g., set input values during simulation.
+
+    sim.get_input_nets()    # get all input nets
+    sim.get_output_nets()   # get all output nets
 
 Next, the clock signal needs to be specified. This can be done using either `add_clock_frequency` or `add_clock_period`, which take the net connected to the clock and a clock frequency or period as input. Hence, the function assignes a specific clock frequency to the given net and thus allows for different clock domains.
     
@@ -42,3 +47,7 @@ To finally run the simulation, logical values should be assigned to all of the i
 
 # Retrieving Simulation Results
 
+To get the results of the simulation, the function `get_simulation_state` may be called to retrieve the entire simulation result. It returns a simulation instance containing detailed information of the simulation including all incurred events. By calling `get_net_value` on that instance, the user can query the value of each net included in the subgraph at every point in time during simulation. 
+
+    state = sim.get_simulation_state()     # retrieve the simulation state
+    val = state.get_net_value(net, 1000)   # get the value of net 'net' after 1000 ps
