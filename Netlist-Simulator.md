@@ -32,4 +32,10 @@ In some cases, sequential gates may come with an initial value that is assigned 
 
 # Running the Simulation
 
-To finally run the simulation, logical values should be assigned to all of the input nets of the simulates subgraph. 
+To finally run the simulation, logical values should be assigned to all of the input nets of the simulated subgraph. The function `add_input` provides exactly this functionality and takes a net as well as a value as input. It may also be used during simulation to change input values between simulation cycles. The simulation itself is started using `simulate` and proceeds for the specified number of picoseconds. An example is given below.
+
+    sim.add_input(in1, netlist_simulator.SignalValue.ONE)    # assign a logical 1 to input net in1
+    sim.add_input(in2, netlist_simulator.SignalValue.ZERO)   # assign a logical 0 to input net in2
+    sim.simulate(3000)                                       # simulate for 3000 ps
+    sim.add_input(in1, netlist_simulator.SignalValue.ZERO)   # change the value of in1 to a logical 0
+    sim.simulate(2000)                                       # simulate for another 2000 ps
