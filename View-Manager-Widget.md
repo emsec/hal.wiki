@@ -1,32 +1,32 @@
 The **View Manager Widget** provides a table of all existing [views](https://github.com/emsec/hal/wiki/View). From there views can be created, (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched and deleted.
 
-# The Toolbar
+# Toolbar Actions
 
 The toolbar on the top of the widget allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view), [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view) and [Search View](https://github.com/emsec/hal/wiki/View-Manager-Widget#search-view).
 
-# The Context Menu
+# Context Menu Actions
 
 Right clicking a view in the table opens the context menu. It allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view) and [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view).
 
 # Create New View
 
-Create a new view. It’s added to the table and a new tab showing that view is added to the Graph View.
+Creates a new view. It’s added to the table and a new tab showing that view is added to the Graph View.
 
 # Open View
 
-Open the selected view in the Graph View.
+Opens the selected view in the Graph View. If a tab showing that view is already shown in the Graph view that tab gets focused. Otherwise a new tab showing the selected view is added to the Graph View.
 
 # Duplicate View
 
-Duplicate the selected view. It’s added to the table and a new tab showing that view is added to the Graph View.
+Duplicates the selected view. It’s added to the table and a new tab showing that view is added to the Graph View.
 
 # Rename View
 
-Open a prompt to change the name of the selected view. The new name must be unique.
+Opens a prompt to change the name of the selected view. The new name must be unique.
 
 # Delete View
 
-Delete the selected view both from the table and the Graph View.
+Deletes the selected view both from the table and the Graph View.
 
 # Search View
 
