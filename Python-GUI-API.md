@@ -218,3 +218,192 @@ module_id_list = [11, 38]            #build a list of module ids
 
 gui.select_module(module_id_list)    #selects modules in HAL GUI Graph View
 ```
+
+### Pass list of module ids ###
+
+# Deselect Items
+
+The functions `deselect`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-funtion-deselect), `deselect_gate`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_gate), `deselect_net`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_net) and `deselect_module`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_module) are used to **deselect items**. For convenience, they allow a variety of parameters to be passed. Examples of how to use these functions in python are shown below. Note that the used ids of the gates, nets and modules in the examples are not necessarily valid for every netlist. Please make sure to use valid ids.
+
+## Use of Funtion `deselect` ##
+
+The function `deselect` is overloaded and allows various parameters to be passed. It's possible to [pass a single gate, net or module](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-gate-net-or-module-1), [a singe list of gates, nets or modules](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-a-single-list-of-gates-nets-or-module-objects-1), [lists of gates, nets and modules](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-lists-of-gates-nets-and-module-objects-1) or [lists of gate ids, net ids and module ids](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-lists-of-gate-ids-net-ids-and-module-ids-1).
+
+### Pass single gate, net or module ###
+
+```python
+gate = netlist.get_gate_by_id(13)       #fetches gate with id 13 from netlist
+net = netlist.get_net_by_id(37)         #fetches net with id 37 from netlist
+module = netlist.get_module_by_id(11)   #fetches module with id 0 from netlist
+
+gui.deselect(gate)                      #deselects gate in HAL GUI Graph View
+gui.deselect(net)                       #deselects net in HAL GUI Graph View
+gui.deselect(module)                    #deselects module in HAL GUI Graph View
+```
+
+### Pass a single list of gates, nets or module objects ###
+
+```python
+some_gate = netlist.get_gate_by_id(13)          #fetches gate with id 13 from netlist
+another_gate = netlist.get_gate_by_id(37)       #fetches gate with id 37 from netlist
+
+some_net = netlist.get_net_by_id(528)           #fetches net with id 528 from netlist
+another_net = netlist.get_net_by_id(491)        #fetches net with id 491 from netlist
+
+some_module = netlist.get_module_by_id(11)      #fetches module with id 11 from netlist
+another_module = netlist.get_module_by_id(38)   #fetches module with id 38 from netlist
+    
+gate_list = [some_gate, another_gate]           #build a list of gates
+net_list = [some_net, another_net]              #build a list of nets
+module_list = [some_module, another_module]     #build a list of modules
+
+gui.deselect(gate_list)                         #deselects gates in HAL GUI Graph View
+gui.deselect(net_list)                          #deselects nets in HAL GUI Graph View
+gui.deselect(module_list)                       #deselects modules in HAL GUI Graph View
+```
+
+### Pass lists of gates, nets and module objects ###
+
+```python
+some_gate = netlist.get_gate_by_id(13)           #fetches gate with id 13 from netlist
+another_gate = netlist.get_gate_by_id(37)        #fetches gate with id 37 from netlist
+
+some_net = netlist.get_net_by_id(528)            #fetches net with id 528 from netlist
+another_net = netlist.get_net_by_id(491)         #fetches net with id 491 from netlist
+
+some_module = netlist.get_module_by_id(11)       #fetches module with id 11 from netlist
+another_module = netlist.get_module_by_id(38)    #fetches module with id 38 from netlist
+    
+gate_list = [some_gate, another_gate]            #build a list of gates
+net_list = [some_net, another_net]               #build a list of nets
+module_list = [some_module, another_module]      #build a list of modules
+
+gui.deselect(gate_list, net_list, module_list)   #deselects gates in HAL GUI Graph View
+```
+
+### Pass lists of gate ids, net ids and module ids ###
+
+```python    
+gate_id = [13, 37]                            #build a list of gate ids
+net_ids = [528, 491]                          #build a list of net ids
+module_ids = [11, 38]                         #build a list of module ids
+
+gui.deselect(gate_ids, net_ids, module_ids)   #deselects gates in HAL GUI Graph View
+```
+
+## Use of Function `deselect_gate` ##
+
+The function `deselect_gate` is overloaded and allows various parameters to be passed. It's possible to [pass a single gate](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-gate-object-1), [a single gate id](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-gate-id-1), [a list of gates](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-list-of-gate-objects-1) or [a list of gate ids](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-list-of-gate-ids-1).
+
+### Pass single gate object ###
+
+```python
+gate = netlist.get_gate_by_id(13)   #fetches gate with id 13 from netlist
+
+gui.deselect_gate(gate)             #deselects gate in HAL GUI Graph View
+```
+
+### Pass single gate id ###
+
+```python
+gate_id = 13                 #save gate id
+
+gui.deselect_gate(gate_id)   #deselects gate in HAL GUI Graph View
+```
+
+### Pass list of gate objects ###
+
+```python
+some_gate = netlist.get_gate_by_id(13)      #fetches gate with id 13 from netlist
+another_gate = netlist.get_gate_by_id(37)   #fetches gate with id 37 from netlist
+
+gate_list = [some_gate , another_gate]      #build a list of gates
+
+gui.deselect_gate(gate_list)                #deselects gates in HAL GUI Graph View
+```
+
+### Pass list of gate ids ###
+
+```python
+gate_id_list = [13, 37]          #build a list of gate ids
+
+gui.deselect_gate(gate_id_list)  #deselects gates in HAL GUI Graph View
+```
+
+## Use of Function `deselect_net` ##
+
+The function `deselect_net` is overloaded and allows various parameters to be passed.
+
+### Pass single net object ###
+
+```python
+net = netlist.get_net_by_id(528)   #fetches net with id 528 from netlist
+
+gui.deselect_net(net)              #deselects net in HAL GUI Graph View
+```
+
+### Pass single net id ###
+
+```python
+net_id = 528               #save net id
+
+gui.deselect_net(net_id)   #deselects net in HAL GUI Graph View
+```
+
+### Pass list of net objects ###
+
+```python
+some_net = netlist.get_net_by_id(528)      #fetches net with id 528 from netlist
+another_net = netlist.get_net_by_id(491)   #fetches net with id 491 from netlist
+
+net_list = [some_net , another_net]        #build a list of nets
+
+gui.deselect_net(net_list)                 #deselects nets in HAL GUI Graph View
+```
+
+### Pass list of net ids ###
+
+```python
+net_id_list = [528, 491]        #build a list of net ids
+
+gui.deselect_net(net_id_list)   #deselects nets in HAL GUI Graph View
+```
+
+## Use of Function `deselect_module` ##
+
+The function `deselect_module` is overloaded and allows various parameters to be passed.
+
+### Pass single module object ###
+
+```python
+module = netlist.get_module_by_id(11)   #fetches module with id 11 from netlist
+
+gui.deselect_module(module)             #deselects module in HAL GUI Graph View
+```
+
+### Pass single module id ###
+
+```python
+module_id = 11                   #save module id
+
+gui.deselect_module(module_id)   #deselects module in HAL GUI Graph View
+```
+
+### Pass list of module objects ###
+
+```python
+some_module = netlist.get_module_by_id(11)      #fetches module with id 11 from netlist
+another_module = netlist.get_module_by_id(38)   #fetches module with id 38 from netlist
+
+module_list = [some_module , another_module]    #build a list of modules
+
+gui.deselect_module(module_list)                #deselects modules in HAL GUI Graph View
+```
+
+### Pass list of module ids ###
+
+```python
+module_id_list = [11, 38]             #build a list of module ids
+
+gui.deselect_module(module_id_list)   #deselects modules in HAL GUI Graph View
+```
