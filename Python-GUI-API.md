@@ -38,7 +38,7 @@ The functions `select`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use
 
 ## Use of Funtion `select` ##
 
-The function `select` is overloaded and allows various parameters to be passed.
+The function `select` is overloaded and allows various parameters to be passed. It's possible to [pass a single gate, net or module](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-single-gate-net-or-module), [a singe list of gates, nets or modules](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-a-single-list-of-gates-nets-or-module-objects), [lists of gates, nets and modules](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-lists-of-gates-nets-and-module-objects), [lists of gate ids, net ids and module ids](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-lists-of-gate-ids-net-ids-and-module-ids).
 
 ### Pass single gate, net or module ###
 
@@ -52,7 +52,7 @@ gui.select(net)                        #selects net in HAL GUI Graph View
 gui.select(module)                     #selects module in HAL GUI Graph View
 ```
 
-### Pass a list of gates, nets or module objects ###
+### Pass a single list of gates, nets or module objects ###
 
 ```python
 some_gate = netlist.get_gate_by_id(13)          #fetches gate with id 13 from netlist
