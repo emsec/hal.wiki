@@ -19,7 +19,7 @@ Opens a prompt to change the name of the selected grouping. The new name must be
 
 # Change Grouping Color
 
-Opens a prompt to change the color of the selected grouping. The new color does change in the table and in the Graph View.
+Opens a prompt to change the color of the selected grouping. The table and the Graph View are updated with the newly chosen color.
 
 # Add Grouping to Selection
 
