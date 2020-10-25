@@ -143,7 +143,7 @@ gui.select_gate(gate_id_list)    #selects gates in HAL GUI Graph View
 
 ## Use of Function `select_net` ##
 
-The function `select_net` is overloaded and allows various parameters to be passed.
+The function `select_net` is overloaded and allows various parameters to be passed. It's possible to [pass a single net](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-net-object), [a single net id](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-net-id), [a list of nets](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-list-of-net-objects) or [a list of net ids](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-list-of-net-ids).
 
 ### Pass single net object ###
 
@@ -182,7 +182,7 @@ gui.select_net(net_id_list)    #selects nets in HAL GUI Graph View
 
 ## Use of Function `select_module` ##
 
-The function `select_module` is overloaded and allows various parameters to be passed.
+The function `select_module` is overloaded and allows various parameters to be passed. It's possible to [pass a single module](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-module-object), [a single module id](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-module-id), [a list of modules](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-list-of-module-objects) or [a list of module ids](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-list-of-module-ids).
 
 ### Pass single module object ###
 
