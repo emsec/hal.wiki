@@ -11,7 +11,7 @@ Right clicking a grouping in the table opens the context menu. It allows the act
 
 # Create New Grouping
 
-Creates a new Grouping.
+Creates a new, empty Grouping.
 
 # Rename Grouping
 
