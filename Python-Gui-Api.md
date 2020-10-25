@@ -45,7 +45,7 @@ The function `select` is overloaded and allows various parameters to be passed.
 ```python
 gate = netlist.get_gate_by_id(13)      #fetches gate with id 13 from netlist
 net = netlist.get_net_by_id(37)        #fetches net with id 37 from netlist
-module = netlist.get_module_by_id(0)   #fetches module with id 0 from netlist
+module = netlist.get_module_by_id(11)   #fetches module with id 0 from netlist
 
 gui.select(gate)                       #selects gate in HAL GUI Graph View
 gui.select(net)                        #selects net in HAL GUI Graph View
@@ -130,7 +130,7 @@ another_gate = netlist.get_gate_by_id(37)   #fetches gate with id 37 from netlis
 
 gate_list = [some_gate , another_gate]      #build a list of gates
 
-gui.select_gates(gate_list)                 #selects gates in HAL GUI Graph View
+gui.select_gate(gate_list)                  #selects gates in HAL GUI Graph View
 ```
 
 ### Pass list of gate ids ###
@@ -138,7 +138,7 @@ gui.select_gates(gate_list)                 #selects gates in HAL GUI Graph View
 ```python
 gate_id_list = [13, 37]          #build a list of gate ids
 
-gui.select_gates(gate_id_list)   #selects gates in HAL GUI Graph View
+gui.select_gate(gate_id_list)    #selects gates in HAL GUI Graph View
 ```
 
 ## Use of Function `select_net` ##
@@ -148,15 +148,15 @@ The function `select_net` is overloaded and allows various parameters to be pass
 ### Pass single net object ###
 
 ```python
-net = netlist.get_net_by_id(11)   #fetches net with id 11 from netlist
+net = netlist.get_net_by_id(528)   #fetches net with id 528 from netlist
 
-gui.select_net(net)               #selects net in HAL GUI Graph View
+gui.select_net(net)                #selects net in HAL GUI Graph View
 ```
 
 ### Pass single net id ###
 
 ```python
-net_id = 11               #save net id
+net_id = 528             #save net id
 
 gui.select_net(net_id)   #selects net in HAL GUI Graph View
 ```
@@ -164,18 +164,57 @@ gui.select_net(net_id)   #selects net in HAL GUI Graph View
 ### Pass list of net objects ###
 
 ```python
-some_net = netlist.get_net_by_id(11)      #fetches net with id 11 from netlist
-another_net = netlist.get_net_by_id(38)   #fetches net with id 38 from netlist
+some_net = netlist.get_net_by_id(528)      #fetches net with id 528 from netlist
+another_net = netlist.get_net_by_id(491)   #fetches net with id 491 from netlist
 
-net_list = [some_net , another_net]       #build a list of nets
+net_list = [some_net , another_net]        #build a list of nets
 
-gui.select_nets(net_list)                 #selects nets in HAL GUI Graph View
+gui.select_net(net_list)                   #selects nets in HAL GUI Graph View
 ```
 
 ### Pass list of net ids ###
 
 ```python
-net_id_list = [11, 38]         #build a list of net ids
+net_id_list = [528, 491]       #build a list of net ids
 
-gui.select_nets(net_id_list)   #selects nets in HAL GUI Graph View
+gui.select_net(net_id_list)    #selects nets in HAL GUI Graph View
+```
+
+## Use of Function `select_module` ##
+
+The function `select_module` is overloaded and allows various parameters to be passed.
+
+### Pass single module object ###
+
+```python
+module = netlist.get_module_by_id(11)   #fetches module with id 11 from netlist
+
+gui.select_module(module)               #selects module in HAL GUI Graph View
+```
+
+### Pass single module id ###
+
+```python
+module_id = 11                 #save module id
+
+gui.select_module(module_id)   #selects module in HAL GUI Graph View
+```
+
+### Pass list of module objects ###
+
+```python
+some_module = netlist.get_module_by_id(11)      #fetches module with id 11 from netlist
+another_module = netlist.get_module_by_id(38)   #fetches module with id 38 from netlist
+
+module_list = [some_module , another_module]    #build a list of modules
+
+gui.select_module(module_list)                  #selects modules in HAL GUI Graph View
+```
+
+### Pass list of module ids ###
+
+```python
+module_id_list = [11, 38]            #build a list of module ids
+
+gui.select_module(module_id_list)    #selects modules in HAL GUI Graph View
 ```
