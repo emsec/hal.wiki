@@ -23,7 +23,7 @@ Opens a prompt to change the color of the selected grouping. The table and the G
 
 # Add Grouping to Selection
 
-Adds all [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.com/emsec/hal/wiki/Net) and [modules](https://github.com/emsec/hal/wiki/Module) assigned to the selected grouping to the current [selection](https://github.com/emsec/hal/wiki/Selection).
+Adds all [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.com/emsec/hal/wiki/Net) and [modules](https://github.com/emsec/hal/wiki/Module) associated with the selected grouping to the current [selection](https://github.com/emsec/hal/wiki/Selection).
 
 # Delete Grouping
 
