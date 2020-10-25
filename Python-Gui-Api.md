@@ -128,7 +128,7 @@ gui.select_gate(gate_id)   #selects gate in HAL GUI Graph View
 some_gate = netlist.get_gate_by_id(13)      #fetches gate with id 13 from netlist
 another_gate = netlist.get_gate_by_id(37)   #fetches gate with id 37 from netlist
 
-gate_list = [some_gate, another_gate]       #build a list of gates
+gate_list = [some_gate , another_gate]      #build a list of gates
 
 gui.select_gates(gate_list)                 #selects gates in HAL GUI Graph View
 ```
@@ -136,7 +136,46 @@ gui.select_gates(gate_list)                 #selects gates in HAL GUI Graph View
 ### Pass list of gate ids ###
 
 ```python
-gate_id_list = [some_gate, another_gate]       #build a list of gate ids
+gate_id_list = [13, 37]          #build a list of gate ids
 
-gui.select_gates(gate_id_list)                 #selects gates in HAL GUI Graph View
+gui.select_gates(gate_id_list)   #selects gates in HAL GUI Graph View
+```
+
+## Use of Function `select_net` ##
+
+The function `select_net` is overloaded and allows various parameters to be passed.
+
+### Pass single net object ###
+
+```python
+net = netlist.get_net_by_id(11)   #fetches net with id 11 from netlist
+
+gui.select_net(net)               #selects net in HAL GUI Graph View
+```
+
+### Pass single net id ###
+
+```python
+net_id = 11               #save net id
+
+gui.select_net(net_id)   #selects net in HAL GUI Graph View
+```
+
+### Pass list of net objects ###
+
+```python
+some_net = netlist.get_net_by_id(11)      #fetches net with id 11 from netlist
+another_net = netlist.get_net_by_id(38)   #fetches net with id 38 from netlist
+
+net_list = [some_net , another_net]       #build a list of nets
+
+gui.select_nets(net_list)                 #selects nets in HAL GUI Graph View
+```
+
+### Pass list of net ids ###
+
+```python
+net_id_list = [11, 38]         #build a list of net ids
+
+gui.select_nets(net_id_list)   #selects nets in HAL GUI Graph View
 ```
