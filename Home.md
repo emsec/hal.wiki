@@ -23,7 +23,7 @@
     * [Log Widget](Log-Widget) (TODO) -
     * [Python Editor Widget](Python-Editor-Widget) (TODO) -
     * [Python Console Widget](Python-Console-Widget) (TODO) -
-    * [Python GUI API](Python-GUI-API) (TODO) -
+    * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
   
 * Advanced Functionalities
   * [Provided Plugins](Provided-Plugins) (TODO) - The set of plugins that come with the off-the-shelf variant of HAL.
