@@ -231,7 +231,7 @@ gui.select(some_gate_id_list)                                     #selects gates
 gui.select(another_gate_id_list, clear_current_selection=False)   #adds the gates to HAL GUI Graph View selection
 ```
 
-By default, when selecting items, the Graph View zooms and moves to show the newly selected items. To disable this behavior pass `navigate_to_selection= False` to the function.
+By default, when selecting items, the Graph View zooms and moves to show the newly selected items. To disable this behavior pass `navigate_to_selection=False` to the function.
 
 # Deselect Items
 
