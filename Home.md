@@ -17,8 +17,8 @@
     * [Selection](Selection) (TODO) -
     * [Graph View](Graph-View) (TODO) -
     * [Modules Widget](Module-Widget) (TODO) -
-    * [View Manager Widget](View-Manager-Widget) - See, search, open, rename and delete views.
-    * [Groupings Widget](Groupings-Widget) (WIP) -
+    * [View Manager Widget](View-Manager-Widget) - Overview, search, open, rename and delete views.
+    * [Groupings Widget](Groupings-Widget) (WIP) - Overview, rename, color, select and delete groupings.  
     * [Selection Details Widget](Selection-Details-Widget) (TODO) -
     * [Log Widget](Log-Widget) (TODO) -
     * [Python Editor Widget](Python-Editor-Widget) (TODO) -
