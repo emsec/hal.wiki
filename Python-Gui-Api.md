@@ -34,7 +34,7 @@ selected_module_ids = selected_item_ids[2]            #tuple index 2 holds the l
 
 # Select Items
 
-The functions `select`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select), `select_gate`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select_gate), `select_net`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select_net) and `select_module`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select_module) are used to **select items**. For convenience, they allow a variety of parameters to be passed. Examples of how to use these function in python are shown below. Note that the used ids of the gates, nets and modules in the examples are not necessarily valid for every netlist. Please make sure to use valid ids.
+The functions `select`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select), `select_gate`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select-gate), `select_net`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select-net) and `select_module`[↓](https://github.com/emsec/hal/wiki/Python-Gui-Api#use-of-funtion-select-module) are used to **select items**. For convenience, they allow a variety of parameters to be passed. Examples of how to use these function in python are shown below. Note that the used ids of the gates, nets and modules in the examples are not necessarily valid for every netlist. Please make sure to use valid ids.
 
 ## Use of Funtion `select` ##
 
