@@ -14,16 +14,16 @@
     * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
     * [Endpoint](Endpoint) - The point where a net connects to a gate.
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
+    * [Selection](Selection) (TODO) -
     * [Graph View](Graph-View) (TODO) -
     * [Modules Widget](Module-Widget) (TODO) -
     * [View Manager Widget](View-Manager-Widget) - See, search, open, rename and delete views.
-    * [Groupings Widget](Groupings-Widget) (TODO) -
+    * [Groupings Widget](Groupings-Widget) (WIP) -
     * [Selection Details Widget](Selection-Details-Widget) (TODO) -
     * [Log Widget](Log-Widget) (TODO) -
     * [Python Editor Widget](Python-Editor-Widget) (TODO) -
     * [Python Console Widget](Python-Console-Widget) (TODO) -
     * [Python Gui Api](Python-Gui-Api) (TODO) -
-    * [Concept of Selections](Selection) (TODO) -
   
 * Advanced Functionalities
   * [Provided Plugins](Provided-Plugins) (TODO) - The set of plugins that come with the off-the-shelf variant of HAL.
