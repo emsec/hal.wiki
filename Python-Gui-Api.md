@@ -34,9 +34,9 @@ selected_module_ids = selected_modules[2]             #tuple index 2 holds the l
 
 # Select Items
 
-The functions `select`, `select_gate`, `select_net` and `select_module` are used to **select items**.
+The functions `select`, `select_gate`, `select_net` and `select_module` are used to **select items**. For convenience, they allow a variety of parameters to be passed. Examples of how to use these function in python are shown below. Note that the used ids of the gates, nets and modules in the examples are not necessarily valid in every netlist. Please make sure to use valid ids in your code.
 
-## Use of funtion select ##
+## Use of Funtion `select` ##
 
 The function `select` is overloaded and allows various parameters to be passed.
 
@@ -97,7 +97,46 @@ gui.select(gate_list, net_list, module_list)    #selects gates in HAL GUI Graph 
 ```python    
 gate_id = [13, 37]                          #build a list of gate ids
 net_ids = [528, 491]                        #build a list of net ids
-module_ids = [11, 38]                        #build a list of module ids
+module_ids = [11, 38]                       #build a list of module ids
 
-gui.select(gate_ids, net_ids, module_ids)    #selects gates in HAL GUI Graph View
+gui.select(gate_ids, net_ids, module_ids)   #selects gates in HAL GUI Graph View
+```
+
+## Use of Function `select_gate` ##
+
+The function `select_gate` is overloaded and allows various parameters to be passed.
+
+### Pass single gate object ###
+
+```python
+gate = netlist.get_gate_by_id(13)   #fetches gate with id 13 from netlist
+
+gui.select_gate(gate)               #selects gate in HAL GUI Graph View
+```
+
+### Pass single gate id ###
+
+```python
+gate_id = 13               #save gate id
+
+gui.select_gate(gate_id)   #selects gate in HAL GUI Graph View
+```
+
+### Pass list of gate objects ###
+
+```python
+some_gate = netlist.get_gate_by_id(13)      #fetches gate with id 13 from netlist
+another_gate = netlist.get_gate_by_id(37)   #fetches gate with id 37 from netlist
+
+gate_list = [some_gate, another_gate]       #build a list of gates
+
+gui.select_gates(gate_list)                 #selects gates in HAL GUI Graph View
+```
+
+### Pass list of gate ids ###
+
+```python
+gate_id_list = [some_gate, another_gate]       #build a list of gate ids
+
+gui.select_gates(gate_id_list)                 #selects gates in HAL GUI Graph View
 ```
