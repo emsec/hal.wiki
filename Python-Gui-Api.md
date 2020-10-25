@@ -4,25 +4,33 @@ The **Python GUI API** enables access to the HAL GUI through the [Python Console
 
 The functions `get_selected_gates`, `get_selected_nets`, `get_selected_modules`, and `get_selected_items` are used to **retrieve items** which are **currently selected** in the Graph View of the HAL GUI.
 
-    selected_gates = gui.get_selected_gates()                #returns a list of all selected gates
-    selected_nets = gui.get_selected_nets()                  #returns a list of all selected nets
-    selected_modules = selected_gui.get_selected_modules()   #returns a list of all selected modules
+```python
+selected_gates = gui.get_selected_gates()       #returns a list of all selected gates
+selected_nets = gui.get_selected_nets()         #returns a list of all selected nets
+selected_modules = gui.get_selected_modules()   #returns a list of all selected modules
 
-    selected_items = gui.get_selected_items()                #returns a tuple containing the lists of all selected gate, nets and modules
-    selected_gates = selected_items[0]                       #tuple index 0 holds the list of all selected gates
-    selected_nets = selected_items[1]                        #tuple index 1 holds the list of all selected nets
-    selected_modules = selected_modules[2]                   #tuple index 2 holds the list of all selected modules
+
+selected_items = gui.get_selected_items()       #returns a tuple containing the lists of all selected gate, nets and modules
+
+selected_gates = selected_items[0]              #tuple index 0 holds the list of all selected gates
+selected_nets = selected_items[1]               #tuple index 1 holds the list of all selected nets
+selected_modules = selected_modules[2]          #tuple index 2 holds the list of all selected modules
+```
 
 The functions `get_selected_gate_ids`, `get_selected_net_ids`, `get_selected_module_ids`, and `get_selected_item_ids` are used to **retrieve item ids** of items which are **currently selected** in the Graph View of the HAL GUI.
 
-    selected_gate_ids = gui.get_selected_gate_ids()                #returns a list of all selected gate ids
-    selected_net_ids = gui.get_selected_net_ids()                  #returns a list of all selected net ids
-    selected_module_ids = selected_gui.get_selected_module_ids()   #returns a list of all selected module ids
+```python
+selected_gate_ids = gui.get_selected_gate_ids()       #returns a list of all selected gate ids
+selected_net_ids = gui.get_selected_net_ids()         #returns a list of all selected net ids
+selected_module_ids = gui.get_selected_module_ids()   #returns a list of all selected module ids
 
-    selected_item_ids = gui.get_selected_item_ids()                #returns a tuple containing the lists of all selected gate ids, net ids and module ids
-    selected_gate_ids = selected_items[0]                          #tuple index 0 holds the list of all selected gate ids
-    selected_net_ids = selected_items[1]                           #tuple index 1 holds the list of all selected net ids
-    selected_module_ids = selected_modules[2]                      #tuple index 2 holds the list of all selected module ids
+
+selected_item_ids = gui.get_selected_item_ids()       #returns a tuple containing the lists of all selected gate ids, net ids and module ids
+
+selected_gate_ids = selected_items[0]                 #tuple index 0 holds the list of all selected gate ids
+selected_net_ids = selected_items[1]                  #tuple index 1 holds the list of all selected net ids
+selected_module_ids = selected_modules[2]             #tuple index 2 holds the list of all selected module ids
+```
 
 # Select Items
 
@@ -34,30 +42,62 @@ The function `select` is overloaded and allows various parameters to be passed.
 
 ### Pass single gate, net or module ###
 
-    gate = netlist.get_gate_by_id(13)      #fetches gate with id 13 from netlist
-    net = netlist.get_net_by_id(37)        #fetches net with id 37 from netlist
-    module = netlist.get_module_by_id(0)   #fetches module with id 0 from netlist
+```python
+gate = netlist.get_gate_by_id(13)      #fetches gate with id 13 from netlist
+net = netlist.get_net_by_id(37)        #fetches net with id 37 from netlist
+module = netlist.get_module_by_id(0)   #fetches module with id 0 from netlist
 
-    gui.select(gate)                       #selects gate in HAL GUI Graph View
-    gui.select(net)                        #selects net in HAL GUI Graph View
-    gui.select(module)                     #selects module in HAL GUI Graph View
+gui.select(gate)                       #selects gate in HAL GUI Graph View
+gui.select(net)                        #selects net in HAL GUI Graph View
+gui.select(module)                     #selects module in HAL GUI Graph View
+```
 
 ### Pass a list of gates, nets or module objects ###
+
+```python
+some_gate = netlist.get_gate_by_id(13)          #fetches gate with id 13 from netlist
+another_gate = netlist.get_gate_by_id(37)       #fetches gate with id 37 from netlist
+
+some_net = netlist.get_net_by_id(528)           #fetches net with id 528 from netlist
+another_net = netlist.get_net_by_id(491)        #fetches net with id 491 from netlist
+
+some_module = netlist.get_module_by_id(11)      #fetches module with id 11 from netlist
+another_module = netlist.get_module_by_id(38)   #fetches module with id 38 from netlist
     
-    some_gate = netlist.get_gate_by_id(13)          #fetches gate with id 13 from netlist
-    another_gate = netlist.get_gate_by_id(37)       #fetches gate with id 37 from netlist
+gate_list = [some_gate, another_gate]           #build a list of gates
+net_list = [some_net, another_net]              #build a list of nets
+module_list = [some_module, another_module]     #build a list of modules
 
-    some_net = netlist.get_net_by_id(528)           #fetches net with id 528 from netlist
-    another_net = netlist.get_net_by_id(491)        #fetches net with id 491 from netlist
+gui.select(gate_list)                           #selects gates in HAL GUI Graph View
+gui.select(net_list)                            #selects nets in HAL GUI Graph View
+gui.select(module_list)                         #selects modules in HAL GUI Graph View
+```
 
-    some_module = netlist.get_module_by_id(11)      #fetches module with id 11 from netlist
-    another_module = netlist.get_module_by_id(38)   #fetches module with id 38 from netlist
+### Pass lists of gates, nets and module objects ###
+
+```python
+some_gate = netlist.get_gate_by_id(13)          #fetches gate with id 13 from netlist
+another_gate = netlist.get_gate_by_id(37)       #fetches gate with id 37 from netlist
+
+some_net = netlist.get_net_by_id(528)           #fetches net with id 528 from netlist
+another_net = netlist.get_net_by_id(491)        #fetches net with id 491 from netlist
+
+some_module = netlist.get_module_by_id(11)      #fetches module with id 11 from netlist
+another_module = netlist.get_module_by_id(38)   #fetches module with id 38 from netlist
     
-    gate_list = [some_gate, another_gate]           #build a list of gates
-    net_list = [some_net, another_net]              #build a list of nets
-    module_list = [some_module, another_module]     #build a list of modules
+gate_list = [some_gate, another_gate]           #build a list of gates
+net_list = [some_net, another_net]              #build a list of nets
+module_list = [some_module, another_module]     #build a list of modules
 
-    gui.select(gate_list)                           #selects gates in HAL GUI Graph View
-    gui.select(net_list)                            #selects nets in HAL GUI Graph View
-    gui.select(module_list)                         #selects modules in HAL GUI Graph View
-     
+gui.select(gate_list, net_list, module_list)    #selects gates in HAL GUI Graph View
+```
+
+### Pass lists of gate ids, net ids and module ids ###
+
+```python    
+gate_id = [13, 37]                          #build a list of gate ids
+net_ids = [528, 491]                        #build a list of net ids
+module_ids = [11, 38]                        #build a list of module ids
+
+gui.select(gate_ids, net_ids, module_ids)    #selects gates in HAL GUI Graph View
+```
