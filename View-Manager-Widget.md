@@ -1,12 +1,18 @@
 The **View Manager Widget** provides a table of all existing [views](https://github.com/emsec/hal/wiki/View). From there views can be created, (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched and deleted.
 
+![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/view_manager/view_manager_location.png)
+
 # Toolbar Actions
 
-The toolbar on the top of the widget allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view), [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view) and [Search View](https://github.com/emsec/hal/wiki/View-Manager-Widget#search-view).
+The toolbar on the top of the widget allows the actions [Create New View (1)](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View (2)](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View (3)](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View (4)](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view), [Delete View (5)](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view) and [Search View (6)](https://github.com/emsec/hal/wiki/View-Manager-Widget#search-view).
+
+![View Manager Toolbar Actions](https://github.com/emsec/hal/blob/master/wiki_images/view_manager/view_manager_toolbar_actions.png)
 
 # Context Menu Actions
 
-Right clicking a view in the table opens the context menu. It allows the actions [Create New View](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view) and [Delete View](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view).
+Right clicking a view in the table opens the context menu. It allows the actions [Create New View (1)](https://github.com/emsec/hal/wiki/View-Manager-Widget#create-new-view), [Open View (2)](https://github.com/emsec/hal/wiki/View-Manager-Widget#open-view), [Duplicate View (3)](https://github.com/emsec/hal/wiki/View-Manager-Widget#duplicate-view), [Rename View (4)](https://github.com/emsec/hal/wiki/View-Manager-Widget#rename-view) and [Delete View (5)](https://github.com/emsec/hal/wiki/View-Manager-Widget#delete-view).
+
+![View Manager Context Menu Actions](https://github.com/emsec/hal/blob/master/wiki_images/view_manager/view_manager_context_menu_actions.png)
 
 # Create New View
 
