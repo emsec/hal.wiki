@@ -38,7 +38,7 @@ The functions `select`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use
 
 ## Use of Funtion `select` ##
 
-The function `select` is overloaded and allows various parameters to be passed. It's possible to [pass a single gate, net or module](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-single-gate-net-or-module), [a singe list of gates, nets or modules](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-a-single-list-of-gates-nets-or-module-objects), [lists of gates, nets and modules](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-lists-of-gates-nets-and-module-objects), [lists of gate ids, net ids and module ids](https://github.com/emsec/hal/wiki/Python-GUI-API/_edit#pass-lists-of-gate-ids-net-ids-and-module-ids).
+The function `select` is overloaded and allows various parameters to be passed. It's possible to [pass a single gate, net or module](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-single-gate-net-or-module), [a singe list of gates, nets or modules](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-a-single-list-of-gates-nets-or-module-objects), [lists of gates, nets and modules](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-lists-of-gates-nets-and-module-objects), [lists of gate ids, net ids and module ids](https://github.com/emsec/hal/wiki/Python-GUI-API#pass-lists-of-gate-ids-net-ids-and-module-ids).
 
 ### Pass single gate, net or module ###
 
