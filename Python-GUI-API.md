@@ -1,4 +1,4 @@
-The **Python GUI API** enables access to the HAL GUI through the [Python Console](https://github.com/emsec/hal/wiki/Python-Console-Widget) and through python scripts executed in the [Python Editor](https://github.com/emsec/hal/wiki/Python-Editor-Widget). The **Python GUI API** allows interacting with the current [selection](https://github.com/emsec/hal/wiki/Selection) of the [Graph View](https://github.com/emsec/hal/wiki/Graph-View). The python code can [retrieve](https://github.com/emsec/hal/wiki/Python-GUI-API#retrieve-items-and-item-ids) [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.com/emsec/hal/wiki/Net) and [modules](https://github.com/emsec/hal/wiki/Module) of the current selection as well as [select](https://github.com/emsec/hal/wiki/Python-GUI-API#select-items) and deselect them from it. The HAL Python Environment provides the variable `gui` to interact with the **Python GUI API**. It can be used in python scripts in the Python Editor and in the Python Console.
+The **Python GUI API** enables access to the HAL GUI through the [Python Console](https://github.com/emsec/hal/wiki/Python-Console-Widget) and through python scripts executed in the [Python Editor](https://github.com/emsec/hal/wiki/Python-Editor-Widget). The **Python GUI API** allows interacting with the current [selection](https://github.com/emsec/hal/wiki/Selection) of the [Graph View](https://github.com/emsec/hal/wiki/Graph-View). The python code can [retrieve](https://github.com/emsec/hal/wiki/Python-GUI-API#retrieve-items-and-item-ids) [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.com/emsec/hal/wiki/Net) and [modules](https://github.com/emsec/hal/wiki/Module) of the current selection as well as [select](https://github.com/emsec/hal/wiki/Python-GUI-API#select-items) and [deselect](https://github.com/emsec/hal/wiki/Python-GUI-API#deselect-items) them from it. The HAL Python Environment provides the variable `gui` to interact with the **Python GUI API**. It can be used in python scripts in the Python Editor and in the Python Console.
 
 # Retrieve Items and Item IDs
 
@@ -223,7 +223,13 @@ gui.select_module(module_id_list)    #selects modules in HAL GUI Graph View
 
 # Deselect Items
 
-The functions `deselect`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-funtion-deselect), `deselect_gate`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_gate), `deselect_net`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_net) and `deselect_module`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_module) are used to **deselect items**. For convenience, they allow a variety of parameters to be passed. Examples of how to use these functions in python are shown below. Note that the used ids of the gates, nets and modules in the examples are not necessarily valid for every netlist. Please make sure to use valid ids.
+The functions `deselect_all_items`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-funtion-deselect_all_items), `deselect`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-funtion-deselect), `deselect_gate`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_gate), `deselect_net`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_net) and `deselect_module`[↓](https://github.com/emsec/hal/wiki/Python-GUI-API#use-of-function-deselect_module) are used to **deselect items**. For convenience, they allow a variety of parameters to be passed. Examples of how to use these functions in python are shown below. Note that the used ids of the gates, nets and modules in the examples are not necessarily valid for every netlist. Please make sure to use valid ids.
+
+## Use of Funtion `deselect_all_items` ##
+
+```python
+gui.deselect_all_items() #deselects all items in HAL GUI Graph View
+```
 
 ## Use of Funtion `deselect` ##
 
