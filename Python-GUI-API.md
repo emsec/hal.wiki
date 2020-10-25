@@ -218,8 +218,20 @@ module_id_list = [11, 38]            #build a list of module ids
 
 gui.select_module(module_id_list)    #selects modules in HAL GUI Graph View
 ```
+## Optional Parameters ##
+Note that each type of select-funtion has two optional parameters to change its behavior.
 
-### Pass list of module ids ###
+By default, before selecting items, the current selection gets cleared. If items should be added to the already existing selection pass the parameter `clear_current_selection = False` to the function.
+
+```python
+some_gate_id_list = [42, 69]                                      #build a list of some gate ids
+another_gate_id_list = [19, 48]                                   #build a list of more gate ids
+
+gui.select(some_gate_id_list)                                     #selects gates in HAL GUI Graph View, previous selection is overwritten
+gui.select(another_gate_id_list, clear_current_selection=False)   #adds the gates to HAL GUI Graph View selection
+```
+
+By default, when selecting items, the Graph View zooms and moves to show the newly selected items. To disable this behavior pass `navigate_to_selection= False` to the function.
 
 # Deselect Items
 
