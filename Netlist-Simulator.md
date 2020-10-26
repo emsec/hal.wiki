@@ -54,9 +54,9 @@ To get the results of the simulation, the function `get_simulation_state` may be
 
 Furthermore, the simulation state holds a list of all events incurred during simulation that can be obtained using `get_events`. This list may also be expanded by the user by creating and adding a new event using `add_event`. The current simulation state of the simulator instance may be overwritten using `set_simulation_state`. More on these operations can be found in the official Python API documentation.
 
-# Generating a VCD File (Waveform)
+# Generating a Waveform File
 
-To assist the entire simulation process HAL can generate waveforms. Therefore, the function `generate_vcd(start_time, end_time)` has to be called, which returns the regarding vcd file as a string. The user has to specify a start and end time (in ps), to avoid the generation of unnecessary large traces. The vcd can be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net) or [Scansion](http://www.logicpoet.com/scansion/) (MacOS). A possible example looks like this:
+To assist thesimulation process, HAL can generate waveform files using the VCD file format. Fur this purpose, the function `generate_vcd` can be called to retrieve the contents of the respective VCD file as a string. The user simply has to specify a start and an end time (in ps) to avoid the generation of unnecessary large traces. The VCD can be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net) or [Scansion](http://www.logicpoet.com/scansion/) (MacOS). A possible example looks like this:
 
     f = open("trace.vcd", "w")
     f.write(sim.generate_vcd(0, 300000))
