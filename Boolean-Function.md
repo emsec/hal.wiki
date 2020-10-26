@@ -52,6 +52,8 @@ Additionally, two Boolean functions may also be combined by replacing a variable
 
 A Boolean function may be optimized by either converting it to *disjunctive normale form* (DNF) using `to_dnf` or applying the Quine-McCluskey algorithm using `optimize`. Furthermore, `is_dnf` can be used to verify whether a function is already in DNF.
 
+**Warning:** The runtime of `optimize` depends on the the underlying Quine–McCluskey algorithm (QMC), which may be exponential in the number of variables, so be careful with the Boolean functions you provide it with.
+
     func_dnf = func.to_dnf()
     func_opt = func.optimize()
 
