@@ -75,10 +75,8 @@ Furthermore, the simulation state holds a list of all events incurred during sim
 
 # Generating a Waveform File
 
-To assist thesimulation process, HAL can generate waveform files using the VCD file format. Fur this purpose, the function `generate_vcd` can be called to retrieve the contents of the respective VCD file as a string. The user simply has to specify a start and an end time (in ps) to avoid the generation of unnecessary large traces. The VCD can be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net) or [Scansion](http://www.logicpoet.com/scansion/) (MacOS). A possible example looks like this:
+To assist thesimulation process, HAL can generate waveform files using the VCD file format. Fur this purpose, the function `generate_vcd` can be called to write the current simulation instance to a waveform file. The user may specify a start and an end time (in ps) to avoid the generation of unnecessarily large traces. The VCD file can then be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net) or [Scansion](http://www.logicpoet.com/scansion/) (MacOS). An example looks like this:
 
 ```python
-f = open("trace.vcd", "w")
-f.write(sim.generate_vcd(0, 300000))
-f.close()
+sim.generate_vcd("trace.vcd", 0, 300000)
 ```
