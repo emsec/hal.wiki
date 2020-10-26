@@ -4,9 +4,11 @@ A **netlist** comprises of [gates](Gate) and [nets](Nets) and describes the conn
 
 In HAL, a netlist holds its ID, the path to the file the netlist has been read from, the name of the design, and the name of the targeted device. Additionally, it holds information about the underlying [gate library](Gate-Library) and keeps track of all its gates and nets. From within Python, the currently opened netlist is simply available via `netlist`. The ID can be retrieved using `get_id` and set using `set_id`. To get or set the path to the input file, use `get_input_filename` or `set_input_filename` respectively. Access to the design name and target device is provided by `get_design_name`, `set_design_name`, `get_device_name`, and `set_device_name`. The gate library can be retrieved using `get_gate_library`.
 
-    id = netlist.get_id()                     # get the id of the netlist
-    name = netlist.get_design_name()          # get the name of the design
-    netlist.set_device_name("example_chip")   # set the name of the target device
-    gl = netlist.get_gate_library()           # get the underlying gate library
+```python
+id = netlist.get_id()                     # get the id of the netlist
+name = netlist.get_design_name()          # get the name of the design
+netlist.set_device_name("example_chip")   # set the name of the target device
+gl = netlist.get_gate_library()           # get the underlying gate library
+```
 
 Furthermore, HAL provides the reverse engineer with the ability to add structure to the netlist during reversing. Therefore, [modules](Module) provide an easy way for modularization and hierarchization of the design. Additionally, [groupings](Grouping) can be used to temporarily store unordered sets of gates, nets, and modules during the reversing process. Both modules and groupings are actually part of the netlist and may be managed through functions provided by the netlist. These functions enable the creation, deletion, and retrieval of [gates](Gate), [nets](Net), [modules](Module), and [groupings](Grouping) and are describe in the respective chapters.
