@@ -4,53 +4,72 @@ The **netlist simulator** enables the reverse engineer to simulate selected part
 
 Similar to all other plugins, the netlist simulator can be loaded using the following Python snippet:
 
-    from hal_plugins import netlist_simulator
-    pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator")
+```python
+from hal_plugins import netlist_simulator
+
+pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator")
+```
 
 # Setting up the Simulator
 
 Before the simulation starts, a simulator instance needs to be created by calling 'create_simulator' on the plugin instance as follows:
 
-    sim = pl_sim.create_simulator()
+```python
+sim = pl_sim.create_simulator()
+```
 
 Now the user must specify the subset of the netlist he wants to simulate. For this purpose, a list of gates must be specified and passed to the simulator instance `sim` such that it can automatically determine input and output [nets](Net) of the subgraph. This can be done using the `add_gates` function as shown below.
 
-    gate_list = [g1, g2, g3, g4]   # collect gates to simulate in a list
-    sim.add_gates(sim_list)        # add the gates to the simulation instance
+```python
+gate_list = [g1, g2, g3, g4]   # collect gates to simulate in a list
+sim.add_gates(sim_list)        # add the gates to the simulation instance
+```
 
 As stated before, the simulator will automatically detect all inputs and outputs to the simulated subgraph. Using `get_input_nets` and `get_output_nets`, the user can retrieve those nets and may use them later on to, e.g., set input values during simulation.
 
-    sim.get_input_nets()    # get all input nets
-    sim.get_output_nets()   # get all output nets
+```python
+sim.get_input_nets()    # get all input nets
+sim.get_output_nets()   # get all output nets
+```
 
 Next, the clock signal needs to be specified. This can be done using either `add_clock_frequency` or `add_clock_period`, which take the net connected to the clock and a clock frequency or period as input. Hence, the function assignes a specific clock frequency to the given net and thus allows for different clock domains.
     
-    sim.add_clock_frequency(clk, 1000000)   # assign a clock frequency of 1 MHz to input net 'clk'
+```python
+sim.add_clock_frequency(clk, 1000000)   # assign a clock frequency of 1 MHz to input net 'clk'
+```
 
 To avoid getting stuck in infinite loops, it may be helpful to set a iteration timeout that stops the simulation after a pre-defined number of iterations. The timeout is given in number of iterations and can be controlled using `set_iteration_timeout` and `get_iteration_timeout`. It defaults to `10000000` iterations and assigning a value of `0` disables the timeout.
 
-    sim.set_iteration_timeout(1000)   # set the timeout to 1000 iterations
+```python
+sim.set_iteration_timeout(1000)   # set the timeout to 1000 iterations
+```
 
 In some cases, sequential gates may come with an initial value that is assigned to their internal state during device startup. For example, this is the case for flip-flops within FPGA netlists, which may retrieve their initial state from the netlist or rather bitstream file. To accommodate this during simulation, these initial values can be loaded into the internal state of such sequential elements using `load_initial_values`.
 
-    sim.load_initial_values()   # load initial values into sequential gates if available
+```python
+sim.load_initial_values()   # load initial values into sequential gates if available
+```
 
 # Running the Simulation
 
 To finally run the simulation, logical values should be assigned to all of the input nets of the simulated subgraph. The function `set_input` provides exactly this functionality and takes a net as well as a value as input. It may also be used during simulation to change input values between simulation cycles. The simulation itself is started using `simulate` and proceeds for the specified number of picoseconds. An example is given below.
 
-    sim.set_input(in1, netlist_simulator.SignalValue.ONE)    # assign a logical 1 to input net in1
-    sim.set_input(in2, netlist_simulator.SignalValue.ZERO)   # assign a logical 0 to input net in2
-    sim.simulate(3000)                                       # simulate for 3000 ps
-    sim.set_input(in1, netlist_simulator.SignalValue.ZERO)   # change the value of in1 to a logical 0
-    sim.simulate(2000)                                       # simulate for another 2000 ps
+```python
+sim.set_input(in1, netlist_simulator.SignalValue.ONE)    # assign a logical 1 to input net in1
+sim.set_input(in2, netlist_simulator.SignalValue.ZERO)   # assign a logical 0 to input net in2
+sim.simulate(3000)                                       # simulate for 3000 ps
+sim.set_input(in1, netlist_simulator.SignalValue.ZERO)   # change the value of in1 to a logical 0
+sim.simulate(2000)                                       # simulate for another 2000 ps
+```
 
 # Retrieving Simulation Results
 
 To get the results of the simulation, the function `get_simulation_state` may be called to retrieve the entire simulation result. It returns a simulation state containing detailed information of the simulation including all incurred events. By calling `get_net_value` on that instance, the user can query the value of each net included in the subgraph at every point in time during simulation. 
 
-    state = sim.get_simulation_state()     # retrieve the simulation state
-    val = state.get_net_value(net, 1000)   # get the value of net 'net' after 1000 ps
+```python
+state = sim.get_simulation_state()     # retrieve the simulation state
+val = state.get_net_value(net, 1000)   # get the value of net 'net' after 1000 ps
+```
 
 Furthermore, the simulation state holds a list of all events incurred during simulation that can be obtained using `get_events`. This list may also be expanded by the user by creating and adding a new event using `add_event`. The current simulation state of the simulator instance may be overwritten using `set_simulation_state`. More on these operations can be found in the official Python API documentation.
 
@@ -58,6 +77,8 @@ Furthermore, the simulation state holds a list of all events incurred during sim
 
 To assist thesimulation process, HAL can generate waveform files using the VCD file format. Fur this purpose, the function `generate_vcd` can be called to retrieve the contents of the respective VCD file as a string. The user simply has to specify a start and an end time (in ps) to avoid the generation of unnecessary large traces. The VCD can be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net) or [Scansion](http://www.logicpoet.com/scansion/) (MacOS). A possible example looks like this:
 
-    f = open("trace.vcd", "w")
-    f.write(sim.generate_vcd(0, 300000))
-    f.close()
+```python
+f = open("trace.vcd", "w")
+f.write(sim.generate_vcd(0, 300000))
+f.close()
+```
