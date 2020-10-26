@@ -6,9 +6,11 @@ Each data entry is composed of a *data category*, a *data key*, the *data type*,
 
 Data can easily be added using the 'set_data' command. Additionally, all data associated with an entity can be retrieved as a dict using `get_data`. If only a specific data entry is desired, `get_data_by_key` may be used instead. For a list of all utilized data keys, the user may call `get_data_keys`.
 
-    gate = netlist.get_gate_by_id(3)                      # get gate with ID 3
-    gate.set_data("generic", "area", "float", "0.34")     # set data for area of gate
-    gate.set_data("generic", "delay", "float", "1.2")     # set data for delay time of gate
-    all_data = gate.get_data()                            # get a dict from tuple (category, key) to tuple (type, value)
-    area_data = gate.get_data_by_key("generic", "area")   # get a tuple (type, value) containing the area data entry
-    gate.delete_data("generic", "area")                   # delete the data entry containing the area
+```python
+gate = netlist.get_gate_by_id(3)                      # get gate with ID 3
+gate.set_data("generic", "area", "float", "0.34")     # set data for area of gate
+gate.set_data("generic", "delay", "float", "1.2")     # set data for delay time of gate
+all_data = gate.get_data()                            # get a dict from tuple (category, key) to tuple (type, value)
+area_data = gate.get_data_by_key("generic", "area")   # get a tuple (type, value) containing the area data entry
+gate.delete_data("generic", "area")                   # delete the data entry containing the area
+```
