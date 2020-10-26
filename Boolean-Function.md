@@ -65,7 +65,7 @@ Evaluation of a Boolean function can be done using the `evaluate` function. It t
 
 Finally, `get_truth_table` may be used to generate the truth table outputs of a Boolean function. If provided with a list of variables, the truth table is generated using the variable order of that list for the inputs. Otherwise, the variables are ordered alphabetically. 
 
-** Warning:** The runtime of `get_truth_table` is exponential in the number of variables by nature, so be careful with the Boolean functions you provide it with.
+**Warning:** The runtime of `get_truth_table` is exponential in the number of variables by nature, so be careful with the Boolean functions you provide it with.
 
     func = hal_py.BooleanFunction.from_string("(A + B) & C")   # create Boolean function
     tt_alph = func.get_truth_table()                           # get truth table outputs for input order A, B, C
