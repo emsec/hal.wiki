@@ -1,7 +1,7 @@
 * Getting Started
   * [Introduction to HAL](Introduction-to-HAL) - The idea of HAL and an overview of its core components.
   * [Installing HAL](Installing-HAL) (TODO) - 
-  * [Starting HAL](Starting-HAL) (TODO) - Overview of the startup options provided by HAL.
+  * [Starting HAL](Starting-HAL) - Overview of the startup options provided by HAL.
   * [Core](Core) - The part of HAL that provides its underlying functionality.
     * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
