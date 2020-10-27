@@ -1,6 +1,6 @@
-The **graph algorithm** plugin provides several algorithms used in graph theory, based on the implementation of the igraph framework. All functions in this plugin handle the interactions with igraph, so the user does not have to deal with the internal igraph functions and structures. The netlist is internally converted to an directed igraph object, where the gates represent the nodes/vertices and the nets the edges. The plugin can be easily extended, since most algorithms of the igraph framework usually only require the graph object as input.
+The **graph algorithm** plugin provides several algorithms used in graph theory based on the igraph framework's implementation. All functions in this plugin handle the interactions with igraph, so the user does not have to deal with the internal igraph functions and structures. The netlist is internally converted to a directed igraph object, where the gates represent the nodes/vertices and the nets the edges. The plugin can be easily extended since most of the igraph framework's algorithms usually only require the graph object as input.
 
-The graph algorithm plugin is build automatically and usually does not need any extra flags during the build process. However to explicitly build or not build the plugin the user can make use of the `-DPL_GRAPH_ALGORITHM=1` flag.
+The graph algorithm plugin is built automatically and usually does not need any extra flags during the build process. However, to explicitly build or not build the plugin, the user can use the `-DPL_GRAPH_ALGORITHM=1` flag.
 
 # Loading the Plugin
 
@@ -17,7 +17,7 @@ pl_ga = hal_py.plugin_manager.get_plugin_instance("graph_algorithm")
 All available algorithms with their different input parameters can be found in the documentation ( [C++](https://emsec.github.io/hal/doc/) / [python](https://emsec.github.io/hal/pydoc/) )
 
 ## Strongly Connected Components
-The following snippet identifies strongly connected components using the igraph implementation. The function returns a list of lists containing the identified components. The output can for example be used to generate modules or groupings:
+The following snippet identifies strongly connected components using the igraph implementation. The function returns a list of lists containing the identified components. The output can, for example, be used to generate modules or groupings:
 
 
 ```python
@@ -41,9 +41,9 @@ for component in scc:
 ![Example Execution of the SCC Algorithm](https://github.com/emsec/hal/blob/master/wiki_images/graph_algorithm/scc.png)
 
 ## Clustering algorithms
-We implemented several wrappers for a wide range of different clustering algorithm. We currently support the `louvain` method, `spinglass`, `multilevel` and `fast greedy`.
+We implemented several wrappers for a wide range of different clustering algorithms. We currently support the `louvain` method, `spinglass`, `multilevel` and `fast greedy`.
 
 ## Implementing further algorithms
-The implementation of further algorithms based on the igraph representation is straightforward and always follows the same pattern ([example](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/src/graph/strongly_connected_components.cpp)). The wrapper has to be implemented in C++, but can be called from python by implementing a pybind.
+The implementation of further algorithms based on the igraph representation is straightforward. It always follows the same pattern ([example](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/src/graph/strongly_connected_components.cpp)). The wrapper has to be implemented in C++ but can be called from python by implementing a pybind.
 
-First the igraph object has to created, then the call to the igraph framework prepared and finally the igraph output has to mapped back to the HAL. For easy conversion between the igraph and HAL world we provide helper functions (see `get_igraph_directed` and `get_memberships_for_hal` in [plugin_graph_algorithm.h](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/include/graph_algorithm/plugin_graph_algorithm.h)). Finally to use the function from the python shell or editor a pybind has to be added (see [python_binding.cpp](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/python/python_bindings.cpp)). 
+First, the igraph object has to be created, then the call to the igraph framework is prepared, and finally, the igraph output has to mapped back to the HAL. For easy conversion between the igraph and HAL world we provide helper functions (see `get_igraph_directed` and `get_memberships_for_hal` in [plugin_graph_algorithm.h](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/include/graph_algorithm/plugin_graph_algorithm.h)). Finally to use the function from the python shell or editor a pybind has to be added (see [python_binding.cpp](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/python/python_bindings.cpp)). 
