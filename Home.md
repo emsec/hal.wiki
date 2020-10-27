@@ -15,10 +15,10 @@
     * [Endpoint](Endpoint) - The point where a net connects to a gate.
     * [Netlist Utilities](Netlist-Utilities) (TODO) - A set of utility functions operating on the netlist providing diverse functionality.
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
-    * General Concepts
+    * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
       * [Selection](Selection) (TODO) -
       * [View](View) (TODO) - 
-    * GUI Components
+    * GUI Widgets - Details regarding each of the GUI's widgets.
       * [Graph View](Graph-View) (TODO) -
       * [Modules Widget](Module-Widget) (TODO) -
       * [Views Widget](Views-Widget) - Shows and manages all existing views.
