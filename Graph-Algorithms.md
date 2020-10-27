@@ -39,3 +39,11 @@ for component in scc:
 ```
 
 ![Example Execution of the SCC Algorithm](https://github.com/emsec/hal/blob/master/wiki_images/graph_algorithm/scc.png)
+
+## Clustering algorithms
+We implemented several wrappers for a wide range of different clustering algorithm. We currently support the `louvain` method, `spinglass`, `multilevel` and `fast greedy`.
+
+## Implementing further algorithms
+The implementation of further algorithms based on the igraph representation is straightforward and always follows the same pattern ([example](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/src/graph/strongly_connected_components.cpp)). The wrapper has to be implemented in C++, but can be called from python by implementing a pybind.
+
+First the igraph object has to created, then the call to the igraph framework prepared and finally the igraph output has to mapped back to the HAL. For easy conversion between the igraph and HAL world we provide helper functions (see `get_igraph_directed` and `get_memberships_for_hal` in [plugin_graph_algorithm.h](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/include/graph_algorithm/plugin_graph_algorithm.h)). Finally to use the function from the python shell or editor a pybind has to be added (see [python_binding.cpp](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/python/python_bindings.cpp)). 
