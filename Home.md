@@ -15,15 +15,18 @@
     * [Endpoint](Endpoint) - The point where a net connects to a gate.
     * [Netlist Utilities](Netlist-Utilities) (TODO) - A set of utility functions operating on the netlist providing diverse functionality.
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
-    * [Selection](Selection) (TODO) -
-    * [Graph View](Graph-View) (TODO) -
-    * [Modules Widget](Module-Widget) (TODO) -
-    * [Views Widget](Views-Widget) - Shows and manages all existing views.
-    * [Groupings Widget](Groupings-Widget) (WIP) - Overview, rename, color, select and delete groupings.  
-    * [Selection Details Widget](Selection-Details-Widget) (TODO) -
-    * [Log Widget](Log-Widget) (TODO) -
-    * [Python Editor Widget](Python-Editor-Widget) (TODO) -
-    * [Python Console Widget](Python-Console-Widget) (TODO) -
+    * General Concepts
+      * [Selection](Selection) (TODO) -
+      * [View](View) (TODO) - 
+    * GUI Components
+      * [Graph View](Graph-View) (TODO) -
+      * [Modules Widget](Module-Widget) (TODO) -
+      * [Views Widget](Views-Widget) - Shows and manages all existing views.
+      * [Groupings Widget](Groupings-Widget) (WIP) - Overview, rename, color, select and delete groupings.  
+      * [Selection Details Widget](Selection-Details-Widget) (TODO) -
+      * [Log Widget](Log-Widget) (TODO) -
+      * [Python Editor Widget](Python-Editor-Widget) (TODO) -
+      * [Python Console Widget](Python-Console-Widget) (TODO) -
     * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
   
 * Advanced Functionalities
