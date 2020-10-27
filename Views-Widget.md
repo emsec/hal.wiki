@@ -1,4 +1,4 @@
-The **Views Widget** provides a on overview of all existing [views](https://github.com/emsec/hal/wiki/View). From within the widget, new views can be created and old ones can be (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted.
+The **Views Widget** provides a on overview of all existing [views](https://github.com/emsec/hal/wiki/View). From within the widget, new views can be created and old ones can be (re)opened in the [graph view](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted.
 
 ![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/view_manager/view_manager_location.png)
 
@@ -20,30 +20,34 @@ Right clicking a view in the table opens the context menu. As does the toolbar, 
 
 ![View Manager Context Menu Actions](https://github.com/emsec/hal/blob/master/wiki_images/view_manager/view_manager_context_menu_actions.png)
 
-# Create New View
+# Available Actions
 
-Creates a new view. It’s added to the table and a new tab showing that view is added to the Graph View.
+Overall, the view manager widget provides access to all the actions listed below. Some of them are available through the toolbar or the context menu, while others can only be accessed by operating on the table itself.
 
-# Open View
+## Create New View
 
-Opens the selected view in the Graph View. If a tab showing that view is already shown in the Graph view that tab gets focused. Otherwise a new tab showing the selected view is added to the Graph View.
+Creates a new view containing the folded top module of the current design. The view is automatically added to the table and a new tab showing that view is opened in the graph view.
 
-# Duplicate View
+## Open View
 
-Duplicates the selected view. It’s added to the table and a new tab showing that view is added to the Graph View.
+Opens the selected view in the graph view. If a tab showing that view is already open in the graph view, that tab receives focus. Otherwise, a new tab showing the selected view is added to the Graph View.
 
-# Rename View
+## Duplicate View
 
-Opens a prompt to change the name of the selected view. The new name must be unique.
+Duplicates the currently selected view. The new view added to the table and a tab showing that view is opened in the graph view.
 
-# Delete View
+## Rename View
 
-Deletes the selected view both from the table and the Graph View.
+Opens a prompt to change the name of the currently selected view. Views must have unique names, hence the user is responsible for choosing a name accordingly.
 
-# Search View
+## Delete View
 
-To find a specific view, the table can be filtered. Pressing the shortcut _CTRL+F_ while the widget is focused or left clicking the magnifying glass in the toolbar of the widget toggles the search bar. Only views matching the text in the search bar are shown in the table. The views can be filtered by either name or timestamp. The filter stays active regardless of the search bar being visible or not. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+Deletes the selected view both from the table and the Graph View. It cannot be restored afterwards.
 
-# Sort Views
+## Search View
 
-By default, the views are ordered by time of creation. Earlier created views are shown further up the table. The order can be reversed by left clicking the _Timestamp_ header. Left clicking the _View Name_ header sorts the views alphabetically by its name.
+To find a specific view, a filter can be applied to the table. Pressing the shortcut _CTRL+F_ while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only views matching the text in the search bar are shown in the table. The views can be filtered by either their name or timestamp. The filter stays active regardless of the search bar being visible or not. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active. To remove the filter, simply left-click the magnifying glass again.
+
+## Sort Views
+
+By default, the views are ordered by time of creation. Views created earlier are shown at the the top of the table. The order can be reversed by left clicking the _Timestamp_ header. Left clicking the _View Name_ header sorts the views alphabetically by their name.
