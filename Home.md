@@ -32,7 +32,7 @@
 * Advanced Functionalities
   * [Provided Plugins](Provided-Plugins) (TODO) - The set of plugins that come with the off-the-shelf variant of HAL.
     * [Netlist Simulator](Netlist-Simulator) - A simulator that is capable of simulating selected parts of the netlist.
-    * [Graph Algorithms](Graph-Algorithms) (TODO) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
+    * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
     * [Dataflow Analysis](Dataflow-Analysis) (TODO) - A tool used to automatically analyze the flow of data through the netlist.
     * [Netlist Parsers](Netlist-Parsers) (TODO)
     * [Gate Library Parsers](Gate-Library-Parsers) (TODO)
