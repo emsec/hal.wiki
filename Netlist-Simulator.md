@@ -82,7 +82,7 @@ sim.generate_vcd("trace.vcd", 0, 300000)
 ```
 
 
-# Simulating a counter
+# Example: Simulating a simple counter
 In our tests we provide a netlist for a [simple counter](https://github.com/emsec/hal/blob/master/plugins/netlist_simulator/test/netlists/counter/counternetlist_flattened_by_hal.vhd). The following code simulates the netlist:
 
 ```python
