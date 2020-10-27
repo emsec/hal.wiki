@@ -2,7 +2,7 @@ The **netlist utils** class provides several utility functions that aid reverse 
 
 
 # Get Subgraph Function
-It is often desirable to generate a boolean function that combines multiple gates. Therefore the get subgraph function can be used. It takes as input a set of gates and the output net, for which a boolean function, depending on the provided set of gates, should be generated (see the [python doc](https://emsec.github.io/hal/pydoc/netlist_utils.html#hal_py.NetlistUtils.get_subgraph_function)). It is important to note that the variables in the Boolean function are the IDs of the nets in the netlist. Furthermore, the generated Boolean function is not optimized yet. An example code looks as following:
+It is often desirable to generate a boolean function that combines multiple gates. Therefore the get subgraph function can be used. It takes as input a set of gates and the output net, for which a boolean function, depending on the provided set of gates, should be generated (see the [python doc](https://emsec.github.io/hal/pydoc/netlist_utils.html#hal_py.NetlistUtils.get_subgraph_function)). It is important to note that the variables in the Boolean function are the IDs of the nets in the netlist. Furthermore, the generated Boolean function is not optimized yet. An example code looks as follows:
 
 ```python
 gate1 = netlist.get_gate_by_id(1)
