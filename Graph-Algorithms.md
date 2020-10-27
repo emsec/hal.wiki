@@ -14,5 +14,5 @@ pl_ga = hal_py.plugin_manager.get_plugin_instance("graph_algorithm")
 
 
 # Executing different algorithms
-All available algorithms with their different input parameters can be found in the documentation ([https://emsec.github.io/hal/doc/](C++)/[python](https://emsec.github.io/hal/pydoc/))
+All available algorithms with their different input parameters can be found in the documentation ([https://emsec.github.io/hal/doc/](C++) / [python](https://emsec.github.io/hal/pydoc/))
 
