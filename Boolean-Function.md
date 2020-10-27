@@ -41,7 +41,6 @@ func_1 = hal_py.BooleanFunction(hal_py.BooleanFunction.Value.ONE)   # constant 1
 ```
 
 # Combining Boolean Functions
-
 Two Boolean functions can be joined using the `&`, `|`, and `^` operators and negated using the `~` operator. Most of these operations are also available in-place.
 
 ```python
@@ -61,6 +60,9 @@ func_2 = func_2.substitute("A", "C")                   # rename "A" of func_2 to
 func_1 = func_1.substitute("B", func_2)                # substitute "B" of func_1 with func_2
 print(func_1)                                          # prints "A + (C & B)"
 ```
+
+**Note**: For more information on how to combine multiple gates and generate a Boolean Function depending on multiple gates and inputs, have a look at the [netlist utilities class](https://github.com/emsec/hal/wiki/Netlist-Utilities)
+
 
 # Optimizing Boolean Functions
 
