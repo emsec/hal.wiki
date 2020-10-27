@@ -18,7 +18,7 @@
     * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
       * [Selection](Selection) (TODO) -
       * [View](View) (TODO) - 
-    * GUI Widgets - Details regarding each of the GUI's widgets.
+    * Widgets - Details regarding each of the GUI's widgets.
       * [Graph View](Graph-View) (TODO) -
       * [Modules Widget](Module-Widget) (TODO) -
       * [Views Widget](Views-Widget) - Shows and manages all existing views.
