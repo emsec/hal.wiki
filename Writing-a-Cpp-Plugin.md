@@ -1,3 +1,5 @@
+**WARNING:** This description is outdated and should not be followed! For the moment, take a look at existing plugins shipped with HAL and build your own plugin accordingly.
+
 To use the full capabilities of HAL, you can develop plugins yourself. Although we can use scripts to use the HAL API, sometimes the speed of C++ is necessary to achieve the desired performance. Here we show you how to develop plugins by implementing the example [hal-netlist-statistics](https://github.com/emsec/hal-netlist-statistics) plugin. Furthermore, we show how to include python bindings to the code.
 
 ## The Netlist Statistics Plugin
