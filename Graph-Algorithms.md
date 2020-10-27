@@ -38,7 +38,7 @@ for component in scc:
     netlist.create_module("candidate " + str(counter), netlist.get_top_module(), list(component))
 ```
 
-![Example Execution of the SCC Algorithm](https://github.com/emsec/hal/blob/master/wiki_images/graph_algorithm/scc.png)
+![Example Execution of the SCC Algorithm](https://github.com/emsec/hal/blob/master/wiki_images/graph_algorithms/scc.png)
 
 ## Clustering algorithms
 We implemented several wrappers for a wide range of different clustering algorithms. We currently support the `louvain` method, `spinglass`, `multilevel` and `fast greedy`.
