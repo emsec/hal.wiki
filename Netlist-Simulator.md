@@ -75,8 +75,60 @@ Furthermore, the simulation state holds a list of all events incurred during sim
 
 # Generating a Waveform File
 
-To assist thesimulation process, HAL can generate waveform files using the VCD file format. Fur this purpose, the function `generate_vcd` can be called to write the current simulation instance to a waveform file. The user may specify a start and an end time (in ps) to avoid the generation of unnecessarily large traces. The VCD file can then be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net) or [Scansion](http://www.logicpoet.com/scansion/) (MacOS). An example looks like this:
+To assist the simulation process, HAL can generate waveform files using the VCD file format. For this purpose, the function `generate_vcd` can be called to write the current simulation instance to a waveform file. The user may specify a start and an end time (in ps) to avoid the generation of unnecessarily large traces. The VCD file can then be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net). An example looks like this:
 
 ```python
 sim.generate_vcd("trace.vcd", 0, 300000)
 ```
+
+
+# Simulating a counter
+In our tests we provide a netlist for a [simple counter](https://github.com/emsec/hal/blob/master/plugins/netlist_simulator/test/netlists/counter/counternetlist_flattened_by_hal.vhd). The following code simulates the netlist:
+
+    from hal_plugins import netlist_simulator
+    pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator")
+
+    sim = pl_sim.create_simulator()
+
+    sim.add_gates(netlist.get_gates())
+    sim.load_initial_values()
+
+    Clock_enable_B = netlist.get_net_by_id(4)
+    clock = netlist.get_net_by_id(3)
+    reset = netlist.get_net_by_id(9)
+    output_0 = netlist.get_net_by_id(5)
+    output_1 = netlist.get_net_by_id(6)
+    output_2 = netlist.get_net_by_id(7)
+    output_3 = netlist.get_net_by_id(8)
+
+    sim.add_clock_period(clock, 10000)
+
+    sim.set_input(Clock_enable_B, netlist_simulator.SignalValue.ONE)
+    sim.set_input(reset, netlist_simulator.SignalValue.ZERO)
+    sim.simulate(40 * 1000)
+
+    sim.set_input(Clock_enable_B, netlist_simulator.SignalValue.ZERO)
+    sim.simulate(110 * 1000)
+
+    sim.set_input(reset, netlist_simulator.SignalValue.ONE)
+    sim.simulate(20 * 1000)
+
+    sim.set_input(reset, netlist_simulator.SignalValue.ZERO)
+    sim.simulate(70 * 1000)
+
+    sim.set_input(Clock_enable_B, netlist_simulator.SignalValue.ONE)
+    sim.simulate(23 * 1000)
+
+    sim.set_input(reset, netlist_simulator.SignalValue.ONE)
+    sim.simulate(20 * 1000)
+
+    sim.simulate(20 * 1000)
+
+    sim.simulate(5 * 1000)
+
+    sim.generate_vcd("counter.vcd", 0, 300000)
+
+
+The generated vcd can be viewed using gtkwave.
+
+![Waveform of a simple counter](https://github.com/emsec/hal/blob/master/wiki_images/simulator/counter_gtkwave.png)
