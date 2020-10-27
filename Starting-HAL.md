@@ -1,6 +1,6 @@
 Once [installed](Installing-HAL), HAL can be used either as a pure command line tool or in combination with a [GUI](GUI). Hence, it provides a number of command line parameters to configure the startup options.
 
-# Command Line Options
+# Using the Command Line
 The most important command line options are listed below. Additional options may be provided by HAL plugins and will be listed when calling `hal -h`.
 * `-h`, `--help` displays information regarding the usage of HAL.
 * `-v`, `--version` displays the current version of HAL.
@@ -10,4 +10,5 @@ The most important command line options are listed below. Additional options may
 * `-gl`, `--gate-library` specify the gate library that should be used to instantiate the netlist.
 * `-e`, `--empty-netlist` create an empty netlist using the specified gate library.
  
-# Starting the GUI
+# Using the GUI
+To start the HAL GUI, type `hal -g` into the command line and press _ENTER_.
