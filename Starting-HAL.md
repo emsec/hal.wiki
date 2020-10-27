@@ -1,7 +1,7 @@
 Once [installed](Installing-HAL), HAL can be used either as a pure command line tool or in combination with a [GUI](GUI). Hence, it provides a number of command line parameters to configure the startup options.
 
 # Using the Command Line
-The most important command line options are listed below. Additional options may be provided by HAL plugins and will be listed when calling `hal -h`.
+Running HAL solely using its command line interfaces may be useful when executing plugins dedicated plugins that analyze the netlist without requiring user interaction. This way, such plugins can easily be run on a server or cluster that does not provide a UI. The most important command line options are listed below. Additional options may be provided by HAL plugins and will be listed when calling `hal -h`.
 * `-h`, `--help` displays information regarding the usage of HAL.
 * `-v`, `--version` displays the current version of HAL.
 * `--licenses` shows the licenses of open-source projects used within HAL.
