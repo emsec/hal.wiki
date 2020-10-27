@@ -1,4 +1,4 @@
-The **View Manager Widget** provides a table of all existing [views](https://github.com/emsec/hal/wiki/View). From there views can be created, (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched and deleted.
+The **View Manager Widget** provides a on overview of all existing [views](https://github.com/emsec/hal/wiki/View). From within the widget, new views can be created and old ones can be (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted.
 
 ![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/view_manager/view_manager_location.png)
 
