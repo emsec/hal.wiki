@@ -11,4 +11,4 @@ The most important command line options are listed below. Additional options may
 * `-e`, `--empty-netlist` create an empty netlist using the specified gate library.
  
 # Using the GUI
-To start the HAL GUI, type `hal -g` into the command line and press _ENTER_.
+To start the HAL GUI, type `hal -g` into the command line and press <kbd>ENTER</kbd>. Most other command line options such as `-i` specifying the input file and `-gl` specifying the gate library will be ignored when starting the GUI, since their functionality is provided by the GUI instead.
