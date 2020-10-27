@@ -13,7 +13,7 @@
     * [Module](Module) - Represents a functional unit of gates fulfilling a dedicated purpose.
     * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
     * [Endpoint](Endpoint) - The point where a net connects to a gate.
-    * [Netlist Utilities](Netlist-Utilities) (TODO) - A set of utility functions operating on the netlist providing diverse functionality.
+    * [Netlist Utilities](Netlist-Utilities) - A set of utility functions operating on the netlist providing diverse functionality.
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
     * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
       * [Selection](Selection) (TODO) -
