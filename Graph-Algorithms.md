@@ -41,7 +41,7 @@ for component in scc:
 ![Example Execution of the SCC Algorithm](https://github.com/emsec/hal/blob/master/wiki_images/graph_algorithms/scc.png)
 
 ## Clustering algorithms
-We implemented several wrappers for a wide range of different clustering algorithms. We currently support the `louvain` method, `spinglass`, `multilevel` and `fast greedy`.
+We implemented several wrappers for a wide range of different clustering algorithms. We currently support the `louvain` method, `spinglass`, `multilevel` and `fast greedy`. See the documentation for more calls.
 
 ## Implementing further algorithms
 The implementation of further algorithms based on the igraph representation is straightforward. It always follows the same pattern ([example](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/src/graph/strongly_connected_components.cpp)). The wrapper has to be implemented in C++ but can be called from python by implementing a pybind.
