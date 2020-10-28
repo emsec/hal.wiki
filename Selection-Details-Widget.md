@@ -13,8 +13,10 @@ The context menu within the selection details widget strongly depends on the cur
 ## Hierarchical List
 
 ## Element Details
+The exact details shownfor each netlist component depend strongly on their type. In general, these information comprise at least the name and ID of the component as well as the [data](Data-Container) associated with it. Additional information about the content are provided below for each type of component.
 
 ### Gate Details
+
 
 ### Net Details
 
@@ -23,4 +25,4 @@ The details for a module start with a *module information* section that comprise
 
 Next, the input and output ports of the module are listed each within their own section in combination with the respective nets that cross the module boundaries through those ports. The net and the source gates may be extracted as Python code for each of the ports using the context menu. Further, the user may jump right to the source gate by double-clicking on the net or selecting the respective option in the context menu.
 
-Finally, all [data](Data-Container) that is associated with the module is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
+Finally, all data that is associated with the module is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
