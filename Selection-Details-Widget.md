@@ -3,12 +3,7 @@ The **selection details widget** presents details on each of the [gates](Gate), 
 ![](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
 
 # Widget Components
-
-## Toolbar
-The toolbar allows several operations on the current selection. First, it allows to revert the last change(s) on the selection and thus restore a previous selection in case of a mistake while working on the current selection. Further, the entire selection may be assigned to an already existing or a new grouping or module. In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one. When creating a module, technically only gates and other modules are assigned to the module and may be removed from other modules in the process. The user is responsible for the sensibility of the assignment. Finally, the icon showing a magnifying glass enables interactively filtering the displayed list by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection.
-
-## Context Menu
-The context menu within the selection details widget strongly depends on the current context and the UI item it is opened on. It commonly allows to change and retrieve values that are associated with the selected gate, net our module. Further, in some cases it provides functionality to copy Python commands to the clipboard that provide access to the targeted resource vie the [Python shell](Python-Console-Widget) or [editor](Python-Editor-Widget).
+The selection details widget comprises mainly of two large section: a hierarchical list of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by highlighting an element in the list. Additionally, the widget comes with a toolbar and offers a right-click context menu that is heavily dependent on its context.
 
 ## Hierarchical List
 
@@ -26,3 +21,9 @@ The details for a module start with a *module information* section that comprise
 Next, the input and output ports of the module are listed each within their own section in combination with the respective nets that cross the module boundaries through those ports. The net and the source gates may be extracted as Python code for each of the ports using the context menu. Further, the user may jump right to the source gate by double-clicking on the net or selecting the respective option in the context menu.
 
 Finally, all data that is associated with the module is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
+
+## Toolbar
+The toolbar allows several operations on the current selection. First, it allows to revert the last change(s) on the selection and thus restore a previous selection in case of a mistake while working on the current selection. Further, the entire selection may be assigned to an already existing or a new grouping or module. In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one. When creating a module, technically only gates and other modules are assigned to the module and may be removed from other modules in the process. The user is responsible for the sensibility of the assignment. Finally, the icon showing a magnifying glass enables interactively filtering the displayed list by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection.
+
+## Context Menu
+The context menu within the selection details widget strongly depends on the current context and the UI item it is opened on. It commonly allows to change and retrieve values that are associated with the selected gate, net our module. Further, in some cases it provides functionality to copy Python commands to the clipboard that provide access to the targeted resource vie the [Python shell](Python-Console-Widget) or [editor](Python-Editor-Widget).
