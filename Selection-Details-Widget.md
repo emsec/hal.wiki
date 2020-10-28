@@ -5,6 +5,7 @@ The **selection details widget** presents details on each of the [gates](Gate), 
 # Widget Components
 
 ## Toolbar
+The toolbar allows several operations on the current selection. First, it allows to revert the last change(s) on the selection and thus restore a previous selection in case of a mistake while working on the current selection. Further, the entire selection may be assigned to an already existing or a new grouping or module. In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one. When creating a module, technically only gates and other modules are assigned to the module and may be removed from other modules in the process. The user is responsible for the sensibility of the assignment. Finally, the icon showing a magnifying glass enables interactively filtering the displayed list by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection.
 
 ## Context Menu
 The context menu within the selection details widget strongly depends on the current context and the UI item it is opened on. It commonly allows to change and retrieve values that are associated with the selected gate, net our module. Further, in some cases it provides functionality to copy Python commands to the clipboard that provide access to the targeted resource vie the [Python shell](Python-Console-Widget) or [editor](Python-Editor-Widget).
