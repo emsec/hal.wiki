@@ -6,4 +6,4 @@ If only a single gate, net, or module is selected, the user can navigate the net
 **TODO: Screenshot**
 
 # Multi-Selection
-When selecting multiple netlist components, 
+When selecting multiple netlist components, ...
