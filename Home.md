@@ -16,7 +16,7 @@
     * [Netlist Utilities](Netlist-Utilities) - A set of utility functions operating on the netlist providing diverse functionality.
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
     * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
-      * [Selection](Selection) (TODO) -
+      * [Selection](Selection) (WIP) - A selection of gates, nets, and modules shown within the graph view.
       * [View](View) (TODO) - 
     * Widgets - Details regarding each of the GUI's widgets.
       * [Graph View](Graph-View) (TODO) -
