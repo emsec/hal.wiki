@@ -3,11 +3,13 @@ The **selection details widget** presents details on each of the [gates](Gate), 
 # Widget Components
 
 ## Toolbar
+**TODO: Screenshot**
 
 ## Context Menu
 The context menu within the selection details widget strongly depends on the current context and the UI item it is opened on. It commonly allows to change and retrieve values that are associated with the selected gate, net our module. Further, in some cases it provides functionality to copy Python commands to the clipboard that provide access to the targeted resource vie the [Python shell](Python-Console-Widget) or [editor](Python-Editor-Widget).
 
 ## Hierarchical List
+**TODO: Screenshot**
 
 ## Element Details
 
