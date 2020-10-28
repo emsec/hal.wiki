@@ -3,9 +3,9 @@ A selection contains a subset of [gates](Gate), [nets](Net), and [modules](Modul
 # Single-Selection
 If only a single gate, net, or module is selected, the user can navigate the netlist starting at the selected element using the arrow keys on the keyboard. With only a single gate or module being selected, the pins/ports of that gate/module are not highlighted using the selection color to indicate that the navigation feature is enabled and navigation towards the pins/ports is available. The navigation feature is further described [here](Graph-View).
 
-**TODO: Screenshot**
+![](https://github.com/emsec/hal/blob/master/wiki_images/selection/single_selection.png)
 
 # Multi-Selection
 When selecting multiple netlist components, the pins/ports of gates/modules are highlighted using the respective selection color as well to indicate that the navigation feature described before is not currently available.
 
-**TODO: Screenshot**
+![](https://github.com/emsec/hal/blob/master/wiki_images/selection/multi_selection.png)
