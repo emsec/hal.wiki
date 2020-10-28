@@ -8,4 +8,10 @@ The **selection details widget** presents details on each of the elements within
 
 ## Element Information
 
+### Gate Information
+
+### Net Information
+
+### Module Information
+
 ## Context Menu
