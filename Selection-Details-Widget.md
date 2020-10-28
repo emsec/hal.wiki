@@ -6,12 +6,13 @@ The **selection details widget** presents details on each of the elements within
 
 ## Hierarchical List
 
-## Element Information
+## Element Details
 
-### Gate Information
+### Gate Details
 
-### Net Information
+### Net Details
 
-### Module Information
+### Module Details
+The details for a module start with a *module information* section that comprises basic information on the selected module. Its name and type are shown and may be changed using the right-click context menu while hovering over the respective entry. Additionally, its ID, containing grouping, and parent module are shown and can be retrieved as plaintext or Python code using the context menu as well. 
 
 ## Context Menu
