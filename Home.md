@@ -22,7 +22,7 @@
       * [Graph View](Graph-View) (TODO) -
       * [Modules Widget](Module-Widget) (TODO) -
       * [Views Widget](Views-Widget) - Shows and manages all existing views.
-      * [Groupings Widget](Groupings-Widget) (WIP) - Overview, rename, color, select and delete groupings.  
+      * [Groupings Widget](Groupings-Widget) (WIP) - Shows and manages all existing groupings.  
       * [Selection Details Widget](Selection-Details-Widget) (TODO) -
       * [Log Widget](Log-Widget) (TODO) -
       * [Python Editor Widget](Python-Editor-Widget) (TODO) -
