@@ -14,13 +14,13 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 Gates display their name, type, input pins and output pins.
 
-![Gate Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_gate_information.png)
+TODO: image
 
 ## Module Information
 
 Modules display their name, type, input pins and output pins.
 
-![Module Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_module_information.png)
+TODO: image
 
 # Navigating the View
 
