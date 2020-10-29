@@ -10,16 +10,17 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 ## Gate Information
 
-Gates display their name, type, input pins and output pins.
+Gates display their name, their type, their input pins and their output pins.
 
 TODO: image
 
 ## Module Information
 
-Modules display their name, type, input pins and output pins. For better distinction, a module color is automatically assigned to the graphical entity representing the module. The color can be changed by the user in the Modules Widget via the Change Module Color action.
-
+Modules display their name, their type, their input pins and their output pins. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
 
 TODO: image
+
+The color can be changed by the user in the Modules Widget via the Change Module Color action.
 
 # Navigating the View
 
