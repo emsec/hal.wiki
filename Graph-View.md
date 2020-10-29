@@ -24,7 +24,7 @@ Modules display their name, their type, their input pins and their output pins. 
 
 The color can be changed by the user in the Modules Widget via the Change Module Color action.
 
-# Navigating the View
+# Navigating the Graph
 
 By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single element in the graph. Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigation. <kbd>←</kbd> is used to navigate to the predecessors of the element and <kbd>→</kbd> is is used to navigate to the successors of the element.
 
@@ -32,7 +32,7 @@ If the currently selected element is either a gate or a module a single pin will
  
 If the net has multiple predecessors or successors a table will be opened where the desired location has to be chosen.
 
-The element that has been navigated to is now the new selection.
+The element that has been navigated to is now the new selection and the **Graph View** focuses on the element.
 
 TODO: image
 
@@ -64,7 +64,7 @@ TODO: Image
 
 # Gropupings
 
-# Navigating the Graph
+# Navigating the View
 
 # Cone View
 
