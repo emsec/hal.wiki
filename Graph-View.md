@@ -44,9 +44,11 @@ The zoom level of the **Graph View** can be adjusted by scrolling the mouse whee
 
 To move items to a module, select a single or multiple items in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected items either to a new or existing module. 
 
+TODO: image of selected element and the context menu
+
 The **Graph View** will be updated and all selected items will be condensed into a single graphical entity representing a module.
 
-TODO: Image
+TODO: image of the newly createt module
 
 The Move to module action in the Selection Details Widget toolbar also offers a quick way to add the current selection to a new or existing module.  
 
@@ -54,17 +56,21 @@ The Move to module action in the Selection Details Widget toolbar also offers a 
 
 To make all items of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the _Unfold module_ action in the context menu that opens.
 
+TODO: image of folded module
+
 The **Graph View** will be updated and all elements assigned to the module will be shown in the graph. The color of the items assigned to a module is the same as the color of the parent module.
 
-TODO: Image
+TODO: image of unfolded module
 
 # Folding Modules
 
 To condense all items assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the _Fold module_ action in the context menu that opens.
 
+TODO: image of unfolded module
+
 The **Graph View** will be updated an all and items assigned to the module will be condensed back into a single graphical entity.
 
-TODO: Image
+TODO: image of folded module
 
 # Navigating the Graph
 
