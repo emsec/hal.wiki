@@ -4,7 +4,7 @@ TODO: make sure to describe navigation using arrow keys and cone-view
 
 # Overview
 
-The **Graph View** shows the visual representation of the [netlist](https://github.com/emsec/hal/wiki/Netlist) as a graph. It illustrates all [gates](https://github.com/emsec/hal/wiki/Gate), [modules](https://github.com/emsec/hal/wiki/Module) and [nets](https://github.com/emsec/hal/wiki/Net) connecting them as an individual graphical entity.
+The **Graph View** shows the visual representation of the [netlist](https://github.com/emsec/hal/wiki/Netlist) as a graph. It illustrates all [gates](https://github.com/emsec/hal/wiki/Gate), [modules](https://github.com/emsec/hal/wiki/Module) and [nets](https://github.com/emsec/hal/wiki/Net) connecting them as individual graphical entities.
 
 ### Gates, Nets and Modules
 
