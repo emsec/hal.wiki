@@ -34,7 +34,7 @@ The camera in the **Graph View** can be moved by simultaneously pressing <kbd>Sh
 
 ### Zoom
 
-The zoom level of the **Graph View** can be adjusted by scrolling the mouse wheel. Alternatively pressing the shortcut <kbd>Shift</kbd> + <kbd>+</kbd> can be used to zoom in and the shortcut <kbd>Shift</kbd> + <kbd>-</kbd> zo zoom out.
+The zoom level of the **Graph View** can be adjusted by scrolling the mouse wheel. Alternatively pressing the shortcut <kbd>Shift</kbd> + <kbd>+</kbd> can be used to zoom in and the shortcut <kbd>Shift</kbd> + <kbd>-</kbd> to zoom out.
 
 ### Select
 
