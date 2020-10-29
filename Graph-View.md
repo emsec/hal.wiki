@@ -14,7 +14,7 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 Gates display their name, their type, their input pins and their output pins.
 
-[Gate Infromation](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_gate_information.png)
+![Gate Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_gate_information.png)
 
 ## Module Information
 
