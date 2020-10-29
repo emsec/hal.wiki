@@ -38,7 +38,7 @@ The Move to module action in the Selection Details Widget toolbar also offers a 
 
 To make all items of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the _Unfold module_ action in the context menu that opens.
 
-The **Graph View** will be updated and all elements assigned to the module will be shown in the graph. The color of the items belonging to a module is the same as the color of the parent module.
+The **Graph View** will be updated and all elements assigned to the module will be shown in the graph. The color of the items assigned to a module is the same as the color of the parent module.
 
 TODO: Image
 
