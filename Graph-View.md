@@ -24,7 +24,15 @@ Modules display their name, their type, their input pins and their output pins. 
 
 The color can be changed by the user in the Modules Widget via the Change Module Color action.
 
-# Navigating the Graph View
+# Using the Graph View
+
+### Open, switch and close views
+
+### Pan
+
+### Zoom
+
+### Select
 
 # Groupings
 
