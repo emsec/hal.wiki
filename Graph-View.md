@@ -4,7 +4,7 @@ TODO: make sure to describe navigation using arrow keys and cone-view
 
 # Overview
 
-The **Graph View** shows the visual representation of the [netlist](https://github.com/emsec/hal/wiki/Netlist) as a graph. It illustrates all [gates](https://github.com/emsec/hal/wiki/Gate), [modules](https://github.com/emsec/hal/wiki/Module) and [nets](https://github.com/emsec/hal/wiki/Net) connecting them.
+The **Graph View** shows the visual representation of the [netlist](https://github.com/emsec/hal/wiki/Netlist) as a graph. It illustrates all [gates](https://github.com/emsec/hal/wiki/Gate), [modules](https://github.com/emsec/hal/wiki/Module) and [nets](https://github.com/emsec/hal/wiki/Net) connecting them as an individual graphical entity.
 
 ### Gates, Nets and Modules
 
@@ -18,15 +18,38 @@ TODO: image
 
 ## Module Information
 
-Modules display their name, type, input pins and output pins.
+Modules display their name, type, input pins and output pins. For better distinction, a module color is automatically assigned to the graphical entity representing the module. The color can be changed by the user in the Modules Widget via the Change Module Color action.
+
 
 TODO: image
 
 # Navigating the View
 
+# Moving Items to Modules
+
+To move items to a module, select a single or multiple items in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected items either to new or existing module. 
+
+The **Graph View** will be updated and all selected items will be condensed into a single graphical entity representing a module.
+
+TODO: Image
+
+The Move to module action in the Selection Details Widget toolbar also offers a quick way to add the current selection to a new or existing module.  
+
 # Unfolding Modules
 
+To make all items of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the _Unfold module_ action in the context menu that opens.
+
+The **Graph View** will be updated and all elements assigned to the module will be shown in the graph. The color of the items belonging to a module is the same as the color of the parent module.
+
+TODO: Image
+
 # Folding Modules
+
+To condense all items assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the _Fold module_ action in the context menu that opens.
+
+The **Graph View** will be updated an all and items assigned to the module will be condensed back into a single graphical entity.
+
+TODO: Image
 
 # Gropupings
 
