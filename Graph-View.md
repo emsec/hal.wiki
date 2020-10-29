@@ -26,7 +26,7 @@ The color can be changed by the user in the Modules Widget via the Change Module
 
 # Moving Items to Modules
 
-To move items to a module, select a single or multiple items in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected items either to new or existing module. 
+To move items to a module, select a single or multiple items in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected items either to a new or existing module. 
 
 The **Graph View** will be updated and all selected items will be condensed into a single graphical entity representing a module.
 
