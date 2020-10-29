@@ -30,7 +30,7 @@ The color can be changed by the user in the Modules Widget via the Change Module
 
 ### Pan
 
-The camera in the **Graph View** can be moved by simultaneously holding <kbd>Shift</kbd>, left clicking in the view and moving the mouse. 
+The camera in the **Graph View** can be moved by simultaneously pressing <kbd>Shift</kbd>, left clicking in the view and moving the mouse. 
 
 ### Zoom
 
