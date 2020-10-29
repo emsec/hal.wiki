@@ -26,6 +26,16 @@ The color can be changed by the user in the Modules Widget via the Change Module
 
 # Navigating the View
 
+By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single element in the graph. Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigation. <kbd>←</kbd> is used to navigate to the predecessors of the element and <kbd>→</kbd> is is used to navigate to the successors of the element.
+
+If the currently selected element is either a gate or a module a single pin will be highlighted. From there its possible to cycle through the pins with <kbd>↑</kbd> and <kbd>↓</kbd>. When the desired pin is selected confirm the direction with <kbd>←</kbd> or <kbd>→</kbd> to follow the path of the net connected to that pin.
+ 
+If the net has multiple predecessors or successors a table will be opened where the desired location has to be chosen.
+
+The element that has been navigated to is now the new selection.
+
+TODO: image
+
 # Moving Items to Modules
 
 To move items to a module, select a single or multiple items in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected items either to a new or existing module. 
