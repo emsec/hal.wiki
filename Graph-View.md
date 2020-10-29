@@ -18,7 +18,7 @@ TODO: image
 
 Modules display their name, their type, their input pins and their output pins. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
 
-TODO: image
+![Module Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_module_information.png)
 
 The color can be changed by the user in the Modules Widget via the Change Module Color action.
 
