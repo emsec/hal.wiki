@@ -68,15 +68,22 @@ TODO: Image
 
 # Navigating the Graph
 
-By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single element in the graph. Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigation. <kbd>←</kbd> is used to navigate to the predecessors of the element and <kbd>→</kbd> is is used to navigate to the successors of the element.
+By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single gate or module in the graph. The pins/ports of that gate/module are not highlighted in the selection color cyan to indicate that the navigation feature is enabled and navigation towards the pins/ports is available. 
 
-If the currently selected element is either a gate or a module a single pin will be highlighted. From there its possible to cycle through the pins with <kbd>↑</kbd> and <kbd>↓</kbd>. When the desired pin is selected confirm the direction with <kbd>←</kbd> or <kbd>→</kbd> to follow the path of the net connected to that pin.
- 
-If the net has multiple predecessors or successors a table will be opened where the desired location has to be chosen.
+TODO: image of single selected gate / module
 
-The element that has been navigated to is now the new selection and the **Graph View** focuses on the element.
+Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigation. <kbd>←</kbd> is used to navigate to the input pins/ports of the element and <kbd>→</kbd> is is used to navigate to the output pins/ports of the element. The first pin/port of the gate/module is now also highlighted. It's always possible to switch from input to output and vice versa by using the arrow keys in the opposite direction.
 
-TODO: image
+TODO: image of highlighted pin/port
+
+From there its possible to cycle through the individual pins/ports with <kbd>↑</kbd> and <kbd>↓</kbd>. When the desired pin/port is selected confirm the direction with <kbd>←</kbd> or <kbd>→</kbd> to follow the net connected to that pin/port.
+
+If the net connected to the starting pin/port of the navigation has only one source/destination the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
+
+TODO: image of highlighted pin/ port
+
+If the net connected to the starting pin/port of the navigation has multiple sources/destinations a table will be opened where the desired location has to be chosen. After choosing the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
+
+TODO: image of selection table
 
 # Cone View
-
