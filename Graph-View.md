@@ -95,3 +95,33 @@ If the net connected to the starting pin/port of the navigation has multiple sou
 TODO: image of selection table
 
 # Cone View
+
+The Cone View allows the graph to be explored starting from a point of interest. The idea is that the Cone View only shows a small subset of gates, nets and modules at the start of exploring. By navigating to an element using the arrow keys the element will also be added to the view. Additionally its possible to add all successors and predecessors to the view. Adding elements step by step that are connected to the starting point of the exploration slowly reveals the structure of the netlist and its components.
+
+## Opening a new Cone View
+
+To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and chose the _Isolate in new view_ option in the context menu that opens.
+
+TODO: image of selection right click context menu
+
+A new tab showing only the selected elements will be added to the **Graph View**. The view is also added to the available views in the Views Widget. This newly created view is the starting point for further exploration. It only shows the element selected before.
+
+TODO: image of newly opened cone view
+
+## Exploring the graph
+
+Their are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Additionally the context menu actions _Add predecessors to view_ and _Add successors to view_ are available.
+
+### Navigation using arrow keys
+
+Using the arrow keys to navigate yields the same results as described before. After navigating to an element it is added to the current view.
+
+### Add predecessors and successors    
+
+To add the predecessors or successors of a single or multiple elements to the view first right click on a singe element of the current selection. Choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu that opens.
+
+TODO: image of context menu right on selection in cone view
+
+Depending on the action now all predecessors or successors are added to the view.
+
+TODO: image of all succesors or predecessor added      
