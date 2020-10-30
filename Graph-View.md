@@ -12,17 +12,19 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 ## Gate Information
 
-Gates display their name, their type, their input pins and their output pins. The name can be changed by using the action _Change gate name_ in the context menu that opens when right clicking a gate in the **Graph View**.
+Gates display their name, their type, their input pins and their output pins.
 
 ![Gate Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_gate_information.png)
 
+The name can be changed by using the action _Change gate name_ in the context menu that opens when right clicking a gate in the **Graph View**.
+
 ## Module Information
 
-Modules display their name, their type, their input ports and their output ports. For better distinction, a module color is automatically assigned to the graphical entity representing the module. The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**.
+Modules display their name, their type, their input ports and their output ports. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
 
 ![Module Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_module_information.png)
 
-The color can be changed by the user in the Modules Widget via the Change Module Color action.
+The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [https://github.com/emsec/hal/wiki/Module-Widget](Modules Widget) via the action _Change module color_.
 
 # Using the Graph View
 
