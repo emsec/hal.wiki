@@ -40,15 +40,15 @@ The zoom level of the **Graph View** can be adjusted by scrolling the mouse whee
 
 # Groupings
 
-# Moving Items to Modules
+# Moving Elements to Modules
 
-To move items to a module, select a single or multiple items in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected items either to a new or existing module. 
+To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected elements either to a new or existing module. 
 
-TODO: image of selected element and the context menu
+![Move to module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move1.png)
 
 The **Graph View** will be updated and all selected items will be condensed into a single graphical entity representing a module.
 
-TODO: image of the newly createt module
+![Move to module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move2.png)
 
 The Move to module action in the Selection Details Widget toolbar also offers a quick way to add the current selection to a new or existing module.  
 
