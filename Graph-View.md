@@ -66,11 +66,11 @@ The **Graph View** will be updated and all elements assigned to the module will 
 
 To condense all items assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the _Fold module_ action in the context menu that opens.
 
-TODO: image of unfolded module
+![Fold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold1.png)
 
 The **Graph View** will be updated an all and items assigned to the module will be condensed back into a single graphical entity.
 
-TODO: image of folded module
+![Fold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold2.png)
 
 # Navigating the Graph
 
