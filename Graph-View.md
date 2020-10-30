@@ -56,11 +56,11 @@ The Move to module action in the Selection Details Widget toolbar also offers a 
 
 To make all items of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the _Unfold module_ action in the context menu that opens.
 
-TODO: image of folded module
+![Unfold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold1.png)
 
 The **Graph View** will be updated and all elements assigned to the module will be shown in the graph. The color of the items assigned to a module is the same as the color of the parent module.
 
-TODO: image of unfolded module
+![Unfold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold2.png)
 
 # Folding Modules
 
