@@ -56,7 +56,7 @@ The action _Move to module_ in the [Selection Details Widget](https://github.com
 
 # Unfolding Modules
 
-To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the _Unfold module_ action in the context menu that opens.
+To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the action _Unfold module_ in the context menu that opens.
 
 ![Unfold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold1.png)
 
@@ -66,7 +66,7 @@ The **Graph View** will be updated and all elements assigned to the selected mod
 
 # Folding Modules
 
-To condense all elements assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the _Fold module_ action in the context menu that opens.
+To condense all elements assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the action _Fold module_ in the context menu that opens.
 
 ![Fold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold1.png)
 
