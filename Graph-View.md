@@ -52,7 +52,7 @@ The **Graph View** will be updated and all selected elements will be condensed i
 
 ![Move to module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move2.png)
 
-The action _Move to module_ in the [https://github.com/emsec/hal/wiki/Selection-Details-Widget](Selection Details Widget) toolbar also offers a quick way to add the current selection to a new or existing module.  
+The action _Move to module_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar also offers a quick way to add the current selection to a new or existing module.  
 
 # Unfolding Modules
 
