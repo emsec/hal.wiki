@@ -104,11 +104,11 @@ The Cone View allows the graph to be explored starting from a point of interest.
 
 To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and chose the action _Isolate in new view_ in the context menu that opens.
 
-TODO: image of selection right click context menu
+![Cone View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view1.png)
 
 A new tab showing only the selected elements will be added to the **Graph View**. The view is also added to the available views in the Views Widget. This newly created view is the starting point for further exploration. It only shows the element selected before.
 
-TODO: image of newly opened cone view
+![Isolated Gate Cone View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view2.png)
 
 ## Exploring the graph
 
@@ -122,8 +122,8 @@ Using the arrow keys to navigate yields the same results as described before. Af
 
 To add the predecessors or successors of a single or multiple elements to the view first right click on a singe element of the current selection. Choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu that opens.
 
-TODO: image of context menu right on selection in cone view
+![Context menu successors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view3.png)
 
 Depending on the action now all predecessors or successors are added to the view.
 
-TODO: image of all succesors or predecessor added      
+![Added sucessors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view4.png)      
