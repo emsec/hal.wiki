@@ -102,7 +102,7 @@ The Cone View allows the graph to be explored starting from a point of interest.
 
 ## Opening a new Cone View
 
-To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and chose the _Isolate in new view_ option in the context menu that opens.
+To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and chose the action _Isolate in new view_ in the context menu that opens.
 
 TODO: image of selection right click context menu
 
