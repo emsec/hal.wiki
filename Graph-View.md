@@ -92,9 +92,9 @@ If the net connected to the starting pin/port of the navigation has only one sou
 
 ![Newlz Highlighted Element](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav4.png)
 
-If the net connected to the starting pin/port of the navigation has multiple sources/destinations a table will be opened where the desired location has to be chosen. After choosing, the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
+If the net connected to the starting pin/port of the navigation has multiple sources/destinations a table will be opened where the desired location has to be chosen. After choosing with <kbd>Enter</kbd> or double click the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
 
-TODO: image of selection table
+![Selection Table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/sel_table.png)
 
 # Cone View
 
