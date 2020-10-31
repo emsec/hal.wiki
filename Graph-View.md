@@ -24,7 +24,7 @@ Modules display their name, their type, their input ports and their output ports
 
 ![Module Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_module_information.png)
 
-The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [https://github.com/emsec/hal/wiki/Module-Widget](Modules Widget) via the action _Change module color_.
+The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget) via the action _Change module color_.
 
 # Using the Graph View
 
