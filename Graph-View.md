@@ -106,7 +106,7 @@ To open a new cone view first select a single or multiple elements of interest i
 
 ![Cone View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view1.png)
 
-A new tab showing only the selected elements will be added to the **Graph View**. The view is also added to the available views in the Views Widget. This newly created view is the starting point for further exploration. It only shows the element selected before.
+A new tab showing only the selected elements will be added to the **Graph View**. The view is also added to the available views in the Views Widget. This newly created view is the starting point for further exploration. It only shows the elements selected before.
 
 ![Isolated Gate Cone View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view2.png)
 
