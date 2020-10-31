@@ -120,7 +120,7 @@ Using the arrow keys to navigate yields the same results as described before. Af
 
 ### Add predecessors and successors    
 
-To add the predecessors or successors of a single or multiple elements to the view first right click on a singe element of the current selection. Choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu that opens.
+To add all predecessors or successors of a single or multiple elements to the view at once first right click on a singe element of the current selection. Choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu that opens.
 
 ![Context menu successors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view3.png)
 
