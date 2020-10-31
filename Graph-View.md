@@ -44,33 +44,33 @@ The zoom level of the **Graph View** can be adjusted by scrolling the mouse whee
 
 # Moving Elements to Modules
 
-To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the _Move to module_ action in the context menu that opens. The action offers the options to add the selected elements either to a new or existing module. 
+To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens. The action offers the options to add the selected elements either to a new or existing module. 
 
 ![Move to module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move1.png)
 
-The **Graph View** will be updated and all selected items will be condensed into a single graphical entity representing a module.
+The **Graph View** will be updated and all selected elements will be condensed into a single graphical entity representing the module.
 
 ![Move to module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move2.png)
 
-The Move to module action in the Selection Details Widget toolbar also offers a quick way to add the current selection to a new or existing module.  
+The action _Move to module_ in the [https://github.com/emsec/hal/wiki/Selection-Details-Widget](Selection Details Widget) toolbar also offers a quick way to add the current selection to a new or existing module.  
 
 # Unfolding Modules
 
-To make all items of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the _Unfold module_ action in the context menu that opens.
+To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the _Unfold module_ action in the context menu that opens.
 
 ![Unfold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold1.png)
 
-The **Graph View** will be updated and all elements assigned to the module will be shown in the graph. The color of the items assigned to a module is the same as the color of the parent module.
+The **Graph View** will be updated and all elements assigned to the selected module will be shown in the graph. The color of the elements assigned to a module is the same as the color of the parent module.
 
 ![Unfold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold2.png)
 
 # Folding Modules
 
-To condense all items assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the _Fold module_ action in the context menu that opens.
+To condense all elements assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the _Fold module_ action in the context menu that opens.
 
 ![Fold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold1.png)
 
-The **Graph View** will be updated an all and items assigned to the module will be condensed back into a single graphical entity.
+The **Graph View** will be updated and all elements assigned to the parent module of the selected element will be condensed back into a single graphical entity.
 
 ![Fold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold2.png)
 
