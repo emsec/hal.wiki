@@ -42,6 +42,12 @@ The zoom level of the **Graph View** can be adjusted by scrolling the mouse whee
 
 # Groupings
 
+Gates, nets and modules can be assigned to groupings in the **Graph View** or via the action _Assign to grouping_ in the Selection Details Widget toolbar. To assign a grouping to elements in the **Graph View** select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The groupings names and colors can be changed in the Groupings Widget.
+
+The elements assigned to a grouping are highlighted in the respective grouping color in the **Graph View**.
+
+![Graph View Groupings](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings.png)    
+
 # Moving Elements to Modules
 
 To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens. The action offers the options to add the selected elements either to a new or existing module. 
