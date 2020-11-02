@@ -1,8 +1,4 @@
-Sorry, this page is not availably yet...
-
-* TODO: make sure to describe navigation using arrow keys and cone-view
-* TODO: Images
-* TODO: Links
+The **Graph View** displays the netlists components as a graph and offers several ways to interact with them. It allows to create modules as well as to fold and unfold them. Groupings can be viewed and edited. The navigation feature offers a easy way to follow a path through the graph on an element by element basis. Additionally the Cone View can add elements step by step that are connected to a starting point of interest to explore the graph and slowly reveals the structure of the netlist and its components.
 
 # Overview
 
