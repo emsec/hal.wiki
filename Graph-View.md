@@ -1,4 +1,4 @@
-The **Graph View** displays the netlists components as a graph and offers several ways to interact with them. It allows to create modules as well as to fold and unfold them. Groupings can be viewed and edited. The navigation feature offers an easy way to follow a path through the graph on an element by element basis. Additionally the Cone View can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveals the structure of the netlist and its components.
+The **Graph View** displays the [netlists](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewd and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
 
 ![Graph View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view.png)
 
@@ -10,7 +10,7 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 ## Gate Information
 
-Gates display their name, their type, their input pins and their output pins.
+[Gates](https://github.com/emsec/hal/wiki/Gate) display their name, their type, their input pins and their output pins.
 
 ![Gate Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_gate_information.png)
 
@@ -18,7 +18,7 @@ The name can be changed by using the action _Change gate name_ in the context me
 
 ## Module Information
 
-Modules display their name, their type, their input ports and their output ports. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
+[Modules](https://github.com/emsec/hal/wiki/Module) display their name, their type, their input ports and their output ports. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
 
 ![Module Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_module_information.png)
 
@@ -30,15 +30,15 @@ The name and type can be changed by using the action _Change module name_ / _Cha
 
 ### Opening new Views
 
-New views can be created in several ways. To open a completely new view that shows the top module click the action _New View_ in the toolbar of the Views Widget.
+New views can be created in several ways. To open a completely new view that shows the top module click the action [_New View_](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view) in the toolbar of the [Views Widget](https://github.com/emsec/hal/wiki/Views-Widget).
 
-Double clicking a module opens the unfolded module in a new view. Right clicking elements and selecting the action _Isolate in new View_ opens a new Cone View.
+Double clicking a module opens the unfolded module in a new view. Right clicking elements and selecting the action _Isolate in new View_ opens a new [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view).
 
 Each new view is added to the Views Manager and a new tab is created in the **Graph View**.  
 
 ### Switching Views
 
-Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action _Open View_ in the View Manager toolbar or View Manager context menu.
+Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action [_Open View_](https://github.com/emsec/hal/wiki/Views-Widget#open-view) in the View Manager toolbar or View Manager context menu.
 
 ### Closing Views
 
@@ -54,11 +54,11 @@ The zoom level of the **Graph View** can be adjusted by scrolling the mouse whee
 
 ## Select Elements
 
-A selection can be created using the mouse by left-clicking individual elements or dragging a rectangle around the desired components. It may also be expanded by pressing <kbd>CTRL</kbd> while selecting further netlist components.
+A [selection](https://github.com/emsec/hal/wiki/Selection) can be created using the mouse by left-clicking individual elements or dragging a rectangle around the desired components. It may also be expanded by pressing <kbd>CTRL</kbd> while selecting further netlist components.
 
 # Groupings
 
-Gates, nets and modules can be assigned to groupings in the **Graph View** or via the action _Assign to grouping_ in the Selection Details Widget toolbar. To assign a grouping to elements in the **Graph View** select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The groupings names and colors can be changed in the Groupings Widget.
+Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selction Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to elements in the **Graph View** select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The groupings names and colors can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
 
 The elements assigned to a grouping are highlighted in the respective grouping color in the **Graph View**.
 
