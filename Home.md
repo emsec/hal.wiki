@@ -25,7 +25,7 @@
       * [Groupings Widget](Groupings-Widget) (WIP) - Shows and manages all existing groupings.  
       * [Selection Details Widget](Selection-Details-Widget) (WIP) - Presents detailed information on all items of the current selection.
       * [Log Widget](Log-Widget) (WIP) - Displays additional information that HAL produces.
-      * [Python Editor Widget](Python-Editor-Widget) (TODO) -
+      * [Python Editor Widget](Python-Editor-Widget) (TODO) - A lightweight tool for developing HAL python scripts.
       * [Python Console Widget](Python-Console-Widget) (WIP) - Fast and easy access to the HAL Python API.
     * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
   
