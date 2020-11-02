@@ -8,7 +8,7 @@ The widget itself comprises three components: a table listing all existing group
 
 ## Table
 
-The table is the center part of the **Grouping Widget** and provides an overview of all existing groupings as well as their name and color.
+The table is the center part of the **Grouping Widget** and provides an overview of all existing groupings as well as their id and color.
 
 ## Toolbar
 
