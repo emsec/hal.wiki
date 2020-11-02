@@ -38,7 +38,7 @@ Each new view is added to the Views Manager and a new tab is created in the **Gr
 
 ### Switching Views
 
-Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action [_Open View_](https://github.com/emsec/hal/wiki/Views-Widget#open-view) in the View Manager toolbar or View Manager context menu.
+Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action [_Open View_](https://github.com/emsec/hal/wiki/Views-Widget#open-view) in the Views Widget toolbar or Views Widget context menu.
 
 ### Closing Views
 
