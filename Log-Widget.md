@@ -1,2 +1,3 @@
-The **Log Widget** shows additional information produced by HAL that may be relevant to the user. The information is split up into different channels, for example the core and event channel. The information can be filtered by selection either a specific channel or the "all" category in the drop-down list at the top left corner of the widget. The widget does not show channels in which nothing is logged, so new channels may appear while using HAL.
-(TODO: might move channel organisation into own section? add picture(s))
+The **Log Widget** provides a live view on the log of HAL. The information is split up into different channels depending on their category like _core_, _python_ or _gui_. The information can be filtered by selection either a specific channel or the _all_ category in the drop-down list at the top left corner of the widget. The widget does not show channels in which nothing has been logged yet, so new channels may appear while using HAL.
+
+TODO: image
