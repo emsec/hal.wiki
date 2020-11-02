@@ -19,7 +19,7 @@
       * [Selection](Selection) - A selection of gates, nets, and modules highlighted within the graph view.
       * [View](View) (TODO) - 
     * Widgets - Details regarding each of the GUI's widgets.
-      * [Graph View](Graph-View) (TODO) -
+      * [Graph View](Graph-View) (WIP) - Displays the netlist and substructures as a visual graph.
       * [Modules Widget](Module-Widget) (TODO) -
       * [Views Widget](Views-Widget) - Shows and manages all existing views.
       * [Groupings Widget](Groupings-Widget) (WIP) - Shows and manages all existing groupings.  
