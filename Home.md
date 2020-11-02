@@ -26,7 +26,7 @@
       * [Selection Details Widget](Selection-Details-Widget) (WIP) - Presents detailed information on all items of the current selection.
       * [Log Widget](Log-Widget) (TODO) -
       * [Python Editor Widget](Python-Editor-Widget) (TODO) -
-      * [Python Console Widget](Python-Console-Widget) (TODO) -
+      * [Python Console Widget](Python-Console-Widget) (WIP) - Fast and easy access to the hal python API.
     * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
   
 * Advanced Functionalities
