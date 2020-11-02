@@ -1,6 +1,6 @@
 The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
 
-TODO: image
+![Groupings Widget](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_widget.png)
 
 # Widget Components
 
@@ -8,19 +8,19 @@ The widget itself comprises three components: a table listing all existing group
 
 ## Table
 
-The table is the center part of the **Grouping Widger** and provides an overview of all existing groupings as well as their name and color.
+The table is the center part of the **Grouping Widget** and provides an overview of all existing groupings as well as their name and color.
 
 ## Toolbar
 
 The toolbar on the top of the widget allows the actions [Create New Grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#create-new-grouping), [Rename Grouping (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#rename-grouping), [Change Grouping Color (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#change-grouping-color), [Add Grouping to Selection (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#add-grouping-to-selection) and [Delete Grouping (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#delete-grouping) described in more detail below. When clicking on one of the buttons, the respective action is applied to the grouping currently selected within the table.
 
-TODO: image
+![Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_toolbar.png)
 
 ## Context Menu
 
 Right clicking a grouping in the table opens the context menu. It allows the actions [Create New Grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#create-new-grouping), [Rename Grouping (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#rename-grouping), [Change Grouping Color (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#change-grouping-color), [Add Grouping to Selection (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#add-grouping-to-selection) and [Delete Grouping (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#delete-grouping).
 
-TODO: image
+![Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_context_menu.png)
 
 # Available Actions
 
