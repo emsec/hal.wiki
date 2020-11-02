@@ -36,7 +36,7 @@ New views can be created in several ways. To open a completely new view that sho
 
 Double clicking a module opens the unfolded module in a new view. Right clicking elements and selecting the action _Isolate in new View_ opens a new Cone View.
 
-Each new view is added to the Views Manager and a new tab is created.  
+Each new view is added to the Views Manager and a new tab is created in the **Graph View**.  
 
 ### Switching Views
 
