@@ -28,17 +28,35 @@ The name and type can be changed by using the action _Change module name_ / _Cha
 
 # Using the Graph View
 
-### Open, switch and close views
+## Open, switch and close views
 
-### Pan
+### Opening new Views
+
+New views can be created in several ways. To open a completely new view that shows the top module click the action _New View_ in the toolbar of the Views Widget.
+
+Double clicking a module opens the unfolded module in a new view. Right clicking elements and selecting the action _Isolate in new View_ opens a new Cone View.
+
+Each new view is added to the Views Manager and a new tab is created.  
+
+### Switching Views
+
+Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action _Open View_ in the View Manager toolbar or View Manager context menu.
+
+### Closing Views
+
+Close a view by closing the tab on the top of the **Graph View**. The view is not lost but kept in the Views Widget. From there it can be reopened by right clicking it in the table and choosing the action _Open View_ in the context menu that opens.
+
+## Camera Pan
 
 The camera in the **Graph View** can be moved by simultaneously pressing <kbd>Shift</kbd>, left clicking in the view and moving the mouse. 
 
-### Zoom
+## Zoom Level
 
 The zoom level of the **Graph View** can be adjusted by scrolling the mouse wheel. Alternatively pressing the shortcut <kbd>Shift</kbd> + <kbd>+</kbd> can be used to zoom in and the shortcut <kbd>Shift</kbd> + <kbd>-</kbd> to zoom out.
 
-### Select
+## Select Elements
+
+A selection can be created using the mouse by left-clicking individual elements or dragging a rectangle around the desired components. It may also be expanded by pressing <kbd>CTRL</kbd> while selecting further netlist components.
 
 # Groupings
 
