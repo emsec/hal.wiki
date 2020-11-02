@@ -20,7 +20,7 @@
       * [View](View) (TODO) - 
     * Widgets - Details regarding each of the GUI's widgets.
       * [Graph View](Graph-View) (WIP) - Displays the netlist and substructures as a visual graph.
-      * [Modules Widget](Module-Widget) (TODO) -
+      * [Modules Widget](Module-Widget) (TODO) - An overview about the netlist's module hierarchy.
       * [Views Widget](Views-Widget) - Shows and manages all existing views.
       * [Groupings Widget](Groupings-Widget) (WIP) - Shows and manages all existing groupings.  
       * [Selection Details Widget](Selection-Details-Widget) (WIP) - Presents detailed information on all items of the current selection.
