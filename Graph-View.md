@@ -24,7 +24,9 @@ The name can be changed by using the action _Change gate name_ in the context me
 
 The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget) via the action _Change module color_.
 
-# Using the Graph View
+# Graph View Controls
+
+This section describes some basic controls which are used to interact with the **Graph View** such as modifying the camera or open and close tabs containing graphs.  
 
 ## Open, switch and close views
 
