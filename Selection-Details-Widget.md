@@ -3,9 +3,15 @@ The **selection details widget** presents details on each of the [gates](Gate), 
 ![](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
 
 # Widget Components
-The selection details widget comprises mainly of two large section: a hierarchical list of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by highlighting an element in the list. Additionally, the widget comes with a toolbar and offers a right-click context menu that is heavily dependent on its context.
+The **Selection Details Widget** mainly consists of two large sections: a hierarchical list of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by highlighting an element in the list. Additionally, the widget comes with a [toolbar](https://github.com/emsec/hal/wiki/Selection-Details-Widget#toolbar) and offers a right-click context menu that is heavily dependent on its context.
 
 ## Hierarchical List
+
+The hierarchical list on the left side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the list displays the elements id and type if existing. Modules can be expanded by clicking the arrow next to the module icon to further inspect the element assigned to that module.
+
+Highlighting an element in the list updates the right hand side of the **Selection Details Widget** to offer detailed information about that element. It also gets highlighted in cyan in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View).
+
+The icon showing a magnifying glass in the toolbar enables interactively filtering the displayed list by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection.
 
 ## Element Details
 The exact details shownfor each netlist component depend strongly on their type. In general, these information comprise at least the name and ID of the component as well as the [data](Data-Container) associated with it. Additional information about the content are provided below for each type of component.
