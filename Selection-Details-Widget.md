@@ -7,7 +7,7 @@ The **Selection Details Widget** mainly consists of two large sections: a hierar
 
 ## Hierarchical List
 
-The hierarchical list on the left hand side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the list displays the elements id and type if existing. Modules can be expanded by clicking the arrow next to the module icon to further inspect the element assigned to that module.
+The hierarchical list on the left hand side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the list displays the elements ID and type if existing. Modules can be expanded by clicking the arrow next to the module icon to further inspect the element assigned to that module.
 
 Highlighting an element in the list updates the right hand side of the **Selection Details Widget** to offer detailed information about that element. It also gets highlighted in cyan in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View).
 
