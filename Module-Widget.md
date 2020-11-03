@@ -1,1 +1,1 @@
-The **Module WIdget** illustrates the netlist's module hierarchy as a tree similiar to the system explorer. The widget features helpfull actions including, but not limited to, adding a child module or changing the module's displayed color.
+The **Module WIdget** illustrates the netlist's module hierarchy as a tree similiar to the system explorer. The widget features helpful actions including, but not limited to, adding a child module or changing the module's displayed color.
