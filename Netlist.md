@@ -14,8 +14,14 @@ gl = netlist.get_gate_library()           # get the underlying gate library
 Furthermore, HAL provides the reverse engineer with the ability to add structure to the netlist during reversing. Therefore, [modules](Module) provide an easy way for modularization and hierarchization of the design. Additionally, [groupings](Grouping) can be used to temporarily store unordered sets of gates, nets, and modules during the reversing process. 
 
 # Operating on Netlist Elements
-Gates, nets, modules and groupings are technically part of the netlist and may be managed through functions provided by the netlist. These functions enable the creation, deletion, and retrieval of gates, nets, modules, and groupings and are described in more detail below. Whenever an Asterix `*` is present within the description, the keywords `gate`, `net`, `module`, or `grouping` may be used in its place.
+Gates, nets, modules and groupings are technically part of the netlist and may be managed through functions provided by the netlist. These functions enable the creation, deletion, and retrieval of gates, nets, modules, and groupings and are described in more detail below. Whenever an asterisk `*` is present within the description, the keywords `gate`, `net`, `module`, or `grouping` may be used in its place.
 
-TODO
+A new element of the netlist may be created using `create_*` with the parameters being different for each kind of element. Calling this function will create the respective element and assign a unique ID to it such that it can be unambiguously identified by the ID. Further, an element can be deleted from the netlist using `delete_*` which always takes the element itself as input. To check whether an element is part of the netlist, the function `is_*_in_netlist` may be used. A single element can be retrieved from the netlist by calling `get_*_by_id` and providing the element's unique ID. A list of elements of the same kind can be requested from the netlist using `get_*s`. To narrow down the returned elements, a filter may be applied in form of a lambda function.
 
-netlist.get_gates(lambda g : g.get_type().get_name() == "LUT2")
+```python
+gate_1 = netlist.create_gate(example_type, "example")                          # create a new gate of type 'example_type' going by the name 'example'
+print(netlist.is_gate_in_netlist(gate_1))                                      # prints True as the gate is part of the netlist
+net_1 = netlist.get_net_by_id(10)                                              # retrieves the net with ID 10 from the netlist
+lut6_gates = netlist.get_gates(lambda g : g.get_type().get_name() == "LUT6")   # retrieves all gates of the gate type with name 'LUT6'
+netlist.remove_module(netlist.get_module_by_id(3))                             # removes module with ID 3 from the netlist
+```
