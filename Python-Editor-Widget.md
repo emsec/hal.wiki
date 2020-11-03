@@ -1,1 +1,2 @@
-Sorry, this page is not availably yet...
+The **Python Editor Widget** provides in a tab-widget encapsulated python code editors. The python code editor provides some quality of life features such as auto indent, simple syntax highlighting as well as auto completion to some extent.
+(TODO: perhabs own subcategory for the code editor instead of placing it in the introduction? Subcategory Toolbar.) 
