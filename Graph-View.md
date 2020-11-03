@@ -42,7 +42,7 @@ Choose the desired tab in the tab bar on the top of the **Graph View** to switch
 
 ### Closing Views
 
-Close a view by closing the tab on the top of the **Graph View**. The view is not lost but kept in the Views Widget. From there it can be reopened by right clicking it in the table and choosing the action _Open View_ in the context menu that opens.
+Close a view by closing the tab on the top of the **Graph View**. The view is not lost but kept in the Views Widget. From there it can be reopened by right clicking it in the table and choosing the action _Open View_ in the context menu that opens or the in the toolbar.
 
 ## Camera Pan
 
