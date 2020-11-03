@@ -98,7 +98,7 @@ The **Graph View** will be updated and all elements assigned to the parent modul
 
 # Navigating the Graph
 
-By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single gate or module in the graph. The pins/ports of that gate/module are not highlighted in the selection color cyan to indicate that the navigation feature is enabled and navigation towards the pins/ports is available. 
+By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single gate or module in the graph. The pins/ports of that gate/module are now highlighted in the selection color cyan to indicate that the navigation feature is enabled and navigation towards the pins/ports is available. 
 
 ![Highlighted Element](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav1.png)
                       
