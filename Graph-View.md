@@ -134,7 +134,7 @@ A new tab showing only the selected elements will be added to the **Graph View**
 
 ## Exploring the graph
 
-Their are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Additionally the context menu actions _Add predecessors to view_ and _Add successors to view_ are available.
+There are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Additionally the context menu actions _Add predecessors to view_ and _Add successors to view_ are available.
 
 ### Navigation using arrow keys
 
