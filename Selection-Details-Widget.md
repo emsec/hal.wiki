@@ -20,6 +20,8 @@ Furthermore, all data that is associated with the gate is shown in the *data fie
 
 Finally, all boolean functions associated with the gate are shown in the *boolean function* section.
 
+![Gate Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/gate_details.png)
+
 ### Net Details
 
 The details for a net start with a *net information* section that comprises basic information on the selected net. Its name and type are shown within that section. Additionally, its ID and assigned grouping are shown and can be retrieved as plaintext or Python code using the context menu as well. The name may be changed using the right-click context menu while hovering over the name entry.
@@ -28,12 +30,16 @@ Next, the source and destination pins of the net are listed each within their ow
 
 Finally, all data that is associated with the net is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
 
+![Net Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/net_details.png)
+
 ### Module Details
 The details for a module start with a *module information* section that comprises basic information on the selected module. Its name and type are shown within that section and may be changed using the right-click context menu while hovering over the respective entry. Additionally, its ID, assigned grouping, and parent module are shown and can be retrieved as plaintext or Python code using the context menu as well. This information section also comes with the total number of gates, nets, and submodules contained within the module.
 
 Next, the input and output ports of the module are listed each within their own section in combination with the respective nets that cross the module boundaries through those ports. The net and the source / destinations gates may be extracted as Python code for each of the ports using the context menu. Right clicking the input or output ports offers a context menu that allows to change the name of the clicked port. Further, the user may jump right to the source / destination gate by double-clicking on the net or selecting the respective option in the context menu.
 
 Finally, all data that is associated with the module is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
+
+![Module Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/module_details.png)
 
 ## Toolbar
 The toolbar allows several operations on the current selection. First, it allows to revert the last change(s) on the selection and thus restore a previous selection in case of a mistake while working on the current selection. Further, the entire selection may be assigned to an already existing or a new grouping or module. In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one. When creating a module, technically only gates and other modules are assigned to the module and may be removed from other modules in the process. The user is responsible for the sensibility of the assignment. Finally, the icon showing a magnifying glass enables interactively filtering the displayed list by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection.
