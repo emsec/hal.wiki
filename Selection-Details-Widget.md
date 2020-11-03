@@ -24,7 +24,7 @@ Finally, all boolean functions associated with the gate are shown in the *boolea
 
 The details for a net start with a *net information* section that comprises basic information on the selected net. Its name and type are shown within that section. Additionally, its ID and assigned grouping are shown and can be retrieved as plaintext or Python code using the context menu as well. The name may be changed using the right-click context menu while hovering over the name entry.
 
-Next, the source and destination pins of the gate are listed each within their own section in combination with the respective source / destination gates. The source / destination gates may be extracted as Python code for each of the pins using the context menu. Further, the user may jump right to the source / destination gate by double-clicking on the gate or selecting the respective option in the context menu.
+Next, the source and destination pins of the net are listed each within their own section in combination with the respective source / destination gates. The source / destination gates may be extracted as Python code for each of the pins using the context menu. Further, the user may jump right to the source / destination gate by double-clicking on the gate or selecting the respective option in the context menu.
 
 Finally, all data that is associated with the net is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
 
