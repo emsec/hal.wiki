@@ -8,7 +8,8 @@ The widget itself comprises three components: a table listing all existing group
 
 ## Table
 
-The table is the center part of the **Grouping Widget** and provides an overview of all existing groupings as well as their id and color.
+The table is the center part of the **Grouping Widget** and provides an overview of all existing groupings as well as their id and color. The table can be sorted by name as well as id / color and may also be searched using the dedicated search capabilities.
+
 
 ## Toolbar
 
@@ -45,3 +46,11 @@ Adds all [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.
 ## Delete Grouping
 
 Deletes the selected grouping. Gates, nets and modules associated with this grouping are not deleted.
+
+## Search View
+
+To find a specific grouping, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused toggles the search bar. As a result, only groupings matching the text in the search bar are shown in the table. The views can be filtered by their name . The filter stays active regardless of the search bar being visible or not.
+
+## Sort Views
+
+By default, the views are ordered by their name. The order can be reversed by left clicking the _Name_ header. Left clicking the _ID_ / _Color_ header sorts the views by their id / color.
