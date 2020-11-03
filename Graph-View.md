@@ -26,7 +26,7 @@ The name and type can be changed by using the action _Change module name_ / _Cha
 
 # Graph View Controls
 
-This section describes some basic controls which are used to interact with the **Graph View** such as modifying the camera or open and close tabs containing graphs.  
+This section describes some basic controls which are used to interact with the **Graph View** such as modifying the camera or open and close tabs containing views.  
 
 ## Open, switch and close views
 
