@@ -11,4 +11,11 @@ netlist.set_device_name("example_chip")   # set the name of the target device
 gl = netlist.get_gate_library()           # get the underlying gate library
 ```
 
-Furthermore, HAL provides the reverse engineer with the ability to add structure to the netlist during reversing. Therefore, [modules](Module) provide an easy way for modularization and hierarchization of the design. Additionally, [groupings](Grouping) can be used to temporarily store unordered sets of gates, nets, and modules during the reversing process. Both modules and groupings are actually part of the netlist and may be managed through functions provided by the netlist. These functions enable the creation, deletion, and retrieval of [gates](Gate), [nets](Net), [modules](Module), and [groupings](Grouping) and are described in the respective chapters.
+Furthermore, HAL provides the reverse engineer with the ability to add structure to the netlist during reversing. Therefore, [modules](Module) provide an easy way for modularization and hierarchization of the design. Additionally, [groupings](Grouping) can be used to temporarily store unordered sets of gates, nets, and modules during the reversing process. 
+
+# Operating on Netlist Elements
+Gates, nets, modules and groupings are technically part of the netlist and may be managed through functions provided by the netlist. These functions enable the creation, deletion, and retrieval of gates, nets, modules, and groupings and are described in more detail below. Whenever an Asterix `*` is present within the description, the keywords `gate`, `net`, `module`, or `grouping` may be used in its place.
+
+TODO
+
+netlist.get_gates(lambda g : g.get_type().get_name() == "LUT2")
