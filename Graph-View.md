@@ -1,4 +1,4 @@
-The **Graph View** displays the [netlists](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewd and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
+The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewd and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
 
 ![Graph View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view.png)
 
@@ -40,15 +40,15 @@ Each new view is added to the Views Widget and a new tab is created in the **Gra
 
 ### Switching Views
 
-Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action [_Open View_](https://github.com/emsec/hal/wiki/Views-Widget#open-view) in the Views Widget toolbar or Views Widget context menu.
+Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action [_Open View_](https://github.com/emsec/hal/wiki/Views-Widget#open-view) in the Views Widget toolbar or context menu.
 
 ### Closing Views
 
-Close a view by closing the tab on the top of the **Graph View**. The view is not lost but kept in the Views Widget. From there it can be reopened by right clicking it in the table and choosing the action _Open View_ in the context menu that opens or the in the toolbar.
+Close a view by closing the tab on the top of the **Graph View**. The view is not lost but kept in the Views Widget. From there it can be reopened by right clicking it in the table and choosing the action _Open View_ in the context menu or the in the toolbar.
 
 ## Camera Pan
 
-The camera in the **Graph View** can be moved by simultaneously pressing <kbd>Shift</kbd>, left clicking in the view and moving the mouse. 
+The camera in the **Graph View** can be moved by moving the mouse while simultaneously holding the <kbd>Shift</kbd> key and left click in the view. 
 
 ## Zoom Level
 
@@ -60,7 +60,7 @@ A [selection](https://github.com/emsec/hal/wiki/Selection) can be created using 
 
 # Groupings
 
-Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selction Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to elements in the **Graph View** select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The groupings names and colors can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
+Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selction Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to elements in the **Graph View** select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The grouping's names and colors can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
 
 The elements assigned to a grouping are highlighted in the respective grouping color in the **Graph View**.
 
@@ -80,7 +80,7 @@ The action _Move to module_ in the [Selection Details Widget](https://github.com
 
 # Unfolding Modules
 
-To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Choose the action _Unfold module_ in the context menu that opens.
+To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Then choose the action _Unfold module_ in the context menu.
 
 ![Unfold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold1.png)
 
@@ -108,7 +108,7 @@ Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigat
 
 ![Highlighted Pin](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav2.png)
 
-From there its possible to cycle through the individual pins/ports with <kbd>↑</kbd> and <kbd>↓</kbd>. When the desired pin/port is selected confirm the direction with <kbd>←</kbd> or <kbd>→</kbd> to follow the net connected to that pin/port.
+From there it is possible to cycle through the individual pins/ports with <kbd>↑</kbd> and <kbd>↓</kbd>. When the desired pin/port is selected confirm the direction with <kbd>←</kbd> or <kbd>→</kbd> to follow the net connected to that pin/port.
 
 ![Cycle Pins](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav3.png)
 
@@ -116,7 +116,7 @@ If the net connected to the starting pin/port of the navigation has only one sou
 
 ![Newlz Highlighted Element](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav4.png)
 
-If the net connected to the starting pin/port of the navigation has multiple sources/destinations a table will be opened where the desired location has to be chosen. After choosing with <kbd>Enter</kbd> or double click the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
+If the net connected to the starting pin/port of the navigation has multiple sources/destinations a table will be opened where the desired location has to be chosen. After choosing the destination with either <kbd>Enter</kbd> or double click, the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
 
 ![Selection Table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/sel_table.png)
 
@@ -126,7 +126,7 @@ The Cone View allows the graph to be explored starting from a point of interest.
 
 ## Opening a new Cone View
 
-To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and chose the action _Isolate in new view_ in the context menu that opens.
+To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and choose the action _Isolate in new view_ in the context menu that opens.
 
 ![Cone View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view1.png)
 
@@ -136,7 +136,7 @@ A new tab showing only the selected elements will be added to the **Graph View**
 
 ## Exploring the graph
 
-There are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Additionally the context menu actions _Add predecessors to view_ and _Add successors to view_ are available.
+There are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Secondly the context menu actions _Add predecessors to view_ and _Add successors to view_ are available.
 
 ### Navigation using arrow keys
 
@@ -144,10 +144,10 @@ Using the arrow keys to navigate yields the same results as described before. Af
 
 ### Add predecessors and successors    
 
-To add all predecessors or successors of a single or multiple elements to the view at once first right click on a singe element of the current selection. Choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu that opens.
+To add all predecessors or successors of a single or multiple elements to the view at once first right click on a singe element of the current selection. Then choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu.
 
 ![Context menu successors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view3.png)
 
-Depending on the action now all predecessors or successors are added to the view.
+Depending on the action all predecessors or successors are added to the view.
 
 ![Added sucessors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view4.png)      
