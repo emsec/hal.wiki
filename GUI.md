@@ -48,6 +48,12 @@ See [here](Groupings-Widget) for more detailed descriptions on the features offe
 
 ## Selection Details Widget
 
+The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical list](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-list) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
+
+See [here](Selection-Details-Widget) for more detailed descriptions on the features offered by the Selection Details Widget.
+
+![Selection Details Widget](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
+
 ## Python Editor Widget
 
 ## Python Console Widget
