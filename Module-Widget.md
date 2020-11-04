@@ -10,7 +10,7 @@ Opens a new view containing only the selected module in the [Graph View](Graph-V
 
 ## Add Graph Selection to Module
 
-Adds to current selection to the selected module.
+Adds the current [selection](Selection) to the module selected in the tree.
 
 ## Add Child Module
 
