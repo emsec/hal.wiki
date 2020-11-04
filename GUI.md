@@ -32,7 +32,7 @@ See [here](Views-Widget) for more detailed descriptions on the features offered 
 
 ## Modules Widget
 
-The **Modules Widget** illustrates the netlist's module hierarchy as a tree. The widget features helpful actions including, but not limited to, adding a child module or changing the module's displayed color.
+The **Module Widget** illustrates the netlist's module hierarchy as a tree. The widget features helpful actions including, but not limited to, adding a child module or changing the module's displayed color.
 
 ![Module Widget](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget.png)
 
