@@ -23,7 +23,7 @@
       * [Modules Widget](Module-Widget) - An overview about the netlist's module hierarchy.
       * [Views Widget](Views-Widget) - Shows and manages all existing views.
       * [Groupings Widget](Groupings-Widget) - Shows and manages all existing groupings.  
-      * [Selection Details Widget](Selection-Details-Widget) (WIP) - Presents detailed information on all items of the current selection.
+      * [Selection Details Widget](Selection-Details-Widget) - Presents detailed information on all items of the current selection.
       * [Log Widget](Log-Widget) - Provides a live view of the HAL log.
       * [Python Editor Widget](Python-Editor-Widget) (WIP) - A lightweight tool for developing HAL python scripts.
       * [Python Console Widget](Python-Console-Widget) - Fast and easy access to the HAL Python API.
