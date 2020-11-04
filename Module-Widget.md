@@ -5,7 +5,8 @@ The **Module WIdget** illustrates the netlist's module hierarchy as a tree. The 
 The actions are accessable through the context menu by right clicking an module in the tree. The available actions are [Isolate in View (1)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (2)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (4)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type(5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type) and [Change Module Color (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color).
 
 ## Isolate in View
-Focuses the Graph View that shows the selected Module. If there is now view showing this module, a new view is opened.
+
+Opens a new view containing only the selected module in the [Graph View](Graph-View). The new view is also added to the list of the [Views Widget](Views-Widget).
 
 ## Add Graph Selection to Module
 
