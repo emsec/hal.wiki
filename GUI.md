@@ -18,10 +18,17 @@ TODO: image of the opened gui
 
 The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewd and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
 
-See [here](Graph-View) for more detailed descriptions of the features offered by the Graph View.
+See [here](Graph-View) for more detailed descriptions on the features offered by the Graph View.
 
 ![Graph View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view.png)
+
 ## Views Widget
+
+The **Views Widget** provides an overview of all existing [views](https://github.com/emsec/hal/wiki/View). From within the widget, new views can be created and old ones can be (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted.
+
+See [here](Views-Widget) for more detailed descriptions on the features offered by the Views Widget.
+
+![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget.png)
 
 ## Modules Widget
 
