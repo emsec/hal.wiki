@@ -2,7 +2,7 @@ The **Python Editor Wiget** provides a light weight code editor for developing P
 
 # Toolbar
 
-The toolbar provides the actions [New File (1)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#new-file), [Open File (2)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#open-file), [Save (3)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#save), [Save as (4)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#save-as), [Execute Script](https://github.com/emsec/hal/wiki/Python-Editor-Widget#execute-script) and [Toggle Minimap (5)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#toggle-minimap).
+The toolbar provides the actions [New File (1)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#new-file), [Open File (2)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#open-file), [Save (3)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#save), [Save as (4)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#save-as), [Execute Script (5)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#execute-script) and [Toggle Minimap (6)](https://github.com/emsec/hal/wiki/Python-Editor-Widget#toggle-minimap).
 
 ## New File
 
