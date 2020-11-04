@@ -4,7 +4,7 @@ The **Groupings Widget** provides a table of all existing [groupings](https://gi
 
 # Widget Components
 
-The widget itself comprises three components: a table listing all existing groupins their id an color, a toolbar at its top, and a context menu that is shown whenever right-clicking one of the groupings in the table.
+The widget itself comprises three components: a table listing all existing groupings with their id an color, a toolbar at its top, and a context menu that is shown whenever right-clicking one of the groupings in the table.
 
 ## Table
 
