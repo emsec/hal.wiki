@@ -17,7 +17,7 @@
   * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
     * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
       * [Selection](Selection) - A selection of gates, nets, and modules highlighted within the graph view.
-      * [View](View) (TODO) - 
+      * [View](View) - Contains a subset of the netlist's components.
     * Widgets - Details regarding each of the GUI's widgets.
       * [Graph View](Graph-View) - Displays the netlist and substructures as a visual graph.
       * [Modules Widget](Module-Widget) - An overview about the netlist's module hierarchy.
