@@ -80,3 +80,7 @@ See [here](Log-Widget) for more detailed descriptions on the features offered by
 ![Log Widget](https://github.com/emsec/hal/blob/master/wiki_images/logger/logger.png)
 
 # Python GUI API
+
+The **Python GUI API** enables access to the HAL GUI through the [Python Console](https://github.com/emsec/hal/wiki/Python-Console-Widget) and through python scripts executed in the [Python Editor](https://github.com/emsec/hal/wiki/Python-Editor-Widget). The **Python GUI API** allows interacting with the current [selection](https://github.com/emsec/hal/wiki/Selection) of the [Graph View](https://github.com/emsec/hal/wiki/Graph-View). The python code can [retrieve](https://github.com/emsec/hal/wiki/Python-GUI-API#retrieve-items-and-item-ids) [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.com/emsec/hal/wiki/Net) and [modules](https://github.com/emsec/hal/wiki/Module) of the current selection as well as [select](https://github.com/emsec/hal/wiki/Python-GUI-API#select-items) and [deselect](https://github.com/emsec/hal/wiki/Python-GUI-API#deselect-items) items. To access the **Python GUI API**, the HAL Python Environment provides the variable `gui`.
+
+See [here](Python-GUI-API) for more detailed descriptions on the features offered by the Python GUI API.
