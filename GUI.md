@@ -75,7 +75,7 @@ See [here](Python-Console-Widget) for more detailed descriptions on the features
 
 The **Log Widget** provides a live view of the HAL log. The information is split up into different channels depending on their category like _core_, _python_ or _gui_. The information can be filtered by selection either a specific channel or the _all_ category in the drop-down list at the top left corner of the widget. The widget does not show channels in which nothing has been logged yet, so new channels may appear while using HAL.
 
-See [here](Log Widget) for more detailed descriptions on the features offered by the Log Widget.
+See [here](Log-Widget) for more detailed descriptions on the features offered by the Log Widget.
 
 ![Log Widget](https://github.com/emsec/hal/blob/master/wiki_images/logger/logger.png)
 
