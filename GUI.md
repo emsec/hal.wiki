@@ -36,7 +36,7 @@ The **Modules Widget** illustrates the netlist's module hierarchy as a tree. The
 
 ![Module Widget](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget.png)
 
-See [here](Modules-Widget) for more detailed descriptions on the features offered by the Modules Widget.
+See [here](Module-Widget) for more detailed descriptions on the features offered by the Module Widget.
 
 ## Groupings Widget
 
