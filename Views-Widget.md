@@ -10,7 +10,7 @@ The table is the center part of the views widget and provides an overview of all
 
 ## Toolbar
 
-The toolbar on the top of the widget facilitates the actions [Create New View (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Open View (2)](https://github.com/emsec/hal/wiki/Views-Widget#open-view), [Duplicate View (3)](https://github.com/emsec/hal/wiki/Views-Widget#duplicate-view), [Rename View (4)](https://github.com/emsec/hal/wiki/Views-Widget#rename-view), [Delete View (5)](https://github.com/emsec/hal/wiki/Views-Widget#delete-view) and [Search View (6)](https://github.com/emsec/hal/wiki/Views-Widget#search-view) described in more detail below. When clicking on one of the buttons, the respective action is applied to the view currently selected within the table.
+The toolbar on the top of the widget facilitates the actions [Create New View (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Open View (2)](https://github.com/emsec/hal/wiki/Views-Widget#open-view), [Duplicate View (3)](https://github.com/emsec/hal/wiki/Views-Widget#duplicate-view), [Rename View (4)](https://github.com/emsec/hal/wiki/Views-Widget#rename-view), [Delete View (5)](https://github.com/emsec/hal/wiki/Views-Widget#delete-view) and [Search View (6)](https://github.com/emsec/hal/wiki/Views-Widget#search-view) which are described in more detail below. When clicking on one of the buttons, the respective action is applied to the view currently selected within the table.
 
 ![View Manager Toolbar Actions](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget_toolbar.png)
 
