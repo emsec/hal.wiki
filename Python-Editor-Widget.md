@@ -6,7 +6,7 @@ The toolbar provides the actions [New File (1)](https://github.com/emsec/hal/wik
 
 ## New File
 
-Opens a new python code editor as a tab.
+Opens a blank script to work on in a new tab.
 
 ## Open File
 
@@ -22,6 +22,7 @@ Saves the currently selected script to the hard disk through a file dialog.
 
 ## Execute Script
 
+Executes the currently selected script in the  
 ## Toggle Minimap
 
 Toggles the minimap. The minimap is useful for long python scripts to maintain a better overview over the code.
