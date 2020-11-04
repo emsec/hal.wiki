@@ -14,7 +14,7 @@ Highlighting an element in the list updates the right hand side of the **Selecti
 The icon showing a magnifying glass in the toolbar enables interactively filtering the displayed list by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection.
 
 ## Element Details
-The exact details shownfor each netlist component depend strongly on their type. In general, these information comprise at least the name and ID of the component as well as the [data](Data-Container) associated with it. Additional information about the content are provided below for each type of component.
+The exact details shown for each netlist component depend strongly on their type. In general, these information comprise at least the name and ID of the component as well as the [data](Data-Container) associated with it. Additional information about the content are provided below for each type of component.
 
 ### Gate Details
 
