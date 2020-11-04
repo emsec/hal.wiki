@@ -1,4 +1,4 @@
-The **selection details widget** presents details on each of the [gates](Gate), [nets](Net), and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical list](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-list) of elements that are currently selected in the [GUI](GUI) as well a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
+The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net), and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical list](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-list) of elements that are currently selected in the [GUI](GUI) as well a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
 
 ![](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
 
