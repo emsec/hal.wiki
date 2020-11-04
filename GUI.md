@@ -2,11 +2,11 @@ The HAL GUI provides an easy interface for users to interact with the netlist. I
 
 TODO: image of the opened gui
 
-### Getting Started
+# Getting Started
 
-### Docking System
+# Docking System
 
-### Concepts
+# Concepts
 
 ## Selections
 
@@ -79,4 +79,4 @@ See [here](Log-Widget) for more detailed descriptions on the features offered by
 
 ![Log Widget](https://github.com/emsec/hal/blob/master/wiki_images/logger/logger.png)
 
-### Python GUI API
+# Python GUI API
