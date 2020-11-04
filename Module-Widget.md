@@ -2,7 +2,7 @@ The **Module WIdget** illustrates the netlist's module hierarchy as a tree. The 
 
 # Available Actions
 
-The actions are accessable through the context menu by right clicking an module in the tree. The available actions are [Isolate in View (1)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (2)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (4)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type(5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type) and [Change Module Color (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color).
+The actions are accessable through the context menu by right clicking an module in the tree. The available actions are [Isolate in View (1)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (2)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (4)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type (5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type), [Change Module Color (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color) and [Delete Module](https://github.com/emsec/hal/wiki/Module-Widget#delete-module)
 
 ## Isolate in View
 
@@ -27,3 +27,7 @@ Opens an input dialog and changes the type of the module to the passed input.
 ## Change Module Color
 
 Opens a color dialog and changes the displayed color of the module to the chosen color.
+
+## Delete Module
+
+Deletes the selected module. All elements which were assigned to the deleted module are assigned to the parent module of the delete module.
