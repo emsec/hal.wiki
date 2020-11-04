@@ -10,6 +10,11 @@ TODO: image of the opened gui
 
 ## Selections
 
+A selection contains a subset of [gates](Gate), [nets](Net), and [modules](Module) that are visible within the [Graph View](Graph-View).
+
+See [here](Selection) for more information on selections.
+
+
 ## Views
 
 # Widgets
