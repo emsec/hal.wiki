@@ -10,7 +10,7 @@ The HAL GUI provides an easy interface for users to interact with the netlist. I
 
 ## Views
 
-### Widgets
+# Widgets
 
 ## Graph View
 
