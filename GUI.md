@@ -40,6 +40,12 @@ See [here](Module-Widget) for more detailed descriptions on the features offered
 
 ## Groupings Widget
 
+The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
+
+See [here](Groupings-Widget) for more detailed descriptions on the features offered by the Groupings Widget.
+
+![Groupings Widget](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_widget.png)
+
 ## Selection Details Widget
 
 ## Python Editor Widget
