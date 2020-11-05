@@ -14,7 +14,7 @@
     * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
     * [Endpoint](Endpoint) - The point where a net connects to a gate.
     * [Netlist Utilities](Netlist-Utilities) - A set of utility functions operating on the netlist providing diverse functionality.
-  * [GUI](GUI) (TODO) - An in-depth description of the HAL GUI and its functionalities.
+  * [GUI](GUI) - An in-depth description of the HAL GUI and its functionalities.
     * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
       * [Selection](Selection) - A selection of gates, nets, and modules highlighted within the graph view.
       * [View](View) - Contains a subset of the netlist's components.
@@ -25,7 +25,7 @@
       * [Groupings Widget](Groupings-Widget) - Shows and manages all existing groupings.  
       * [Selection Details Widget](Selection-Details-Widget) - Presents detailed information on all items of the current selection.
       * [Log Widget](Log-Widget) - Provides a live view of the HAL log.
-      * [Python Editor Widget](Python-Editor-Widget) (WIP) - A lightweight tool for developing HAL python scripts.
+      * [Python Editor Widget](Python-Editor-Widget) - A lightweight tool for developing HAL python scripts.
       * [Python Console Widget](Python-Console-Widget) - Fast and easy access to the HAL Python API.
     * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
   
