@@ -2,8 +2,6 @@ The HAL GUI provides an easy interface for users to interact with the netlist. I
 
 TODO: image of the opened gui
 
-# Getting Started
-
 # Docking System
 
 The left, right and bottom border of the HAL GUI provide buttons with the names of the widgets being written on. Click on one of these buttons to toggle their visibility. Click and drag the buttons to one of the borders to change their positions inside the HAL GUI. Each widget can be detached to form a separate windows instead of being incorporated in the docking system. To achieve this click the button in the top right corner of each widget. The detached windows offers a button in the same position to reattach it back into the docking system.  
