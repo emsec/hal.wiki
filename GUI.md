@@ -1,6 +1,6 @@
 The HAL GUI provides an easy interface for users to interact with the netlist. It provides a graphical representation of the netlist enabling the user to navigate through the sea-of-gates or even manipulate it during investigation. Providing a set of widgets, it gives access to all kinds of information about the netlist and its components. Additionally, it provides access to the Python API via an embedded Python editor and a respective shell.
 
-TODO: image of the opened gui
+![GUI](https://github.com/emsec/hal/blob/master/wiki_images/gui_overview/gui.png)
 
 # Docking System
 
@@ -70,8 +70,7 @@ The **Python Editor Wiget** provides a light weight code editor for developing P
 
 See [here](Python-Editor-Widget) for more detailed descriptions on the features offered by the Selection Python Editor Widget.
 
-
-TODO: image
+![Python Editor](https://github.com/emsec/hal/blob/master/wiki_images/python_editor/py_editor.png)
 
 ## Python Console Widget
 
