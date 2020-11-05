@@ -8,6 +8,8 @@ TODO: image of the opened gui
 
 # Concepts
 
+The GUI uses two key concepts to guarantee easy interaction with the netlist. Described below are the concepts of [selections](Selection) and [views](View). Both are mainly uses in the [Graph View](Graph-View). Besides these abstract descriptions check the Graph View article [here](Graph-View) to see how these concepts are integrated in the workflow if the HAL GUI.
+
 ## Selections
 
 A selection is a subset of [gates](Gate), [nets](Net), and [modules](Module) that are visible within the [Graph View](Graph-View). Selections are the basis for further operations like assignments to modules or groupings.
