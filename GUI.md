@@ -22,6 +22,8 @@ One of the key aspects of the GUI is the concept of views. A single view visuali
 
 # Widgets
 
+The GUI is comprised of multiple widgets each with a specific purpose for helping the hardware reverse engineering process. Each paragraph below describes one of the available widgets. To see in-depth descriptions follow the linked wiki pages. 
+
 ## Graph View
 
 The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewd and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
