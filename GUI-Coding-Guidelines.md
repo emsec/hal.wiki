@@ -41,9 +41,21 @@ QString mCurrentInput;
 
 ## Local Variables
 
-Local variable names have to start with  its **first letter in lowercase**. The variable name should be kept short and if necessary further explained in a comment. 
+Local variable names have to start with  its **first letter in lowercase**. The variable name should be kept **short** and if necessary **further explained in a comment**. 
 
 ```cpp
 //x position of the gate on the internal layouter grid
 int xPos;
+```
+
+# Enumerations
+
+Enumeration type and enumeration value names have to be **capitalized**. Good practice for enumeration declarations is to place them into a class definitions if possible. 
+
+```cpp
+class Node
+{
+public:
+    enum NodeType {None, Module, Gate};
+}
 ```
