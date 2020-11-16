@@ -11,13 +11,34 @@ namespace hal
 }
 ```
 
+# Class / Struct Names
+
+Classes and Structs are to be named following the guidelines of pascalCase. Class and Struct names have to start with their **first letter in uppercase**.
+
+```cpp
+class PythonCodeEditor
+{
+    ...
+    ...
+    ...
+};
+
+struct HLine
+{
+    qreal mSmallX;
+    qreal mBigX;
+    qreal y;
+};
+
+```
+
 # Variable Names
 
-Variables are to be named following the guidelines of camelCase. Depending on the scope of the variables a prefix has to be used. 
+Variables are to be named following the guidelines of camelCase. Depending on the scope of the variable a prefix has to be used. 
 
 ## Global Variables
 
-Global variable names have to start with the character **g** and the its **second letter capitalized**.
+Global variable names have to start with the character **g** and their **second letter capitalized**.
 
 ```cpp
 extern NetlistRelay* gNetlistRelay;
@@ -25,7 +46,7 @@ extern NetlistRelay* gNetlistRelay;
 
 ## Static Variables
 
-Static variable names have to start with the character **s** and the its **second letter capitalized**.
+Static variable names have to start with the character **s** and their **second letter capitalized**.
 
 ```cpp
 static qreal sColorBarHeight;
@@ -33,7 +54,7 @@ static qreal sColorBarHeight;
 
 ## Member Variables
 
-Member variable names have to start with the character **m** and the its **second letter capitalized**.
+Member variable names have to start with the character **m** and their **second letter capitalized**.
 
 ```cpp
 QString mCurrentInput;
@@ -41,7 +62,7 @@ QString mCurrentInput;
 
 ## Local Variables
 
-Local variable names have to start with  its **first letter in lowercase**. The variable name should be kept **short** and if necessary **further explained in a comment**. 
+Local variable names have to start with their **first letter in lowercase**. The variable name should be kept **short** and if necessary **further explained in a comment**. 
 
 ```cpp
 //x position of the gate on the internal layouter grid
