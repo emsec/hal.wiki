@@ -59,3 +59,10 @@ public:
     enum NodeType {None, Module, Gate};
 }
 ```
+# Preprocessor constants
+
+Preprocessor constants should only be used if **absolutely necessary**. Its name hast to be completely capitalized and the parts of the name have to be seperated by an underscore. 
+
+```cpp
+#define GUI_DEBUG_GRID
+```
