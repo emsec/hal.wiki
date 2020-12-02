@@ -44,10 +44,11 @@ To avoid getting stuck in infinite loops, it may be helpful to set a iteration t
 sim.set_iteration_timeout(1000)   # set the timeout to 1000 iterations
 ```
 
-In some cases, sequential gates may come with an initial value that is assigned to their internal state during device startup. For example, this is the case for flip-flops within FPGA netlists, which may retrieve their initial state from the netlist or rather bitstream file. To accommodate this during simulation, these initial values can be loaded into the internal state of such sequential elements using `load_initial_values`.
+In some cases, sequential gates may come with an initial value that is assigned to their internal state during device startup. For example, this is the case for flip-flops within FPGA netlists, which may retrieve their initial state from the netlist or rather bitstream file. To accommodate this during simulation, these initial values can be loaded into the internal state of such sequential elements using `load_initial_values_from_netlist`. Further, `load_initial_values` may be used to specify an initial value to load into all sequential elements before running the simulation.
 
 ```python
-sim.load_initial_values()   # load initial values into sequential gates if available
+sim.load_initial_values_from_netlist()                        # load initial values into sequential gates if available
+sim.load_initial_values(netlist_simulator.SignalValue.ZERO)   # load logical 0 into all FFs before running simulation
 ```
 
 # Running the Simulation
