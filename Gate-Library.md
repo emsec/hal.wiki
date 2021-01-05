@@ -12,11 +12,9 @@ path = gl.get_path()                                                 # get the p
 
 # Managing Gate Types
 
-New gate types can be added using the `add_gate_type` function. Additionally, `contains_gate_type` may be used to check whether a gate type is part of the gate library. The function `get_gate_types` returns all gate types available in the gate library. 
+Currently, there is no way to add new gate types to a gate library via Python. However, the function `contains_gate_type` may be used to check whether a gate type is part of the gate library. The function `get_gate_types` returns all gate types available in the gate library. 
 
 ```python
-some_gate_type = hal_py.GateType("example_gate_type")   # create a new gate type
-gl.add_gate_type(some_gate_type)                        # add a new gate type
 gate_types = gl.get_gate_types()                        # get all gate types of that library
 print(gl.contains_gate_type(some_gate_type))            # prints True
 ```
