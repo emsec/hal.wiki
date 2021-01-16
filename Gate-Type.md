@@ -1,4 +1,12 @@
-A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. Available are `combinational`, `lut`, `ff`, `latch`, `ram`, `io`, and `dsp` types.
+A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. Available are:
+
+* `combinational`: a standard combinational gate type implementing one or more Boolean functions to define its output.
+* `lut`: a combinational LUT gate type generating its output from an initialization string.
+* `ff`: a sequential FF gate type generating its outputs from its internal state while adhering to a clock.
+* `latch`: a sequential latch gate type generating its outputs from its internal state whenever enabled. 
+* `ram`: a RAM gate type storing large amounts of data that can be accessed by providing an address.
+* `io`: an IO gate type that takes care of the global in- and outputs to the chip.
+* `dsp` a DSP gate type that accelerates the computation of some mathematical operations.
 
 # Gate Type Information
 
