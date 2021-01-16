@@ -18,6 +18,7 @@ Two gate types may be evaluated for equality using the `==` and `!=` operators. 
 # Managing Pins
 
 Commonly, each gate type comes with a number of pins. A pin can have one of four different directions: it can be an `input`, `output`, `inout`, or `internal` pin. Furthermore, each pin can be assigned a pin type in case it implements some special functionality. The default pin type is `none` and will be used in case no pin type is specified. Otherwise, one can choose from the following pin types:
+
 * `power`: an input pin that is connected to a power source.
 * `ground`: an input pin that is connected to ground.
 * `lut`: a LUT output pin generating its Boolean function from an initialization string.
@@ -31,6 +32,7 @@ Commonly, each gate type comes with a number of pins. A pin can have one of four
 * `address`: an input or output pin through which one bit of an address is provided.
 * `io_pad`: an input, output, or inout pin that acts as an IO pad to the netlist.
 * `select`: an input pin selecting the input signal of a MUX.
+
 Pins can be added using the `add_pin` and add_pins` functions by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. For legacy reasons, the functions `add_input_pin`, `add_input_pins`, `add_output_pin`, and `add_output_pins` are also still available. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called.
   
 ```python
