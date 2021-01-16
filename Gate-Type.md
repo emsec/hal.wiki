@@ -1,4 +1,4 @@
-A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. Available are:
+A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. Available base types are:
 
 * `combinational`: a standard combinational gate type implementing one or more Boolean functions to define its output.
 * `lut`: a combinational LUT gate type generating its output from an initialization string.
