@@ -1,37 +1,56 @@
-A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between four different kinds of gate types via their base types. Available are `combinatorial`, `lut`, `ff`, and `latch` types. All of these types come with a standard set of functionalities that is expanded upon by the configurable `lut` and the sequential `ff` and `latch` types.
+A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. Available are `combinational`, `lut`, `ff`, `latch`, `ram`, `io`, and `dsp` types.
 
 # Gate Type Information
 
-A new gate type can be constructed using its constructor `GateType` by specifying a name as input. On construction, each gate type is assigned a unique ID that can be read using `get_id`. By default, a new gate type is always of type `combinatorial`. Only if a sequential or a LUT gate type is constructed (see below), the base type changes. The name of a gate type can be accessed using `get_name` and may not be changed. Since the gate type may have one of four different base types, its actual type is returned by `get_base_type`.
+A new gate type can be constructed only by calling `create_gate_type` on a gate library. On construction, each gate type is assigned a unique ID that can be read using `get_id`. The user must explicitly provide a base type when creating a new gate type. The name of a gate type can be accessed using `get_name` and may not be changed. The actual base type of a gate type is returned by `get_base_type`. Further, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
 
 ```python
-gt = GateType("example_gate_type")   # create new gate type with name "example_gate_type"
-id = gt.get_id()                     # get ID of gate type
-name = gt.get_name()                 # get name of gate type
-base_type = gt.get_base_type()       # get base type (here: combinatorial)
+gl = netlist.get_gate_library()                                              # get the current gate library
+gt = gl.create_gate_type("new_gt", hal_py.GateType.BaseType.combinational)   # create new gate type with name "new_gt"
+id = gt.get_id()                                                             # get ID of gate type
+name = gt.get_name()                                                         # get name of gate type
+base_type = gt.get_base_type()                                               # get base type (here: combinatorial)
+gl = gt.get_gate_library()                                                   # returns the gate library
 ```
 
-Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only depending on their ID.
+Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
 
 # Managing Pins
 
-Usually, each gate type comes with a number of input and output pins. These pins can be added using the `add_input_pin` and add_output_pin` functions. To retrieve a list of all input or output pins, `get_input_pins` or `get_output_pins` may be called.
+Commonly, each gate type comes with a number of pins. A pin can have one of four different directions: it can be an `input`, `output`, `inout`, or `internal` pin. Furthermore, each pin can be assigned a pin type in case it implements some special functionality. The default pin type is `none` and will be used in case no pin type is specified. Otherwise, one can choose from the following pin types:
+* `power`: an input pin that is connected to a power source.
+* `ground`: an input pin that is connected to ground.
+* `lut`: a LUT output pin generating its Boolean function from an initialization string.
+* `state`: a state output pin generating its output value from the internal state of a sequential gate type.
+* `neg_state`: a state output pin generating its output value from the negated internal state of a sequential gate type.
+* `clock`: an input pin connected to a clock signal or an output pin emitting a clock signal.
+* `enable`: an input pin acting as an enable switch for the gate type.
+* `set`: an input pin setting the internal state of a sequential gate type to `1`.
+* `reset`: an input pin resetting the internal state of a sequential gate type to `0`.
+* `data`: an input or output pin through which data is fed to or from a gate type.
+* `address`: an input or output pin through which one bit of an address is provided.
+* `io_pad`: an input, output, or inout pin that acts as an IO pad to the netlist.
+* `select`: an input pin selecting the input signal of a MUX.
+Pins can be added using the `add_pin` and add_pins` functions by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. For legacy reasons, the functions `add_input_pin`, `add_input_pins`, `add_output_pin`, and `add_output_pins` are also still available. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called.
   
 ```python
-gt.add_input_pin("A")            # add an input pin called "A"
-gt.add_input_pin("B")            # add an input pin called "B"
-gt.add_output_pin("O")           # add an output pin called "O"
-out_pins = gt.get_input_pins()   # get all input pins as a list
+gt.add_pin("A", hal_py.GateType.PinDirection.input)                                    # add an input pin called "A"
+gt.add_pin("B", hal_py.GateType.PinDirection.input)                                    # add an input pin called "B"
+gt.add_pin("S", hal_py.GateType.PinDirection.input, hal_py.GateType.PinType.select)    # add an input select pin called "S"
+gt.add_pin("O", hal_py.GateType.PinDirection.output)                                   # add an output pin called "O"
+out_pins = gt.get_pins()                                                               # get all pins as a list
 ```
 
 # Managing Pin Groups
 
-So called *pin groups* are used to facilitate multi-bit pins. Before being able to set up such a group, the respective pins of that group need to be created using the previously mentioned functions. Then, input or output pin groups can be created using `assign_input_pin_group` or `assign_output_pin_group` respectively. Both functions await a name for the group and a map from pin name to an index as input. The individual pins keep their name but can be addressed using the group name and their index during netlist parsing. All available input or output pin groups of a gate type can be accessed using `get_input_pin_groups` or `get_output_pin_groups`.
+So called *pin groups* are used to facilitate multi-bit pins. Before being able to set up such a group, the respective pins of that group need to be created using the previously mentioned functions. Then, pin groups can be created using `assign_pin_group` respectively. The function awaits a name for the group and a map from pin names to an indices as input. The individual pins keep their name but can be addressed using the group name and their index during netlist parsing. All available pin groups of a gate type can be accessed using `get_pin_groups`. To get all pins of a group, one can call `get_pins_of_group` to retrieve a map from index to pin name containing all pins assigned to the specified group.
 
 ```python
-gt.add_input_pin("A(0)")                                   # add an input pin called "A(0)"
-gt.add_input_pin("A(1)")                                   # add an input pin called "A(1)"
-gt.assign_input_pin_group("A", {0 : "A(0)", 1 : "A(1)"})   # assign both pins to a pin group with name "A"
+gt.add_pin("A(0)", hal_py.GateType.PinDirection.input)   # add an input pin called "A(0)"
+gt.add_pin("A(1)", hal_py.GateType.PinDirection.input)   # add an input pin called "A(1)"
+gt.assign_pin_group("A", {0 : "A(0)", 1 : "A(1)"})       # assign both pins to a pin group with name "A"
+groups = gt.get_pin_groups()                             # get all pin groups of the gate type
+pins = gt.get_pins_of_group("A")                         # get all pins belonging to group "A" as well as their indices
 ```
 
 # Boolean Functions
