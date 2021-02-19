@@ -42,7 +42,7 @@
     * [Netlist Parser](Creating-a-Netlist-Parser) (TODO)
     * [Netlist Writer](Creating-a-Netlist-Writer) (TODO)
     * [Gate Library Parser](Creating-a-Gate-Library-Parser) (TODO)
-    * [Gate Library Parser](Creating-a-Gate-Library-Parser) (TODO)
+    * [Gate Library Writer](Creating-a-Gate-Library-Writer) (TODO)
     * [Gate Library](Creating-a-Gate-Library) (outdated) - How to create a gate library file that can be read by HAL.
 
 * Contributing
