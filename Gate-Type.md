@@ -102,8 +102,8 @@ In addition to the functions described above, these special gate types need to i
 ```python
 gt = gl.create_gate_type("lut_type", set([hal_py.GateType.BaseType.combinational, hal_py.GateType.BaseType.lut]))   # create an empty LUT gate type
 gt.set_config_data_category("generic")   # set data category to "generic"
-gt.set_config_data_identifier("INIT")   # set data identifier to "INIT"
-gt.set_lut_init_ascending(True)   # set ascending order
+gt.set_config_data_identifier("INIT")    # set data identifier to "INIT"
+gt.set_lut_init_ascending(True)          # set ascending order
 ```
 
 To tell an output pin to generate its Boolean function from the initialization string during netlist parsing, simply assign it the pin type `lut`.
@@ -119,7 +119,7 @@ A sequential gate type may either be a flip-flop (`ff`) or a latch (`latch`) wit
 ```python
 gt = gl.create_gate("ff_type", set([hal_py.GateType.BaseType.sequential, hal_py.GateType.BaseType.ff]))   # create an empty FF gate type
 gt.set_config_data_category("generic")   # set data category to "generic"
-gt.set_config_data_identifier("INIT")   # set data identifier to "INIT"
+gt.set_config_data_identifier("INIT")    # set data identifier to "INIT"
 ```
 
 For sequential gates, the output signal depends on the internal state of the gate itself and is controlled by, e.g., a clock or an enable signal. Since this cannot appropriately be described using a single Boolean function for each output pin, a dedicated mechanism to determine the output is implemented within HAL. For this reason, output pins that depend on the internal state need to be assigned the pin type `state` or `neg_state` accordingly. The latter command assigns the pin to a group of pins that negates the state before applying it to the output. Note that HAL itself only stores these information and it is up to the user to make sense of them. For example, the [Netlist Simulator Plugin](Netlist-Simulator) shipped alongside HAL uses these information to simulate sequential circuits. In the example below, the output of pins `"Q"` and `"QN"` are fully determined by the internal state of the flip-flop with `"QN"` additionally inverting the output. 
