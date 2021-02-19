@@ -35,15 +35,15 @@
     * [Netlist Simulator](Netlist-Simulator) - A simulator that is capable of simulating selected parts of the netlist.
     * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
     * [Dataflow Analysis](Dataflow-Analysis) (TODO) - A tool used to automatically analyze the flow of data through the netlist.
-    * [Netlist Parsers](Netlist-Parsers) (TODO)
-    * [Netlist Writers](Netlist-Writers) (TODO)
-    * [Gate Library Parsers](Gate-Library-Parsers) (TODO)
-    * [Gate Library Writers](Gate-Library-Writers) (TODO)
-  * [Custom Plugins](Custom-Plugins) (TODO)
-    * [Writing a C++ Plugin](Writing-a-Cpp-Plugin) (outdated)
-    * [Writing a Netlist Parser](Writing-Netlist-Parser) (TODO)
-    * [Writing a Gate Library Parser](Writing-Gate-Library-Parser) (TODO)
-    * [Creating a Gate Library](Creating-a-Gate-Library) (outdated) - How to create a gate library file that can be read by HAL.
+    * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
+    * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
+  * [Create your own Plugins](Custom-Plugins) (TODO)
+    * [Standard Plugin](Creating-a-Standard-Plugin) (outdated)
+    * [Netlist Parser](Creating-a-Netlist-Parser) (TODO)
+    * [Netlist Writer](Creating-a-Netlist-Writer) (TODO)
+    * [Gate Library Parser](Creating-a-Gate-Library-Parser) (TODO)
+    * [Gate Library Parser](Creating-a-Gate-Library-Parser) (TODO)
+    * [Gate Library](Creating-a-Gate-Library) (outdated) - How to create a gate library file that can be read by HAL.
 
 * Contributing
   * [GUI Coding Guidelines](GUI-Coding-Guidelines) (WIP)
