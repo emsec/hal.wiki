@@ -86,12 +86,11 @@ pins = gt.get_pins_of_group("A")                         # get all pins belongin
 A gate type should feature one [Boolean function](Boolean-Function) for each of its output pins to describe the output's value as a function of its inputs. A Boolean function may be added using `add_boolean_function` by providing a name for the function and the Boolean function itself. The variables of the Boolean function should correspond to the names of the input pins of the gate. To get all Boolean function of a gate type, `get_boolean_functions` should be used.
 
 ```python
-gt = hal_py.GateType("AND_2_1")                    # create new gate type for a 2-bit AND
-gt.add_input_pin("A")                              # create input pin "A"
-gt.add_input_pin("B")                              # create input pin "B"
-gt.add_output_pin("O")                             # create output pin "O"
-bf = hal_py.BooleanFunction.from_string("A & B")   # create a new Boolean function representing an AND
-gt.add_boolean_function("O", bf)                   # add the Boolean function named after the output pin
+gt.add_pin("A", hal_py.GateType.PinDirection.input)    # create input pin "A"
+gt.add_pin("B", hal_py.GateType.PinDirection.input)    # create input pin "B"
+gt.add_pin("O", hal_py.GateType.PinDirection.output)   # create output pin "O"
+bf = hal_py.BooleanFunction.from_string("A & B")       # create a new Boolean function representing an AND
+gt.add_boolean_function("O", bf)                       # add the Boolean function named after the output pin
 ```
 
 # LUT Gate Types
@@ -101,10 +100,10 @@ It lies within the nature of LUTs that their implemented function varies dependi
 In addition to the functions described above, these special gate types need to implement some logic to deal with initialization strings that are read from the netlist file during parsing. At least for Xilinx devices, the initialization of a LUT usually ends up in the generics of the respective gate instance. Thus, we expect such data to be stored within the [data container](Data-Container) functionality inherited by each gate. The functions `set_config_data_category` and `set_config_data_identifier` may then be used to set up the search path within the data container. HAL will then look for the data entry specified by the tuple `(config_data_category, config_data_identifier)` to load the bitstream from the respective value. Using 'set_lut_init_ascending' HAL can be told to interpret the initialization string in ascending or descending order. Corresponding `get` functions are provided as well and are used internally by HAL. For the Xilinx UNISIM gate library, the respective configuration looks as follows:
 
 ```python
-gt = gl.create_gate_type("lut_type", hal_py.GateType.BaseType.lut)   # create an empty LUT gate type
-gt.set_config_data_category("generic")                               # set data category to "generic"
-gt.set_config_data_identifier("INIT")                                # set data identifier to "INIT"
-gt.set_lut_init_ascending(True)                                      # set ascending order
+gt = gl.create_gate_type("lut_type", set([hal_py.GateType.BaseType.combinational, hal_py.GateType.BaseType.lut]))   # create an empty LUT gate type
+gt.set_config_data_category("generic")   # set data category to "generic"
+gt.set_config_data_identifier("INIT")   # set data identifier to "INIT"
+gt.set_lut_init_ascending(True)   # set ascending order
 ```
 
 To tell an output pin to generate its Boolean function from the initialization string during netlist parsing, simply assign it the pin type `lut`.
@@ -118,9 +117,9 @@ gt_lut.add_pin("O", hal_py.GateType.PinDirection.output, hal_py.GateType.PinType
 A sequential gate type may either be a flip-flop (`ff`) or a latch (`latch`) with the difference being that a flip-flop adheres to a clock signal while a latch can merely be enabled and disabled. Some FPGA netlists also contain an initialization value for the respective flip-flop or latch. Similar to LUTs, the location of this value needs to be specified for each gate type such that HAL can extract it from the data stored alongside the gate. Since this initial value comprises only a single bit, it suffices to use the functions `set_config_data_category` and `set_config_data_identifier` and no bit-order needs to be specified.
 
 ```python
-gt = gl.create_gate("ff_type", hal_py.GateType.BaseType.ff)   # create an empty FF gate type
-gt.set_config_data_category("generic")                        # set data category to "generic"
-gt.set_config_data_identifier("INIT")                         # set data identifier to "INIT"
+gt = gl.create_gate("ff_type", set([hal_py.GateType.BaseType.sequential, hal_py.GateType.BaseType.ff]))   # create an empty FF gate type
+gt.set_config_data_category("generic")   # set data category to "generic"
+gt.set_config_data_identifier("INIT")   # set data identifier to "INIT"
 ```
 
 For sequential gates, the output signal depends on the internal state of the gate itself and is controlled by, e.g., a clock or an enable signal. Since this cannot appropriately be described using a single Boolean function for each output pin, a dedicated mechanism to determine the output is implemented within HAL. For this reason, output pins that depend on the internal state need to be assigned the pin type `state` or `neg_state` accordingly. The latter command assigns the pin to a group of pins that negates the state before applying it to the output. Note that HAL itself only stores these information and it is up to the user to make sense of them. For example, the [Netlist Simulator Plugin](Netlist-Simulator) shipped alongside HAL uses these information to simulate sequential circuits. In the example below, the output of pins `"Q"` and `"QN"` are fully determined by the internal state of the flip-flop with `"QN"` additionally inverting the output. 
