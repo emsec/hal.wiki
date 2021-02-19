@@ -30,7 +30,7 @@
     * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
   
 * Advanced Functionalities
-  * [Provided Plugins](Provided-Plugins) (TODO) - The set of plugins that come with the off-the-shelf variant of HAL.
+  * [Provided Plugins](Provided-Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
     * [Gate Library Files](Gate-Library-Files) - The gate libraries supported by HAL by default.
     * [Netlist Simulator](Netlist-Simulator) - A simulator that is capable of simulating selected parts of the netlist.
     * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
