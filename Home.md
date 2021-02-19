@@ -36,7 +36,9 @@
     * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
     * [Dataflow Analysis](Dataflow-Analysis) (TODO) - A tool used to automatically analyze the flow of data through the netlist.
     * [Netlist Parsers](Netlist-Parsers) (TODO)
+    * [Netlist Writers](Netlist-Writers) (TODO)
     * [Gate Library Parsers](Gate-Library-Parsers) (TODO)
+    * [Gate Library Writers](Gate-Library-Writers) (TODO)
   * [Custom Plugins](Custom-Plugins) (TODO)
     * [Writing a C++ Plugin](Writing-a-Cpp-Plugin) (outdated)
     * [Writing a Netlist Parser](Writing-Netlist-Parser) (TODO)
