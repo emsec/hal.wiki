@@ -1,24 +1,29 @@
-A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. Available base types are:
+A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. A single gate type might have multiple base types depending on its purpose. Available base types are:
 
-* `combinational`: a standard combinational gate type implementing one or more Boolean functions to define its output.
-* `lut`: a combinational LUT gate type generating its output from an initialization string.
-* `ff`: a sequential FF gate type generating its outputs from its internal state while adhering to a clock.
-* `latch`: a sequential latch gate type generating its outputs from its internal state whenever enabled. 
+* `combinational`: a combinational gate type.
+* `sequential`: a sequential gate type.
+* `lut`: a LUT gate type generating its output from an initialization string.
+* `ff`: a FF gate type generating its outputs from its internal state while adhering to a clock.
+* `latch`: a latch gate type generating its outputs from its internal state whenever enabled. 
 * `ram`: a RAM gate type storing large amounts of data that can be accessed by providing an address.
 * `io`: an IO gate type that takes care of the global in- and outputs to the chip.
-* `dsp` a DSP gate type that accelerates the computation of some mathematical operations.
+* `dsp`: a DSP gate type that accelerates the computation of some mathematical operations.
+* `mux`: a MUX gate type choosing one of many input signals depending on one or more select inputs.
+* `buffer`: a (potentially tri-state) buffer gate type.
+* `carry`: a carry gate type implementing some form of carry logic.
 
 # Gate Type Information
 
-A new gate type can be constructed only by calling `create_gate_type` on a gate library. On construction, each gate type is assigned a unique ID that can be read using `get_id`. The user must explicitly provide a base type when creating a new gate type. The name of a gate type can be accessed using `get_name` and may not be changed. The actual base type of a gate type is returned by `get_base_type`. Further, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
+A new gate type can be constructed only by calling `create_gate_type` on a gate library. On construction, each gate type is assigned a unique ID that can be read using `get_id`. The user must explicitly provide a base type(s) when creating a new gate type. The name of a gate type can be accessed using `get_name` and may not be changed. The base type(s) of a gate type is/are returned by using `get_base_type`. To simply check whether a gate type is of a certain base type, `has_base_type` may be used. Furthermore, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
 
 ```python
-gl = netlist.get_gate_library()                                              # get the current gate library
-gt = gl.create_gate_type("new_gt", hal_py.GateType.BaseType.combinational)   # create new gate type with name "new_gt"
-id = gt.get_id()                                                             # get ID of gate type
-name = gt.get_name()                                                         # get name of gate type
-base_type = gt.get_base_type()                                               # get base type (here: combinatorial)
-gl = gt.get_gate_library()                                                   # returns the gate library
+gl = netlist.get_gate_library()                                                     # get the current gate library
+gt = gl.create_gate_type("new_gt", set([hal_py.GateType.BaseType.combinational]))   # create new gate type with name "new_gt"
+id = gt.get_id()                                                                    # get ID of gate type
+name = gt.get_name()                                                                # get name of gate type
+base_type = gt.get_base_types()                                                     # get all base types (here: combinational)
+gt.has_base_type(hal_py.GateType.BaseType.combinational)                            # returns "True"
+gl = gt.get_gate_library()                                                          # returns the gate library
 ```
 
 Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
@@ -27,6 +32,7 @@ Two gate types may be evaluated for equality using the `==` and `!=` operators. 
 
 Commonly, each gate type comes with a number of pins. A pin can have one of four different directions: it can be an `input`, `output`, `inout`, or `internal` pin. Furthermore, each pin can be assigned a pin type in case it implements some special functionality. The default pin type is `none` and will be used in case no pin type is specified. Otherwise, one can choose from the following pin types:
 
+* `none`: default pin type.
 * `power`: an input pin that is connected to a power source.
 * `ground`: an input pin that is connected to ground.
 * `lut`: a LUT output pin generating its Boolean function from an initialization string.
