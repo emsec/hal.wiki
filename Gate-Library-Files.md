@@ -7,3 +7,5 @@ While HAL also supports standard cell libraries provided in liberty format, it c
 * ICE40 Ultra
 * Nangate Open Cell Library
 * LSI 10k
+
+You may add additional gate libraries as desired. For a guide on how to produce a gate library file that can be read by HAL, please refer to the article [Creating a Gate Library](Creating-a-Gate_library).
