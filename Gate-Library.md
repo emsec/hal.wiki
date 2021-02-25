@@ -1,4 +1,4 @@
-The **gate library** is a container for all [gate types](Gate-Type) that are available within a selected standard cell library. Commonly, such standard cell libraries are proprietary. Hence, HAL only comes with a few selected libraries that mainly describe [FPGAs](https://en.wikipedia.org/wiki/Field-programmable_gate_array). However, the reverse engineer is free to add any library he desires by either using the supplemented [gate library parsers](Gate-Library-Parsers) or [writing new ones](Writing-Gate-Library-Parser).
+The **gate library** is a container for all [gate types](Gate-Type) that are available within a selected standard cell library. Commonly, such standard cell libraries are proprietary. Hence, HAL only comes with a few [selected libraries](Gate-Library-Files) that mainly describe [FPGAs](https://en.wikipedia.org/wiki/Field-programmable_gate_array). However, the reverse engineer is free to add any library he desires by either using the supplemented [gate library parsers](Gate-Library-Parsers) or [writing new ones](Writing-Gate-Library-Parser).
 
 # Gate Library Information
 
@@ -12,10 +12,10 @@ path = gl.get_path()   # get the path to the gate library file
 
 # Managing Gate Types
 
-To create a new gate type, the function `create_gate_type` can be called on the gate library. When creating a new gate type, its base type(s) need(s) to be specified at time of creation. For more on base types, see [gate types](Gate-Type). The functions `contains_gate_type` and `contains_gate_type_by_name` may be used to check whether a gate type is part of the gate library. While `get_get_type_by_name` may be utilized to retrieve a gate type of the specified name from the gate library (if available), the function `get_gate_types` returns all gate types available in the gate library. 
+To create a new gate type, the function `create_gate_type` can be called on the gate library. When creating a new gate type, its properties need to be specified at time of creation. For more on gate type properties, see [gate types](Gate-Type). The functions `contains_gate_type` and `contains_gate_type_by_name` may be used to check whether a gate type is part of the gate library. While `get_get_type_by_name` may be utilized to retrieve a gate type of the specified name from the gate library (if available), the function `get_gate_types` returns all gate types available in the gate library. 
 
 ```python
-new_gt = gl.create_gate_type("new_gt", set([hal_py.GateType.BaseType.combinational]))   # creates a new combinational gate type
+new_gt = gl.create_gate_type("new_gt", set([hal_py.GateTypeProperty.combinational]))   # creates a new combinational gate type
 gl.contains_gate_type(new_gt)                 # returns True
 gl.contains_gate_type_by_name("new_gt")       # returns True
 gl.contains_gate_type_by_name("invalid_gt")   # returns False
