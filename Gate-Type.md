@@ -1,7 +1,9 @@
-A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL differentiates between different kinds of gate types via their base types. A single gate type might have multiple base types depending on its purpose. Available base types are:
+A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL allows standard properties (`GateTypeProperty`) to be assigned to gate types to distinguish between their general functionality and facilitate automated analysis. A single gate type might have multiple properties depending on its purpose. Available base types are:
 
 * `combinational`: a combinational gate type.
 * `sequential`: a sequential gate type.
+* `power`: a gate type that is connected to a power/voltage source.
+* `ground`: a gate type that is connected to ground.
 * `lut`: a LUT gate type generating its output from an initialization string.
 * `ff`: a FF gate type generating its outputs from its internal state while adhering to a clock.
 * `latch`: a latch gate type generating its outputs from its internal state whenever enabled. 
@@ -14,23 +16,23 @@ A **gate type** describes the functionality of a standard cell and is a componen
 
 # Gate Type Information
 
-A new gate type can be constructed only by calling `create_gate_type` on a gate library. On construction, each gate type is assigned a unique ID that can be read using `get_id`. The user must explicitly provide a base type(s) when creating a new gate type. The name of a gate type can be accessed using `get_name` and may not be changed. The base type(s) of a gate type is/are returned by using `get_base_type`. To simply check whether a gate type is of a certain base type, `has_base_type` may be used. Furthermore, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
+A new gate type can be constructed only by calling `create_gate_type` on a gate library. On construction, each gate type is assigned a unique ID that can be read using `get_id`. The user must explicitly provide a base type(s) when creating a new gate type. The name of a gate type can be accessed using `get_name` and may not be changed. The properties of a gate type are returned by using `get_properties`. To simply check whether a gate type is of a certain property, `has_property` may be used. Furthermore, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
 
 ```python
-gl = netlist.get_gate_library()                                                     # get the current gate library
-gt = gl.create_gate_type("new_gt", set([hal_py.GateType.BaseType.combinational]))   # create new gate type with name "new_gt"
-id = gt.get_id()                                                                    # get ID of gate type
-name = gt.get_name()                                                                # get name of gate type
-base_type = gt.get_base_types()                                                     # get all base types (here: combinational)
-gt.has_base_type(hal_py.GateType.BaseType.combinational)                            # returns "True"
-gl = gt.get_gate_library()                                                          # returns the gate library
+gl = netlist.get_gate_library()                                                    # get the current gate library
+gt = gl.create_gate_type("new_gt", set([hal_py.GateTypeProperty.combinational]))   # create new gate type with name "new_gt"
+id = gt.get_id()                                                                   # get ID of gate type
+name = gt.get_name()                                                               # get name of gate type
+properties = gt.get_properties()                                                   # get all properties (here: combinational)
+gt.has_property(hal_py.GateTypeProperty.combinational)                             # returns "True"
+gl = gt.get_gate_library()                                                         # returns the gate library
 ```
 
 Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
 
 # Managing Pins
 
-Commonly, each gate type comes with a number of pins. A pin can have one of four different directions: it can be an `input`, `output`, `inout`, or `internal` pin. Furthermore, each pin can be assigned a pin type in case it implements some special functionality. The default pin type is `none` and will be used in case no pin type is specified. Otherwise, one can choose from the following pin types:
+Commonly, each gate type comes with a number of pins. A pin can have one of four different directions (`PinDirection`): it can be an `input`, `output`, `inout`, or `internal` pin. Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. The default pin type is `none` and will be used in case no pin type is specified. Otherwise, one can choose from the following pin types:
 
 * `none`: default pin type.
 * `power`: an input pin that is connected to a power source.
@@ -100,7 +102,7 @@ It lies within the nature of LUTs that their implemented function varies dependi
 In addition to the functions described above, these special gate types need to implement some logic to deal with initialization strings that are read from the netlist file during parsing. At least for Xilinx devices, the initialization of a LUT usually ends up in the generics of the respective gate instance. Thus, we expect such data to be stored within the [data container](Data-Container) functionality inherited by each gate. The functions `set_config_data_category` and `set_config_data_identifier` may then be used to set up the search path within the data container. HAL will then look for the data entry specified by the tuple `(config_data_category, config_data_identifier)` to load the bitstream from the respective value. Using 'set_lut_init_ascending' HAL can be told to interpret the initialization string in ascending or descending order. Corresponding `get` functions are provided as well and are used internally by HAL. For the Xilinx UNISIM gate library, the respective configuration looks as follows:
 
 ```python
-gt = gl.create_gate_type("lut_type", set([hal_py.GateType.BaseType.combinational, hal_py.GateType.BaseType.lut]))   # create an empty LUT gate type
+gt = gl.create_gate_type("lut_type", set([hal_py.GateTypeProperty.combinational, hal_py.GateTypeProperty.lut]))   # create an empty LUT gate type
 gt.set_config_data_category("generic")   # set data category to "generic"
 gt.set_config_data_identifier("INIT")    # set data identifier to "INIT"
 gt.set_lut_init_ascending(True)          # set ascending order
@@ -114,10 +116,10 @@ gt_lut.add_pin("O", hal_py.GateType.PinDirection.output, hal_py.GateType.PinType
 
 # Sequential Gate Type
 
-A sequential gate type may either be a flip-flop (`ff`) or a latch (`latch`) with the difference being that a flip-flop adheres to a clock signal while a latch can merely be enabled and disabled. Some FPGA netlists also contain an initialization value for the respective flip-flop or latch. Similar to LUTs, the location of this value needs to be specified for each gate type such that HAL can extract it from the data stored alongside the gate. Since this initial value comprises only a single bit, it suffices to use the functions `set_config_data_category` and `set_config_data_identifier` and no bit-order needs to be specified.
+Sequential gates can, for example, be flip-flops (`ff`) or latches (`latch`) with the difference being that a flip-flop adheres to a clock signal while a latch can merely be enabled and disabled. Some FPGA netlists also contain an initialization value for the respective flip-flop or latch. Similar to LUTs, the location of this value needs to be specified for each gate type such that HAL can extract it from the data stored alongside the gate. Since this initial value comprises only a single bit, it suffices to use the functions `set_config_data_category` and `set_config_data_identifier` and no bit-order needs to be specified.
 
 ```python
-gt = gl.create_gate("ff_type", set([hal_py.GateType.BaseType.sequential, hal_py.GateType.BaseType.ff]))   # create an empty FF gate type
+gt = gl.create_gate("ff_type", set([hal_py.GateTypeProperty.sequential, hal_py.GateTypeProperty.ff]))   # create an empty FF gate type
 gt.set_config_data_category("generic")   # set data category to "generic"
 gt.set_config_data_identifier("INIT")    # set data identifier to "INIT"
 ```
