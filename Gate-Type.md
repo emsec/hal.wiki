@@ -1,3 +1,5 @@
+**WARNING:** This page is outdated and might not be applicable to recent versions of HAL. We will update this description as soon as possible. 
+
 A **gate type** describes the functionality of a standard cell and is a component of a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. HAL allows standard properties (`GateTypeProperty`) to be assigned to gate types to distinguish between their general functionality and facilitate automated analysis. A single gate type might have multiple properties depending on its purpose. Available base types are:
 
 * `combinational`: a combinational gate type.
