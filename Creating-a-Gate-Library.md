@@ -1,3 +1,5 @@
+**WARNING:** This page is outdated and might not be applicable to recent versions of HAL. We will update this description as soon as possible. 
+
 Providing a [gate library](Gate-Library) is essential to correctly parse HDL [netlists](Netlist) into HAL. Since the HDL format does not specify which ports of [gates](Gate) are inputs or outputs, this information has to be provided by a gate library. Additionally, a gate library can specify the [Boolean functions](Boolean-Function) implemented by the gates of the library. Special input pins such as clock, enable, set, and reset can also be dealt with accordingly.
 
 # Creating a Gate Library
