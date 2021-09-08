@@ -49,7 +49,7 @@ Commonly, each gate type comes with a number of pins. A pin can have one of four
 * `io_pad`: an input, output, or inout pin that acts as an IO pad to the netlist.
 * `select`: an input pin selecting the input signal of a MUX.
 
-Pins can be added using the `add_pin` and add_pins` functions by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. For legacy reasons, the functions `add_input_pin`, `add_input_pins`, `add_output_pin`, and `add_output_pins` are also still available. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called.
+Pins can be added using the `add_pin` and `add_pins` functions by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. For legacy reasons, the functions `add_input_pin`, `add_input_pins`, `add_output_pin`, and `add_output_pins` are also still available. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called.
   
 ```python
 gt.add_pin("A", hal_py.PinDirection.input)                           # add an input pin called "A"
