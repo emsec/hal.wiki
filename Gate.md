@@ -21,7 +21,7 @@ netlist.delete_gate(g)          # delete the gate
 
 # Gate Connections
 
-Each gate offers functions has multiple input and output pins that are potentially connected to a variety of nets. The user can retrieve the names of the in- and output pins by using `get_input_pins` or `get_output_pins` respectively. Furthermore, the net connected to such a pin can be retrieved using `get_fan_in_net` and `get_fan_out_net`. If required, even the whole [endpoint](Endpoint) of a pin is accessible via `get_fan_in_endpoint` and `get_fan_out_endpoint`. A list of all connected nets or endpoints is also available via `get_fan_in_nets', 'get_fan_out_nets`, `get_fan_in_endpoints` and `get_fan_out_endpoints`.
+Each gate has multiple input and output pins that are potentially connected to a variety of nets. The user can retrieve the names of the in- and output pins by using `get_input_pins` or `get_output_pins` respectively. Furthermore, the net connected to such a pin can be retrieved using `get_fan_in_net` and `get_fan_out_net`. If required, even the whole [endpoint](Endpoint) of a pin is accessible via `get_fan_in_endpoint` and `get_fan_out_endpoint`. A list of all connected nets or endpoints is also available via `get_fan_in_nets`, `get_fan_out_nets`, `get_fan_in_endpoints` and `get_fan_out_endpoints`.
 
 ```python
 out_pins = g.get_output_pins()                 # get all output pins
@@ -39,7 +39,7 @@ unique_succ = g.get_unique_successors()   # get all unique successor gates
   
 # Boolean Functions
   
-The function(s) implemented by a gate are defined by their Boolean function(s). Usually, these Boolean functions are specified by the gate type and not the gate itself. However, for FPGA netlists containing LUTs it is not sufficient to store the Boolean function solely with the gate type since different gates of the same LUT gate type may implement different functions. Therefore, the functions `get_boolean_function`, `get_boolean_functions` and 'add_boolean_function` may be used to add and retrieve Boolean functions associated with a gate *and* its gate type. Hence we recommend always retrieving Boolean functions from individual gates and not gate types. For the LUT gate type, Boolean functions are automatically automatically created from their initialization string and cached until this string changes.
+The function(s) implemented by a gate are defined by their Boolean function(s). Usually, these Boolean functions are specified by the gate type and not the gate itself. However, for FPGA netlists containing LUTs it is not sufficient to store the Boolean function solely with the gate type since different gates of the same LUT gate type may implement different functions. Therefore, the functions `get_boolean_function`, `get_boolean_functions` and `add_boolean_function` may be used to add and retrieve Boolean functions associated with a gate *and* its gate type. Hence we recommend always retrieving Boolean functions from individual gates and not gate types. For the LUT gate type, Boolean functions are automatically created from their initialization string and cached until this string changes.
 
 ```python
 func = gate.get_boolean_function("O")      # get Boolean function with name "O"

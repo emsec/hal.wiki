@@ -26,7 +26,7 @@ The GUI is comprised of multiple widgets each with a specific purpose for helpin
 
 ## Graph View
 
-The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewd and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
+The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewed and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
 
 See [here](Graph-View) for more detailed descriptions on the features offered by the Graph View.
 
@@ -82,7 +82,7 @@ See [here](Python-Console-Widget) for more detailed descriptions on the features
 
 ## Log Widget
 
-The **Log Widget** provides a live view of the HAL log. The information is split up into different channels depending on their category like _core_, _python_ or _gui_. The information can be filtered by selection either a specific channel or the _all_ category in the drop-down list at the top left corner of the widget. The widget does not show channels in which nothing has been logged yet, so new channels may appear while using HAL.
+The **Log Widget** provides a live view of the HAL log. The information is split up into different channels depending on their category like _core_, _python_ or _gui_. The information can be filtered by selecting either a specific channel or the _all_ category in the drop-down list at the top left corner of the widget. The widget does not show channels in which nothing has been logged yet, so new channels may appear while using HAL.
 
 See [here](Log-Widget) for more detailed descriptions on the features offered by the Log Widget.
 

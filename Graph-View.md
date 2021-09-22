@@ -60,7 +60,7 @@ A [selection](https://github.com/emsec/hal/wiki/Selection) can be created using 
 
 # Groupings
 
-Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selction Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to elements in the **Graph View** select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The grouping's names and colors can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
+Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to elements in the **Graph View**, select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The color and name of a grouping can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
 
 The elements assigned to a grouping are highlighted in the respective grouping color in the **Graph View**.
 
@@ -104,7 +104,7 @@ By using the arrow keys on the keyboard it is possible to navigate through the g
 
 ![Highlighted Element](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav1.png)
                       
-Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigation. <kbd>←</kbd> is used to navigate to the input pins/ports of the element and <kbd>→</kbd> is is used to navigate to the output pins/ports of the element. The first pin/port of the gate/module is now also highlighted. It's always possible to switch from input to output and vice versa by using the arrow keys in the opposite direction.
+Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigation. <kbd>←</kbd> is used to navigate to the input pins/ports of the element and <kbd>→</kbd> is used to navigate to the output pins/ports of the element. The first pin/port of the gate/module is now also highlighted. It's always possible to switch from input to output and vice versa by using the arrow keys in the opposite direction.
 
 ![Highlighted Pin](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav2.png)
 
@@ -144,7 +144,7 @@ Using the arrow keys to navigate yields the same results as described before. Af
 
 ### Add predecessors and successors    
 
-To add all predecessors or successors of a single or multiple elements to the view at once first right click on a singe element of the current selection. Then choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu.
+To add all predecessors or successors of a single or multiple elements to the view at once first right click on a single element of the current selection. Then choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu.
 
 ![Context menu successors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view3.png)
 

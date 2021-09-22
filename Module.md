@@ -2,7 +2,7 @@ A **module** is a functional unit comprising [gates](Gate) and their connected [
 
 # Module Information and Management
 
-A module can be created by calling `create_module` on the current netlist. When creating a new module, the user always needs to specify its parent module. In the example below, we simply use the "top_module" as a parent module. The ID cannot be changed by the user and may only be read by calling the `get_id` function from Python. Read and write access to the name is provided by the `get_name` and `set_name` functions respectively. Similarly, the module's type can be accessed using `get_type` and `set_type`. The `get_top_module`function can be executed on the netlist and returns the top module of the current netlist. Some example Python code is given below:
+A module can be created by calling `create_module` on the current netlist. When creating a new module, the user always needs to specify its parent module. In the example below, we simply use the "top_module" as a parent module. The ID cannot be changed by the user and may only be read by calling the `get_id` function from Python. Read and write access to the name is provided by the `get_name` and `set_name` functions respectively. Similarly, the module's type can be accessed using `get_type` and `set_type`. The `get_top_module` function can be executed on the netlist and returns the top module of the current netlist. Some example Python code is given below:
 
 ```python
 m = netlist.create_module("example_module", netlist.get_top_module())   # create a new module within the top module
@@ -18,7 +18,7 @@ m = netlist.get_module_by_id(3)   # get the module with ID 3 from the netlist
 netlist.delete_module(m)          # delete the module
 ```
 
-In addition, a module can also be part of a [grouping](Grouping) itself. While details on how to assign a module can be found [here](Grouping), the easiest way to retrieve the current grouping of a module is given by the `get_grouping` function.
+In addition, a module can also be part of a [grouping](Grouping) itself. While details on how to assign a grouping can be found [here](Grouping), the easiest way to retrieve the current grouping of a module is given by the `get_grouping` function.
 
 ```python
 m = netlist.get_module_by_id(3)   # get the module with ID 3

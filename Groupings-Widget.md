@@ -49,7 +49,7 @@ Deletes the selected grouping. Gates, nets and modules associated with this grou
 
 ## Search Grouping
 
-To find a specific grouping, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused toggles the search bar. As a result, only groupings matching the text in the search bar are shown in the table. The groupings can be filtered by their name . The filter stays active regardless of the search bar being visible or not.
+To find a specific grouping, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only groupings matching the text in the search bar are shown in the table. The groupings can be filtered by their name. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
 
 ## Sort Groupings
 

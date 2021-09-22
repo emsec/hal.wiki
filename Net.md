@@ -34,7 +34,7 @@ Additional commands allow to determine whether an endpoint is a source or a dest
 
 # Special Nets
 
-All nets that have no source and no destination should be marked as global input or output nets. This can be done using `mark_global_input_net` and `mark_global_output_net` and can be reversed using `unmark_global_input_net` and `unmark_global_output_net`. the current status of a net in that regard can be checked using `is_global_input_net` and `is_global_output_net`.
+All nets that have no source and no destination should be marked as global input or output nets. This can be done using `mark_global_input_net` and `mark_global_output_net` and can be reversed using `unmark_global_input_net` and `unmark_global_output_net`. The current status of a net in that regard can be checked using `is_global_input_net` and `is_global_output_net`.
 
 ```python
 net = netlist.get_net_by_id(3)   # get net with ID 3
