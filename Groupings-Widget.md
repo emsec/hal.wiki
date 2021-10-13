@@ -1,6 +1,6 @@
 The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
 
-![Groupings Widget](pics/groupings_widget.png)
+![Groupings Widget](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_widget.png)
 
 # Widget Components
 
@@ -13,15 +13,15 @@ The table is the center part of the **Grouping Widget** and provides an overview
 
 ## Toolbar
 
-The toolbar on the top of the widget allows the actions [Create New Grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#create-new-grouping), [Toolbox (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#toolbox), [Rename Grouping (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#rename-grouping), [Change Grouping Color (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#change-grouping-color), [Add Grouping to Selection (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#add-grouping-to-selection), [Delete Grouping (6)](https://github.com/emsec/hal/wiki/Groupings-Widget#delete-grouping)  and [Search Grouping (7)](https://github.com/emsec/hal/wiki/Groupings-Widget#search-grouping) described in more detail below. When clicking on one of the buttons, the respective action is applied to the grouping currently selected within the table.
+The toolbar on the top of the widget allows the actions [Create New Grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#create-new-grouping), [Toolbox (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#toolbox), [Rename Grouping (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#rename-grouping), [Change Grouping Color (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#change-grouping-color), [Add Grouping to Selection (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#add-grouping-to-selection), [Delete Grouping (6)](https://github.com/emsec/hal/wiki/Groupings-Widget#delete-grouping)  and [Search Grouping (7)](https://github.com/emsec/hal/wiki/Groupings-Widget#search-grouping) described in more detail below.
 
-![Toolbar](pics/groupings_toolbar.png)
+![Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_toolbar.png)
 
 ## Context Menu
 
 Right clicking a grouping in the table opens the context menu. It allows the actions [Create New Grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#create-new-grouping), [Rename Grouping (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#rename-grouping), [Change Grouping Color (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#change-grouping-color), [Add Grouping to Selection (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#add-grouping-to-selection) and [Delete Grouping (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#delete-grouping).
 
-![Context Menu](pics/groupings_context_menu.png)
+![Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_context_menu.png)
 
 # Available Actions
 
@@ -45,11 +45,11 @@ Creates a new grouping for each distance and assigns the predecessors/successors
 
 ## Rename Grouping
 
-Opens a prompt to change the name of the selected grouping. The new name must be unique. This action can be triggered by double clicking the name of a grouping in the table.
+Opens a prompt to change the name of the selected grouping. The new name must be unique. This action can also be triggered by double clicking the name of a grouping in the table.
 
 ## Change Grouping Color
 
-Opens a color picker dialog to change the color of the selected grouping. The table and the Graph View are updated with the newly chosen color. This action can be triggered by double clicking the color of a grouping in the table.
+Opens a color picker dialog to change the color of the selected grouping. The table and the Graph View are updated with the newly chosen color. This action can also be triggered by double clicking the color of a grouping in the table.
 
 ## Add Grouping to Selection
 
