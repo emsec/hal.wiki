@@ -60,21 +60,56 @@ A [selection](https://github.com/emsec/hal/wiki/Selection) can be created using 
 
 # Groupings
 
-Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to elements in the **Graph View**, select them, open the context menu by right clicking on one element of the selection and choose the action _Assign to grouping_. Additionally the context menu allows for deletion of the current assignment. The color and name of a grouping can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
+Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to the selected elements in the **Graph View**, open the context menu by right clicking one of the selected elements and choose the action _Assign to grouping_. A dialog will appear which allows to choose a grouping and create a new grouping. Creating a new grouping immediately assigns the selection to the new grouping. Additionally, the context menu allows for deletion of the current assignment. The color and name of a grouping can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
 
 The elements assigned to a grouping are highlighted in the respective grouping color in the **Graph View**.
 
-![Graph View Groupings](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings.png)    
+![Graph View Groupings](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings1.png)
+
+## Assign groupings to predecessors or successors
+
+To assign groupings to predecessors/successors in the **Graph View** (similiar to adding predecessors/successors to the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view)), open the context menu by right-clicking a gate or module. Selecting _Predecessors/Successors_ opens a new context menu with the highlighting actions described below.
+
+![Successor/Predecessor context menu](pics/groupings2.png)
+
+The highlighting actions are explained with the following example.
+
+![Successor/Predecessor context menu](pics/groupings3.png)
+
+### Highlight predecessors or successors
+
+In the context menu, either select _Highlight successors_ or _Highlight predecessors_ and choose a depth between 1 and 5, where depth 1 means direct successors/predecessors. A new grouping is created and the predecessors/successors of the selected depth are assigned to the grouping.
+
+In this example, `CLK_BUF_inst_inst` is the source and depth 2 was chosen.
+
+![Example](pics/groupings4.png)
+
+
+### Highlight predecessors or successors by distance
+
+In the context menu, either select _Highlight successors by distance_ or _Highlight predecessors by distance_ and choose a depth between 1 and 5, where depth 1 means direct successors/predecessors. A new grouping for each distance is created and the predecessors/successors of the selected depth are assigned to the corresponding grouping. Each grouping represents the distance between the selected element and its predecessors/successors.
+
+In this example, `CLK_BUF_inst_inst` is the source and depth 2 was chosen.
+
+![Highlight predecessors or successors by distance](pics/groupings5.png)
+
+### Highlight path to predecessors or succesors
+
+In the context menu, either select _Highlight path to successor_ or _Highlight path to predecessors_. A dialog listing all predecessors/successors of the selected element will appear. Selecting a gate creates a new grouping and all gates and nets required to reach this predecessor/successor are assigned to this grouping.
+
+In this example, `CLK_BUF_inst_inst` is the source and `FSM_sequential_STATE_REG_reg_0_inst` was selected in the dialog.
+
+![Highlight predecessors or successors by distance](pics/groupings6.png)
 
 # Moving Elements to Modules
 
-To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens. The action offers the options to add the selected elements either to a new or existing module. 
+To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens. A dialog will appear where you can choose an existing module or create a new grouping.
 
-![Move to module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move1.png)
+![Move to module context menu](pics/module_move1.png)
 
 The **Graph View** will be updated and all selected elements will be condensed into a single graphical entity representing the module.
 
-![Move to module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move2.png)
+![Move to module completed](pics/module_move2.png)
 
 The action _Move to module_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar also offers a quick way to add the current selection to a new or existing module.  
 
@@ -82,21 +117,21 @@ The action _Move to module_ in the [Selection Details Widget](https://github.com
 
 To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Then choose the action _Unfold module_ in the context menu.
 
-![Unfold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold1.png)
+![Unfold module context menu](pics/module_unfold1.png)
 
 The **Graph View** will be updated and all elements assigned to the selected module will be shown in the graph. The color of the elements assigned to a module is the same as the color of the parent module.
 
-![Unfold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold2.png)
+![Unfold module completed](pics/module_unfold2.png)
 
 # Folding Modules
 
-To condense all elements assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the action _Fold module_ in the context menu that opens.
+To condense all elements assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the action _Fold parent module_ in the context menu that opens.
 
-![Fold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold1.png)
+![Fold module context menu](pics/module_fold1.png)
 
 The **Graph View** will be updated and all elements assigned to the parent module of the selected element will be condensed back into a single graphical entity.
 
-![Fold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold2.png)
+![Fold module completed](pics/module_fold2.png)
 
 # Navigating the Graph
 
@@ -122,32 +157,42 @@ If the net connected to the starting pin/port of the navigation has multiple sou
 
 # Cone View
 
-The Cone View allows the graph to be explored starting from a point of interest. The idea is that the Cone View only shows a small subset of gates, nets and modules at the start of exploring. By navigating to an element using the arrow keys the element will also be added to the view. Additionally its possible to add all successors and predecessors to the view. Adding elements step by step that are connected to the starting point of the exploration slowly reveals the structure of the netlist and its components.
+The Cone View allows the graph to be explored starting from a point of interest. The idea is that the Cone View only shows a small subset of gates, nets and modules at the start of exploring. By navigating to an element using the arrow keys the element will also be added to the view. Additionally its possible to add successors and predecessors to the view. Adding elements step by step that are connected to the starting point of the exploration slowly reveals the structure of the netlist and its components.
 
 ## Opening a new Cone View
 
 To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and choose the action _Isolate in new view_ in the context menu that opens.
 
-![Cone View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view1.png)
+![Cone View Context Menu](pics/cone_view1.png)
 
 A new tab showing only the selected elements will be added to the **Graph View**. The view is also added to the available views in the Views Widget. This newly created view is the starting point for further exploration. It only shows the elements selected before.
-
-![Isolated Gate Cone View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view2.png)
+4
+![Isolated Gate Cone View](pics/cone_view2.png)
 
 ## Exploring the graph
 
-There are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Secondly the context menu actions _Add predecessors to view_ and _Add successors to view_ are available.
+There are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Secondly the context menu can be used to add predecessors and successors (or paths to them) to the view.
 
 ### Navigation using arrow keys
 
 Using the arrow keys to navigate yields the same results as described before. After navigating to an element it is added to the current view.
 
-### Add predecessors and successors    
+### Add predecessors and successors
 
-To add all predecessors or successors of a single or multiple elements to the view at once first right click on a single element of the current selection. Then choose the action _Add predecessors to view_ or _Add successors to view_ in the context menu.
+To add predecessors or successors of a single or multiple elements to the view first right click on a single element of the current selection and then select _Successor/Predecessor_. In the new context menu, either select _Add successors to view_ or _Add predecessors to view_ and choose a depth between 1 and 5, where depth 1 means direct successors/predecessors.
 
-![Context menu successors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view3.png)
+![Context menu successors](pics/cone_view3.png)
 
-Depending on the action all predecessors or successors are added to the view.
+Depending on the action predecessors or successors of the selected depth are added to the view.
 
-![Added sucessors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view4.png)      
+![Added sucessors](pics/cone_view4.png)
+
+#### Add path to predecessors and successors
+
+Additionally, a path to a particular predecessor/successor can be added to the view. Selecting _Add path to successor to view_ or _Add path to predecessor to view_ opens a dialog where all predecessors/successors are listed.
+
+![Add path to successor/predecessor dialog](pics/cone_view5.png)
+
+Selecting a predecessor/successor will add the path to the selected predecessor/successor to the view, including all gates and nets which are required to reach the selected predecessor/successor.
+
+![Added path ot successor/predecessor](pics/cone_view6.png)

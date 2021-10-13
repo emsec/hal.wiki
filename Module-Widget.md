@@ -1,12 +1,16 @@
 The **Module Widget** illustrates the netlist's module hierarchy as a tree. The widget features helpful actions including, but not limited to, adding a child module or changing the module's displayed color.
 
-![Module Widget](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget.png)
+![Module Widget](pics/modules_widget.png)
 
 # Available Actions
 
-The actions are accessible through the context menu by right clicking a module in the tree. The available actions are [Isolate in View (1)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (2)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (4)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type (5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type), [Change Module Color (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color) and [Delete Module (7)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module).
+The actions are accessible through the toolbar or the context menu by right clicking a module in the tree. The available actions are [Search Module (1)](https://github.com/emsec/hal/wiki/Module-Widget#search-module), [Isolate in View (2)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (4)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type), [Change Module Color (7)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color) and [Delete Module (8)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module).
 
-![Module Widget Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget_contextmenu.png)
+![Module Widget Context Menu](pics/modules_widget_contextmenu.png)
+
+## Search Module
+
+To find a specific module, a filter can be applied to the tree. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only modules matching the text in the search bar and the parent modules are shown in the tree. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
 
 ## Isolate in View
 
@@ -36,7 +40,3 @@ Opens a color dialog and changes the displayed color of the module to the chosen
 
 Deletes the selected module. All elements which were assigned to the deleted 
 module are assigned to the parent module of the delete module.
-
-## Search Module
-
-To find a specific module, a filter can be applied to the tree. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only modules matching the text in the search bar and the parent modules are shown in the tree. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.

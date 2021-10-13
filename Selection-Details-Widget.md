@@ -1,6 +1,6 @@
 The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical list](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-list) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
 
-![](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
+![](pics/selection_details.png)
 
 # Widget Components
 The **Selection Details Widget** mainly consists of two large sections: a hierarchical list of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by highlighting an element in the list. Additionally, the widget comes with a [toolbar](https://github.com/emsec/hal/wiki/Selection-Details-Widget#toolbar) and offers a right-click context menu that is heavily dependent on its context.
@@ -48,9 +48,9 @@ Finally, all data that is associated with the module is shown in the *data field
 ![Module Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/module_details.png)
 
 ## Toolbar
-The toolbar allows several operations on the current selection. First, it allows to revert the last change(s) on the selection and thus restore a previous selection in case of a mistake while working on the current selection (1). Further, the entire selection may be assigned to an already existing or a new grouping (2) or module (3). In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one. When creating a module, technically only gates and other modules are assigned to the module and may be removed from other modules in the process. The user is responsible for the sensibility of the assignment. Finally, the icon showing a magnifying glass enables interactively filtering the displayed list by name, ID, or type (4). Note that this does not affect the selection and may solely be used to find a desired element within the selection.
+The toolbar allows several operations on the current selection. The entire selection may be assigned to an already existing or a new grouping (1) or module (2). In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one. When creating a module, technically only gates and other modules are assigned to the module and may be removed from other modules in the process. The user is responsible for the sensibility of the assignment. The icon showing a magnifying glass enables interactively filtering the displayed list by name, ID, or type (3). Note that this does not affect the selection and may solely be used to find a desired element within the selection.
 
-![Selection Details Widget Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/details_widget_toolbar.png)
+![Selection Details Widget Toolbar](pics/details_widget_toolbar.png)
 
 ## Context Menu
 The context menu within the selection details widget strongly depends on the current context and the UI item it is opened on. It commonly allows to change and retrieve values that are associated with the selected gate, net our module. Further, in some cases it provides functionality to copy Python commands to the clipboard that provide access to the targeted resource vie the [Python shell](Python-Console-Widget) or [editor](Python-Editor-Widget).
