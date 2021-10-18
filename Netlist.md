@@ -32,8 +32,8 @@ As VCC and GND gates are handled a bit differently in HAL and are generally cons
 Using `is_*_gate`, one can check whether the provided gate is internal considered to be a VCC or GND gate. To retrieve all GND or VCC gates within the netlist, the function `get_*_gates` may be used. Note that the user can also mark and unmark GND and VCC gates using `mark_*_gate` and `unmark_*_gate`. However, this functionality should be used carefully as it can lead to inconsitencies otherwise.
 
 ```python
-print(netlist.is_vcc_gate(some_gate))
-gnd_gate_list = netlist.get_gnd_gates()
+netlist.is_vcc_gate(some_gate)            # returns True for a VCC gate
+gnd_gate_list = netlist.get_gnd_gates()   # returns a list of all GND gates
 ```
 
 # Global Input and Output Nets
@@ -42,13 +42,13 @@ Global input and output nets to the netlist are internally annotated accordingly
 To check whether a net ist a global input or output, `is_global_*_net` may be called. All nets of the netlist that are annotated as global inputs or outputs may be accessed as a list using `get_global_*_nets`. Again, the user can mark and unmark global inputs and outputs on their own using `mark_global_*_net` and `unmark_global_*_net`, but should be careful when doing so.
 
 ```python
-print(netlist.is_global_input_net(some_net))
-global_out_list = netlist.get_global_output_nets()
+netlist.is_global_input_net(some_net)                # returns True for a global output net
+global_out_list = netlist.get_global_output_nets()   # returns a list of all global output nets
 ```
 
 # Top Module
 The top module, i.e., the module that contains all gates of the netlist, either directly or in sub-modules, can be retrieved using `get_top_module`.
 
 ```python
-top_mod = netlist.get_top_module()
+top_mod = netlist.get_top_module()   # returns the top module
 ```
