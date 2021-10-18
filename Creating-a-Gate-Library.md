@@ -34,7 +34,7 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
 
 # LUTs
 
-´´´json
+```json
             "name": "LUT4",
             "types": [
                 "combinational",
@@ -69,7 +69,7 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
                 }
             ]
         },
-´´`
+```
 
 # Flip-Flops
 
