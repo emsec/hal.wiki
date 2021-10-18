@@ -32,11 +32,50 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
 }
 ```
 
+# LUTs
+
+´´´json
+            "name": "LUT4",
+            "types": [
+                "combinational",
+                "lut"
+            ],
+            "lut_config": {
+                "bit_order": "descending",
+                "data_category": "generic",
+                "data_identifier": "INIT"
+            },
+            "pins": [
+                {
+                    "name": "I0",
+                    "direction": "input"
+                },
+                {
+                    "name": "I1",
+                    "direction": "input"
+                },
+                {
+                    "name": "I2",
+                    "direction": "input"
+                },
+                {
+                    "name": "I3",
+                    "direction": "input"
+                },
+                {
+                    "name": "O",
+                    "direction": "output",
+                    "type": "lut"
+                }
+            ]
+        },
+´´`
+
 # Flip-Flops
 
 ```json
         {
-            "name": "FFRE",
+            "name": "FFRSE",
             "types": [
                 "sequential",
                 "ff"
@@ -48,7 +87,10 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
                 "neg_state": "IQN",
                 "next_state": "D",
                 "clocked_on": "CE & C",
-                "preset_on": "PRE"
+                "clear_on": "CLR",
+                "preset_on": "PRE",
+                "state_clear_preset": "L",
+                "neg_state_clear_preset": "L"
             },
             "pins": [
                 {
@@ -67,16 +109,89 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
                     "type": "data"
                 },
                 {
-                    "name": "PRE",
+                    "name": "CLR",
                     "direction": "input",
                     "type": "reset"
+                },
+                {
+                    "name": "PRE",
+                    "direction": "input",
+                    "type": "set"
                 },
                 {
                     "name": "Q",
                     "direction": "output",
                     "function": "IQ",
                     "type": "state"
+                },
+                {
+                    "name": "QN",
+                    "direction": "output",
+                    "function": "IQN",
+                    "type": "neg_state"
                 }
             ]
         },
 ```
+
+# Latches
+
+```json
+        {
+            "name": "LDCE",
+            "types": [
+                "sequential",
+                "latch"
+            ],
+            "latch_config": {
+                "state": "IQ",
+                "neg_state": "IQN",
+                "data_in": "D",
+                "enable_on": "GE",
+                "clear_on": "CLR",
+                "preset_on": "PRE",
+                "state_clear_preset": "L",
+                "neg_state_clear_preset": "L"
+            },
+            "pins": [
+                {
+                    "name": "CLR",
+                    "direction": "input"
+                },
+                {
+                    "name": "D",
+                    "direction": "input"
+                },
+                {
+                    "name": "G",
+                    "direction": "input"
+                },
+                {
+                    "name": "GE",
+                    "direction": "input"
+                },
+                {
+                    "name": "CLR",
+                    "direction": "input",
+                    "type": "reset"
+                },
+                {
+                    "name": "PRE",
+                    "direction": "input",
+                    "type": "set"
+                },
+                {
+                    "name": "Q",
+                    "direction": "output",
+                    "function": "IQ",
+                    "type": "state"
+                },
+                {
+                    "name": "QN",
+                    "direction": "output",
+                    "function": "IQN",
+                    "type": "neg_state"
+                }
+            ]
+        },
+``
