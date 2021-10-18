@@ -23,7 +23,7 @@ In addition to its functionality, the gate type also describes the connectivity 
 * `inout`: an inout pin is both an input and an output pin at the same time.
 * `internal`: an internal pin cannot have any connections outside of a gate; it is not fully supported by HAL.
 
-Finally, each pin can also be assigned a type ('PinType`) to easily distinguish between, e.g., clock and data pins. Available pin types are:
+Finally, each pin can also be assigned a type (`PinType`) to easily distinguish between, e.g., clock and data pins. Available pin types are:
 
 * `none`: default pin type.
 * `power`: outputs a constant `1`.
