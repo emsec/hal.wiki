@@ -37,5 +37,18 @@ gnd_gate_list = netlist.get_gnd_gates()
 ```
 
 # Special Net functions
+Global input and output nets to the netlist are internally annotated accordingly to make them distinguishable from purely internal nets. These nets correspond to external inputs or outputs to the netlist and may hence not have a source or destination. In the following, the asterisk `*` may be replaced with either `input` or `output`.
+
+To check whether a net ist a global input or output, `is_global_*_net` may be called. All nets of the netlist that are annotated as global inputs or outputs may be accessed as a list using `get_global_*_nets`. Again, the user can mark and unmark global inputs and outputs on their own using `mark_global_*_net` and `unmark_global_*_net`, but should be careful when doing so.
+
+```python
+print(netlist.is_global_input_net(some_net))
+global_out_list = netlist.get_global_output_nets()
+```
 
 # Special Module functions
+The top module, i.e., the module that contains all gates of the netlist, either directly or in sub-modules, can be retrieved using `get_top_module`.
+
+```python
+top_mod = netlist.get_top_module()
+```
