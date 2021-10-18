@@ -16,29 +16,39 @@ A **gate type** describes the functionality of a standard cell and is always ass
 * `buffer`: a (potentially tri-state) buffer gate type.
 * `carry`: a carry gate type implementing some form of carry logic.
 
-In addition to its functionality, the gate type also describes the connectivity of a gate by declaring pins that can be used to connect a gate type instance, i.e., a gate, to a net. Each pin must be assigned a direction (`PinDirection`), available are:
+In addition to its functionality, the gate type also describes the connectivity of a gate by declaring I/O pins. Each pin must be assigned a direction (`PinDirection`), available are:
 
-* `input`: an input pin enables a gate to operate on external signals
-* `output`: an output pin generates a signal depending on the gate type's functionality and the applied inputs
-* `inout`: an inout pin is both an input and an output pin at the same time
-* `internal`: an internal pin cannot have any connections outside of a gate; it is not fully supported by HAL
+* `input`: an input pin enables a gate to operate on external signals.
+* `output`: an output pin generates a signal depending on the gate type's functionality and the applied inputs.
+* `inout`: an inout pin is both an input and an output pin at the same time.
+* `internal`: an internal pin cannot have any connections outside of a gate; it is not fully supported by HAL.
 
 Finally, each pin can also be assigned a type ('PinType`) to easily distinguish between, e.g., clock and data pins. Available pin types are:
 
-* `none`: default pin type
-* `power`: outputs a constant `1`
-* `ground`: outputs a constant `0`
-* `lut`: generates output dependent on LUT configuration
-* `state`: generates output from internal state of a sequential gate type
-* `neg_state`: generates output from negated internal state of a sequential gate
-* `clock`: clock input or output
-* `enable`: input that enables or disables a sequential gate
-* `set`: input setting the internal state of a sequential gate to `1` when active
-* `reset`: input setting the internal state of a sequential gate type to `0` when active
-* `data`: input or output through which data is fed to or from a gate
-* `address`: input or output through which one bit of an address is provided
-* `io_pad`: acts as IO to the netlist
-* `select`: select between multiple inputs of a MUX
+* `none`: default pin type.
+* `power`: outputs a constant `1`.
+* `ground`: outputs a constant `0`.
+* `lut`: generates output dependent on LUT configuration.
+* `state`: generates output from internal state of a sequential gate type.
+* `neg_state`: generates output from negated internal state of a sequential gate.
+* `clock`: clock input or output.
+* `enable`: input that enables or disables a sequential gate.
+* `set`: input setting the internal state of a sequential gate to `1` when active.
+* `reset`: input setting the internal state of a sequential gate type to `0` when active.
+* `data`: input or output through which data is fed to or from a gate.
+* `address`: input or output through which one bit of an address is provided.
+* `io_pad`: acts as IO to the netlist.
+* `select`: select between multiple inputs of a MUX.
+
+The `GateType` class itself only provides basic functionality such as storing a gate type's name, pins, properties, and generic Boolean functions. A gate type's functionality can be extended by the use of so called `GateTypeComponents`, which add support for, e.g., flip-flops and LUTs. Currently, HAL features the following components, which are described in more detail towards the end of this page:
+
+* `lut`: 
+* `ff`:
+* `latch`:
+* `ram`:
+* `init`:
+* `state`:
+* `ram_port`:
 
 # Gate Type Information
 
