@@ -2,9 +2,15 @@ The **Module Widget** illustrates the netlist's module hierarchy as a tree. The 
 
 ![Module Widget](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget.png)
 
+# Toolbar
+
+The toolbar provides the action [Search Module (1)](https://github.com/emsec/hal/wiki/Module-Widget#search-module).
+
+![Module Widget Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget_toolbar.png)
+
 # Available Actions
 
-The actions are accessible through the toolbar or the context menu by right clicking a module in the tree. The available actions are [Search Module (1)](https://github.com/emsec/hal/wiki/Module-Widget#search-module), [Isolate in View (2)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (4)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type), [Change Module Color (7)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color) and [Delete Module (8)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module).
+The context menu provides the actions [Isolate in View (1)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (2)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (4)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type (5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type), [Change Module Color (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color) and [Delete Module (7)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module).
 
 ![Module Widget Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget_contextmenu.png)
 
