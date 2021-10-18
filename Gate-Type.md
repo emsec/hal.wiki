@@ -42,10 +42,10 @@ Finally, each pin can also be assigned a type ('PinType`) to easily distinguish 
 
 The `GateType` class itself only provides basic functionality such as storing a gate type's name, pins, properties, and generic Boolean functions. A gate type's functionality can be extended by the use of so called `GateTypeComponents`, which add support for, e.g., flip-flops and LUTs. Currently, HAL features the following components, which are described in more detail towards the end of this page:
 
-* `lut`: 
-* `ff`:
-* `latch`:
-* `ram`:
+* `lut`: support for LUT configuration strings.
+* `ff`: deals with clock, state transitions, and asynchronous set and reset.
+* `latch`: deals with enable, state transitions, and asynchronous set and reset.
+* `ram`: describes RAM data.
 * `init`:
 * `state`:
 * `ram_port`:
