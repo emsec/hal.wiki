@@ -242,4 +242,4 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
                 }
             ]
         },
-``
+```
