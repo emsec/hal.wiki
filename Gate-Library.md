@@ -1,4 +1,4 @@
-The **gate library** is a container for all [gate types](Gate-Type) that are available within a selected standard cell library. Commonly, such standard cell libraries are proprietary. Hence, HAL only comes with a few [selected libraries](Gate-Library-Files) that mainly describe [FPGAs](https://en.wikipedia.org/wiki/Field-programmable_gate_array). However, the reverse engineer is free to add any library he desires by either using the supplemented [gate library parsers](Gate-Library-Parsers) or [writing new ones](Writing-Gate-Library-Parser).
+The **gate library** is a container for all [gate types](Gate-Type) that are available within a selected standard cell library. Commonly, such standard cell libraries are proprietary. HAL comes with a few [selected libraries](Gate-Library-Files) that mainly describe [FPGAs](https://en.wikipedia.org/wiki/Field-programmable_gate_array). However, the reverse engineer is free to add any library he desires by either using the supplemented [gate library parsers](Gate-Library-Parsers) or [writing a new one](Writing-Gate-Library-Parser) for the desired gate library format.
 
 # Gate Library Information
 
