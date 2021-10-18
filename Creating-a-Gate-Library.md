@@ -8,7 +8,7 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
     "library": "SOME_LIBRARY_NAME",
     "cells": [
         {
-            "name": "AND2",
+            "name": "AND",
             "types": [
                 "combinational"
             ],
@@ -25,6 +25,54 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
                     "name": "O",
                     "direction": "output",
                     "function": "A & B"
+                }
+            ]
+        },
+        {
+            "name": "WEIRD_GATE",
+            "types": [
+                "combinational"
+            ],
+            "pins": [
+                {
+                    "name": "A(0)",
+                    "direction": "input"
+                },
+                {
+                    "name": "A(1)",
+                    "direction": "input"
+                },
+                {
+                    "name": "A(2)",
+                    "direction": "input"
+                },
+                {
+                    "name": "A(3)",
+                    "direction": "input"
+                },
+                {
+                    "name": "O",
+                    "direction": "output",
+                    "function": "A(0) & A(1) & A(2) & A(3)"
+                }
+            ],
+            "groups": [
+                {
+                    "name": "A",
+                    "pins": [
+                        {
+                            "0": "A(0)"
+                        },
+                        {
+                            "1": "A(1)"
+                        },
+                        {
+                            "2": "A(2)"
+                        },
+                        {
+                            "3": "A(3)"
+                        }
+                    ]
                 }
             ]
         }
