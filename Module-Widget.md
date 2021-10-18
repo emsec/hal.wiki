@@ -8,7 +8,7 @@ The toolbar provides the action [Search Module (1)](https://github.com/emsec/hal
 
 ![Module Widget Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget_toolbar.png)
 
-# Available Actions
+# Context Menu
 
 The context menu provides the actions [Isolate in View (1)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view), [Add Graph Selection to Module (2)](https://github.com/emsec/hal/wiki/Module-Widget#add-graph-selection-to-module), [Add Child Module (3)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module), [Change Module Name (4)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-name), [Change Module Type (5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-type), [Change Module Color (6)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color) and [Delete Module (7)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module).
 
