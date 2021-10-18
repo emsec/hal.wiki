@@ -25,3 +25,17 @@ net_1 = netlist.get_net_by_id(10)                                              #
 lut6_gates = netlist.get_gates(lambda g : g.get_type().get_name() == "LUT6")   # retrieves all gates of the gate type with name 'LUT6'
 netlist.delete_module(netlist.get_module_by_id(3))                             # removes module with ID 3 from the netlist
 ```
+
+# Special Gate functions
+As VCC and GND gates are handled a bit differently in HAL and are generally considered to be the source of constant `0` and `1` nets, HAL offers some designated functions to check for and operate on GND and VCC gates. In the following, the asterisk `*` may be replaced with either `gnd` or `vcc`.
+
+Using `is_*_gate`, one can check whether the provided gate is internal considered to be a VCC or GND gate. To retrieve all GND or VCC gates within the netlist, the function `get_*_gates` may be used. Note that the user can also mark and unmark GND and VCC gates using `mark_*_gate` and `unmark_*_gate`. However, this functionality should be used carefully as it can lead to inconsitencies otherwise.
+
+```python
+print(netlist.is_vcc_gate(some_gate))
+gnd_gate_list = netlist.get_gnd_gates()
+```
+
+# Special Net functions
+
+# Special Module functions
