@@ -31,3 +31,52 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
     ]
 }
 ```
+
+# Flip-Flops
+
+```json
+        {
+            "name": "FFRE",
+            "types": [
+                "sequential",
+                "ff"
+            ],
+            "ff_config": {
+                "data_category": "generic",
+                "data_identifier": "INIT",
+                "state": "IQ",
+                "neg_state": "IQN",
+                "next_state": "D",
+                "clocked_on": "CE & C",
+                "preset_on": "PRE"
+            },
+            "pins": [
+                {
+                    "name": "C",
+                    "direction": "input",
+                    "type": "clock"
+                },
+                {
+                    "name": "CE",
+                    "direction": "input",
+                    "type": "enable"
+                },
+                {
+                    "name": "D",
+                    "direction": "input",
+                    "type": "data"
+                },
+                {
+                    "name": "PRE",
+                    "direction": "input",
+                    "type": "reset"
+                },
+                {
+                    "name": "Q",
+                    "direction": "output",
+                    "function": "IQ",
+                    "type": "state"
+                }
+            ]
+        },
+```
