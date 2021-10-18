@@ -46,9 +46,9 @@ The `GateType` class itself only provides basic functionality such as storing a 
 * `ff`: deals with clock, state transitions, and asynchronous set and reset.
 * `latch`: deals with enable, state transitions, and asynchronous set and reset.
 * `ram`: describes RAM data.
-* `init`:
-* `state`:
-* `ram_port`:
+* `init`: points to initialization data for, e.g., LUTs, FFs, or RAMs.
+* `state`: deals with the internal state of a sequential gate.
+* `ram_port`: handles address-to-data mapping for a RAM port.
 
 # Gate Type Information
 
