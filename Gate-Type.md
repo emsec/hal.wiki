@@ -52,16 +52,17 @@ The `GateType` class itself only provides basic functionality such as storing a 
 
 # Gate Type Information
 
-A new gate type can be constructed only by calling `create_gate_type` on a gate library. On construction, each gate type is assigned a unique ID that can be read using `get_id`. The user must explicitly provide a base type(s) when creating a new gate type. The name of a gate type can be accessed using `get_name` and may not be changed. The properties of a gate type are returned by using `get_properties`. To simply check whether a gate type is of a certain property, `has_property` may be used. Furthermore, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
+Creation of new gate types is currently not fully supported for Python, but is limited to the C++ API only. However, the properties of existing gate types can be accessed and manipulated using designated functions. The ID and name of a gate type can be retrieved using `get_id` and `get_name` respectively. Both ID and name cannot be changed by the user. The properties of a gate type are returned by using `get_properties`, new ones may be added using `assign_property`. To simply check whether a gate type is of a certain property, `has_property` may be used. Furthermore, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
 
 ```python
-gl = netlist.get_gate_library()                                                    # get the current gate library
-gt = gl.create_gate_type("new_gt", set([hal_py.GateTypeProperty.combinational]))   # create new gate type with name "new_gt"
-id = gt.get_id()                                                                   # get ID of gate type
-name = gt.get_name()                                                               # get name of gate type
-properties = gt.get_properties()                                                   # get all properties (here: combinational)
-gt.has_property(hal_py.GateTypeProperty.combinational)                             # returns "True"
-gl = gt.get_gate_library()                                                         # returns the gate library
+gl = netlist.get_gate_library()                      # get the current gate library
+gt = gl.get_gate_type_by_name("some_gt")             # retrieve gate type with name "some_gt"
+id = gt.get_id()                                     # get ID of gate type
+name = gt.get_name()                                 # get name of gate type
+properties = gt.get_properties()                     # get all properties of gate type
+gt.assign_property(hal_py.gateTypeProperty.buffer)   # assigns "buffer" property
+gt.has_property(hal_py.GateTypeProperty.buffer)      # returns "True"
+gl = gt.get_gate_library()                           # returns the gate library
 ```
 
 Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
