@@ -103,9 +103,13 @@ In this example, `CLK_BUF_inst_inst` is the source and `FSM_sequential_STATE_REG
 
 # Moving Elements to Modules
 
-To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens. A dialog will appear where you can choose an existing module or create a new grouping.
+To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens.
 
 ![Move to module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move1.png)
+
+A dialog will appear where you can choose a module, create a new module or pick a module from the **Graph View**.
+
+![Move to module dialog](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move_dialog.png)
 
 The **Graph View** will be updated and all selected elements will be condensed into a single graphical entity representing the module.
 
@@ -153,7 +157,7 @@ If the net connected to the starting pin/port of the navigation has only one sou
 
 If the net connected to the starting pin/port of the navigation has multiple sources/destinations a table will be opened where the desired location has to be chosen. After choosing the destination with either <kbd>Enter</kbd> or double click, the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
 
-![Selection Table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/sel_table.png)
+![Selection Table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav5.png)
 
 # Cone View
 
@@ -175,7 +179,9 @@ There are two ways to further explore the graph at this point. Firstly the navig
 
 ### Navigation using arrow keys
 
-Using the arrow keys to navigate yields the same results as described before. After navigating to an element it is added to the current view.
+Using the arrow keys to navigate yields the same results as described before. If the net connected to the starting pin/port of the navigation has multiple sources/destinations, a table will be opened where the desired location has to be chosen. The table allows to choose from elements which are present in the current view (_Navigate to ..._) and elements which are not present in the current view (_Add to view ..._). Navigating to an element which is not present in the current view will add the element to the view. 
+
+![Add to view table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view8.png)
 
 ### Add predecessors and successors
 
