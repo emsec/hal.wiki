@@ -23,5 +23,5 @@ gate_1 = netlist.create_gate(example_type, "example")                          #
 print(netlist.is_gate_in_netlist(gate_1))                                      # prints True as the gate is part of the netlist
 net_1 = netlist.get_net_by_id(10)                                              # retrieves the net with ID 10 from the netlist
 lut6_gates = netlist.get_gates(lambda g : g.get_type().get_name() == "LUT6")   # retrieves all gates of the gate type with name 'LUT6'
-netlist.remove_module(netlist.get_module_by_id(3))                             # removes module with ID 3 from the netlist
+netlist.delete_module(netlist.get_module_by_id(3))                             # removes module with ID 3 from the netlist
 ```
