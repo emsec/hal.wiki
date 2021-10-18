@@ -69,7 +69,7 @@ Two gate types may be evaluated for equality using the `==` and `!=` operators. 
 
 # Managing Pins
 
-Commonly, each gate type comes with a number of pins. A pin can have one of four different directions (`PinDirection`): it can be an `input`, `output`, `inout`, or `internal` pin. Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. The default pin type is `none` and will be used in case no pin type is specified. 
+Each gate type comes with at least one pin to facilitate connections between gates. As mentioned above, a pin always has one of four directions (`PinDirection`). Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. 
 
 Pins can be added using the `add_pin` and `add_pins` functions by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. For legacy reasons, the functions `add_input_pin`, `add_input_pins`, `add_output_pin`, and `add_output_pins` are also still available. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called.
   
@@ -81,7 +81,7 @@ gt.add_pin("O", hal_py.PinDirection.output)                          # add an ou
 out_pins = gt.get_pins()                                             # get all pins as a list
 ```
 
-Furthermore, a number of functions is provided to interact with and manipulate a pin's direction and type. Using `assign_pin_type`, a pin's type can be changed at any time. Note that it is not possible to change a pin's direction after creation of the pin. By calling `get_pin_direction` or `get_pin_type` one can retrieve the direction or type of a single pin. Calling `get_pin_directions` or `get_pin_types` returns a dict from all pins of a gate type to their directions or types. Finally, `get_pins_of_direction` and `get_pins_of_type` can be used to get all pins of a desired direction or type.
+Furthermore, multiple functions are provided to interact with and manipulate a pin's direction and type. Using `assign_pin_type`, a pin's type can be changed at any time. Note that it is not possible to change a pin's direction after creation of the pin. By calling `get_pin_direction` or `get_pin_type` one can retrieve the direction or type of a single pin. Calling `get_pin_directions` or `get_pin_types` returns a dictionary from all pins of a gate type to their directions or types. Finally, `get_pins_of_direction` and `get_pins_of_type` can be used to get all pins of a desired direction or type.
 
 ```python
 gt.assign_pin_type("D", hal_py.PinType.data)                       # assign type 'data' to pin "D"
@@ -95,7 +95,7 @@ address_pins = gt.get_pins_of_direction(hal_py.PinType.address)    # get all add
 
 # Managing Pin Groups
 
-So called *pin groups* are used to facilitate multi-bit pins. Before being able to set up such a group, the respective pins of that group need to be created using the previously mentioned functions. Then, pin groups can be created using `assign_pin_group` respectively. The function awaits a name for the group and a map from pin names to an indices as input. The individual pins keep their name but can be addressed using the group name and their index during netlist parsing. All available pin groups of a gate type can be accessed using `get_pin_groups`. To get all pins of a group, one can call `get_pins_of_group` to retrieve a map from index to pin name containing all pins assigned to the specified group.
+So called *pin groups* are used to facilitate multi-bit pins. Before being able to set up such a group, the respective pins of that group need to be created using the previously mentioned functions. Then, pin groups can be created using `assign_pin_group` respectively. The function expects a name for the group and a map from index to pin name as input. The individual pins keep their name but can be addressed using the group name and their index during netlist parsing. All available pin groups of a gate type can be accessed using `get_pin_groups`. To get all pins of a group, one can call `get_pins_of_group` to retrieve a map from index to pin name containing all pins assigned to the specified group. Using `get_pin_group`, the user can request the group that a given pin belongs to.
 
 ```python
 gt.add_pin("A(0)", hal_py.PinDirection.input)        # add an input pin called "A(0)"
@@ -103,6 +103,7 @@ gt.add_pin("A(1)", hal_py.PinDirection.input)        # add an input pin called "
 gt.assign_pin_group("A", {0 : "A(0)", 1 : "A(1)"})   # assign both pins to a pin group with name "A"
 groups = gt.get_pin_groups()                         # get all pin groups of the gate type
 pins = gt.get_pins_of_group("A")                     # get all pins belonging to group "A" as well as their indices
+group_name = gt.get_pin_group("A(0)")                # returns "A"
 ```
 
 # Boolean Functions
