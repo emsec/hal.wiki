@@ -8,7 +8,7 @@ The left, right and bottom border of the HAL GUI provide buttons with the names 
 
 # Concepts
 
-The GUI uses two key concepts to guarantee easy interaction with the netlist. Described below are the concepts of [selections](Selection) and [views](View). Both are mainly used in the [Graph View](Graph-View). Besides these abstract descriptions check the Graph View article [here](Graph-View) to see how these concepts are integrated in the workflow of the HAL GUI.
+The GUI uses three key concepts to guarantee easy interaction with the netlist. Described below are the concepts of [selections](Selection), [views](View) and [user interactions](User-Interactions). [Selections](Selection) and [views](View) are mainly used in the [Graph View](Graph-View). [User interactions](User-Interactions) are tracked internally to allow the user to revert certain actions by clicking the undo button on the upper left. Besides these abstract descriptions check the Graph View article [here](Graph-View) to see how these concepts are integrated in the workflow of the HAL GUI.
 
 ## Selections
 
@@ -19,6 +19,10 @@ See [here](Selection) for more information on selections.
 ## Views
 
 One of the key aspects of the GUI is the concept of views. A single view visualizes a subset of the [netlist's](Netlist) [gates](Gate), [nets](Net) and [modules](Module). The GUI can hold multiple views with each view showing a different subset of the netlist's components. For example, one view can show the complete netlist with all components present while another view only shows a couple of gates. It's possible to create these views, switch between them and modify them. Views are an important part of the [Graph View](Graph-View). For optimal use of views check the Graph View article [here](Graph-View).
+
+## User Interactions
+
+Most interactions with the GUI are tracked internally. This allows the user to revert these actions by clicking the undo button on the upper left. These interactions include, among other things, [grouping](https://github.com/emsec/hal/wiki/Grouping) assignments, selecting elements in the [Graph View](Graph-View) and creating new [modules](Module). The user can record user interactions with macros by selecting _Macros > Start Recording_ in the menu bar. After selecting _Macro > Stop recording_ in the menubar, the recorded macro will be saved as an `.xml` file. Macros can be played by selecting _Macros > Play Recording_ in the menu bar. In case that HAL crashes, the user interactions are dumped into a file in the HAL directory (`build/bin`). This file is useful in combination with the netlist for the developers to reproduce the crash.
 
 # Widgets
 
