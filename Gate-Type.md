@@ -1,5 +1,3 @@
-**WARNING:** This page is outdated and might not be applicable to recent versions of HAL. We will update this description as soon as possible. 
-
 A **gate type** describes the functionality of a standard cell and is always associated with a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. Special properties (`GateTypeProperty`) can be assigned to a gate type to describe its general functionality and facilitate automated analysis. A single gate type might have multiple properties depending on its purpose. Available base types are:
 
 * `combinational`: a combinational gate type.
@@ -119,6 +117,7 @@ gt.add_boolean_function("O", bf)                   # add the Boolean function na
 ```
 
 # LUT Gate Types
+**WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
 
 It lies within the nature of LUTs that their implemented function varies depending on an initialization string provided to each LUT at device configuration. Thus, gates of a `lut` gate type do not necessarily need to implement the same function.
 
@@ -138,6 +137,7 @@ gt_lut.add_pin("O", hal_py.PinDirection.output, hal_py.PinType.lut)
 ```
 
 # Sequential Gate Type
+**WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
 
 Sequential gates can, for example, be flip-flops (`ff`) or latches (`latch`) with the difference being that a flip-flop adheres to a clock signal while a latch can merely be enabled and disabled. Some FPGA netlists also contain an initialization value for the respective flip-flop or latch. Similar to LUTs, the location of this value needs to be specified for each gate type such that HAL can extract it from the data stored alongside the gate. Since this initial value comprises only a single bit, it suffices to use the functions `set_config_data_category` and `set_config_data_identifier` and no bit-order needs to be specified.
 
