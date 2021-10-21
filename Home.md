@@ -5,7 +5,7 @@
   * [Core](Core) - The part of HAL that provides its underlying functionality.
     * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
-    * [Gate Type](Gate-Type) - (outdated) Specifies details of the underlying type of a gate.
+    * [Gate Type](Gate-Type) - Specifies details of the underlying type of a gate.
     * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
     * [Data Container](Data-Container) - A general structure to hold arbitrary data.
     * [Gate](Gate) - Represents the functional or sequential building blocks of a netlist.
