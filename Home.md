@@ -47,4 +47,5 @@
     * [Gate Library](Creating-a-Gate-Library) - Create a gate library file that can be read by HAL.
 
 * Contributing
+  * [Reporting Bugs](Reporting-Bugs)
   * [GUI Coding Guidelines](GUI-Coding-Guidelines) (WIP)
