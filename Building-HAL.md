@@ -11,7 +11,7 @@ If you want to build HAL on Ubuntu 20.04, run the following commands:
 5. `make` to compile HAL
 6. `make install` (optionally) to install HAL
 
-We do currently not support building on any other Linux distribution.
+Specifying options for `cmake` is optional and only required to build tests, documentation, or specific plugins that are disabled by default (see below). We do currently not support building on any other Linux distribution.
 
 # macOS
 
