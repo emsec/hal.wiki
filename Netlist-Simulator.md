@@ -48,7 +48,7 @@ In some cases, sequential gates may come with an initial value that is assigned 
 
 ```python
 sim.load_initial_values_from_netlist()                        # load initial values into sequential gates if available
-sim.load_initial_values(netlist_simulator.SignalValue.ZERO)   # load logical 0 into all FFs before running simulation
+sim.load_initial_values(hal_py.BooleanFunction.Value.ZERO)   # load logical 0 into all FFs before running simulation
 ```
 
 # Running the Simulation
@@ -56,10 +56,10 @@ sim.load_initial_values(netlist_simulator.SignalValue.ZERO)   # load logical 0 i
 To finally run the simulation, logical values should be assigned to all of the input nets of the simulated subgraph. The function `set_input` provides exactly this functionality and takes a net as well as a value as input. It may also be used during simulation to change input values between simulation cycles. The simulation itself is started using `simulate` and proceeds for the specified number of picoseconds. An example is given below.
 
 ```python
-sim.set_input(in1, netlist_simulator.SignalValue.ONE)    # assign a logical 1 to input net in1
-sim.set_input(in2, netlist_simulator.SignalValue.ZERO)   # assign a logical 0 to input net in2
+sim.set_input(in1, hal_py.BooleanFunction.Value.ONE)    # assign a logical 1 to input net in1
+sim.set_input(in2, hal_py.BooleanFunction.Value.ZERO)   # assign a logical 0 to input net in2
 sim.simulate(3000)                                       # simulate for 3000 ps
-sim.set_input(in1, netlist_simulator.SignalValue.ZERO)   # change the value of in1 to a logical 0
+sim.set_input(in1, hal_py.BooleanFunction.Value.ZERO)   # change the value of in1 to a logical 0
 sim.simulate(2000)                                       # simulate for another 2000 ps
 ```
 
@@ -105,23 +105,23 @@ output_3 = netlist.get_net_by_id(8)
 
 sim.add_clock_period(clock, 10000)
 
-sim.set_input(Clock_enable_B, netlist_simulator.SignalValue.ONE)
-sim.set_input(reset, netlist_simulator.SignalValue.ZERO)
+sim.set_input(Clock_enable_B, hal_py.BooleanFunction.Value.ONE)
+sim.set_input(reset, hal_py.BooleanFunction.Value.ZERO)
 sim.simulate(40 * 1000)
 
-sim.set_input(Clock_enable_B, netlist_simulator.SignalValue.ZERO)
+sim.set_input(Clock_enable_B, hal_py.BooleanFunction.Value.ZERO)
 sim.simulate(110 * 1000)
 
-sim.set_input(reset, netlist_simulator.SignalValue.ONE)
+sim.set_input(reset, hal_py.BooleanFunction.Value.ONE)
 sim.simulate(20 * 1000)
 
-sim.set_input(reset, netlist_simulator.SignalValue.ZERO)
+sim.set_input(reset, hal_py.BooleanFunction.Value.ZERO)
 sim.simulate(70 * 1000)
 
-sim.set_input(Clock_enable_B, netlist_simulator.SignalValue.ONE)
+sim.set_input(Clock_enable_B, hal_py.BooleanFunction.Value.ONE)
 sim.simulate(23 * 1000)
 
-sim.set_input(reset, netlist_simulator.SignalValue.ONE)
+sim.set_input(reset, hal_py.BooleanFunction.Value.ONE)
 sim.simulate(20 * 1000)
 
 sim.simulate(20 * 1000)
