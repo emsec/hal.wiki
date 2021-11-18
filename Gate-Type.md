@@ -141,22 +141,21 @@ Below we reflect on the most common gate types and go into more details on the c
 ## LUT Gate Types
 **WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
 
-It lies within the nature of LUTs that their implemented function varies depending on an initialization string provided to each LUT at device configuration. Thus, gates of a `lut` gate type do not necessarily need to implement the same function.
+It is within the nature of LUTs that their implemented functionality varies depending on the configuration string provided to each LUT during boot up. Thus, LUT gates do not all implement the same function.
 
-In addition to the functions described above, these special gate types need to implement some logic to deal with initialization strings that are read from the netlist file during parsing. At least for Xilinx devices, the initialization of a LUT usually ends up in the generics of the respective gate instance. Thus, we expect such data to be stored within the [data container](Data-Container) functionality inherited by each gate. The functions `set_config_data_category` and `set_config_data_identifier` may then be used to set up the search path within the data container. HAL will then look for the data entry specified by the tuple `(config_data_category, config_data_identifier)` to load the bitstream from the respective value. Using 'set_lut_init_ascending' HAL can be told to interpret the initialization string in ascending or descending order. Corresponding `get` functions are provided as well and are used internally by HAL. For the Xilinx UNISIM gate library, the respective configuration looks as follows:
+Hence, LUT gate types need to implement some logic to deal with configuration strings that are read from the netlist file during parsing. For most devices devices, the initialization of a LUT usually ends up in the generics of the respective gate instance. Thus, we expect such data to be stored within the [data container](Data-Container) functionality inherited by each gate. While the exact location of these information is stored within an `InitComponent`, the order in which the configuration string is supposed to be interpreted its determined by a `LUTComponent`.
 
-```python
-gt = gl.create_gate_type("lut_type", set([hal_py.GateTypeProperty.combinational, hal_py.GateTypeProperty.lut]))   # create an empty LUT gate type
-gt.set_config_data_category("generic")   # set data category to "generic"
-gt.set_config_data_identifier("INIT")    # set data identifier to "INIT"
-gt.set_lut_init_ascending(True)          # set ascending order
-```
-
-To tell an output pin to generate its Boolean function from the initialization string during netlist parsing, simply assign it the pin type `lut`.
+While the function `InitComponent.get_init_category` returns the data category, `InitComponent.get_init_identifier` returns a list of data identifiers. For LUTs, this list comprises only a single entry. Hence, these information are used to set up the search path that points onto each gate's configuration string within its data container. The order in which the configuration string is supposed to be read can be retrieved using 'LUComponent.is_init_ascending'. For the Xilinx UNISIM gate library, the respective configuration looks as follows:
 
 ```python
-gt_lut.add_pin("O", hal_py.PinDirection.output, hal_py.PinType.lut)
+lut_comp = lut_gt.get_component(lambda c: hal_py.LUTComponent.is_class_of(c))
+init_comp = lut_gt.get_component(lambda c: hal_py.InitComponent.is_class_of(c))
+init_comp.get_init_category()     # returns "generic"
+init_comp.get_init_identifiers()  # returns ["INIT"] 
+lut_comp.is_init_ascending()      # returns True
 ```
+
+Note that only output pins of type 'lut' generate their Boolean function from the respective configuration string.
 
 ## Flip-Flop
 **WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
