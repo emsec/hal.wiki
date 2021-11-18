@@ -93,15 +93,15 @@ pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator")
 sim = pl_sim.create_simulator()
 
 sim.add_gates(netlist.get_gates())
-sim.load_initial_values()
+sim.load_initial_values(hal_py.BooleanFunction.Value.ZERO)
 
-Clock_enable_B = netlist.get_net_by_id(4)
-clock = netlist.get_net_by_id(3)
-reset = netlist.get_net_by_id(9)
-output_0 = netlist.get_net_by_id(5)
-output_1 = netlist.get_net_by_id(6)
-output_2 = netlist.get_net_by_id(7)
-output_3 = netlist.get_net_by_id(8)
+Clock_enable_B = netlist.get_net_by_id(8)
+clock = netlist.get_net_by_id(9)
+reset = netlist.get_net_by_id(7)
+output_0 = netlist.get_net_by_id(6)
+output_1 = netlist.get_net_by_id(5)
+output_2 = netlist.get_net_by_id(4)
+output_3 = netlist.get_net_by_id(3)
 
 sim.add_clock_period(clock, 10000)
 
