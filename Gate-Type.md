@@ -129,11 +129,11 @@ A gate type may comprise none, one, or multiple nested components that extend th
 
 All components of a gate type can be retrieved using `get_components`. This function also takes an optional filter allowing the user to narrow down the resulting list of components. An empty list is returned ion the filter does not match any components. If just a single component is desired, `get_component`. may be used in combination with a respective filter. If the filter specified for the latter function matches none or multiple components, `None` will be returned. Additionally, `is_class_of` can be used to determine whether a given component is of a desired type. Finally, `has_component_of_type` returns true only if the gate type has a component of the specified type.
 
-```
+```python
 all_components = gt.get_components()   # get all components of the gate type
 lut_components = gt.get_components(lambda c: hal_py.LUTComponent.is_class_of(c))   # get all components of type `lut` (commonly only a single one)
-lut_component = get_component(lambda c: hal_py.LUTComponent.is_class_of(c))   # get a component of type `lut`
-has_component_of_type(hal_py.GateTypeComponent.ComponentType.lut)   # True for LUT gate types
+lut_component = get_component(lambda c: hal_py.LUTComponent.is_class_of(c))        # get a component of type `lut`
+has_component_of_type(hal_py.GateTypeComponent.ComponentType.lut)                  # True for LUT gate types
 ```
 
 Below we reflect on the most common gate types and go into more details on the components they make use of.
