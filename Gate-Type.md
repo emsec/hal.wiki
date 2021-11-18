@@ -116,7 +116,29 @@ bf = hal_py.BooleanFunction.from_string("A & B")   # create a new Boolean functi
 gt.add_boolean_function("O", bf)                   # add the Boolean function named after the output pin
 ```
 
-# LUT Gate Types
+# Gate Type Components
+A gate type may comprise none, one, or multiple nested components that extend the gate type's functionality. Currently, HAL provides components of the following types (`ComponentType`):
+
+* `lut`: Holds information on whether the LUT's configuration string is read in ascending or descending order. Must be used in combination with an `init` component.
+* `ff`: Provides Boolean functions for the clock, next state, and asynchronous set and reset. Must be used in combination with a `state` component and may be extended using an `init` component.
+* `latch`: Provides Boolean functions for the enable, data in, and asynchronous set and reset. Must be used in combination with a `state` component.
+* `ram`: Holds the size of a RAM in bits. Must be used in combination with one or multiple `ram_port` components and may be extended using an `init` component.
+* `init`: Stores the data category and a list of identifiers at which initialization data for a gate of the respective gate type is located.
+* `state`: Keeps identifiers for the internal state and negated internal state of sequential gates.
+* `ram_port`: Provides information on a single port of a RAM, such as Boolean functions for clock and enable, identifiers for address and data pin groups, and a flag to determine whether port provides read or write access.
+
+All components of a gate type can be retrieved using `get_components`. This function also takes an optional filter allowing the user to narrow down the resulting list of components. An empty list is returned ion the filter does not match any components. If just a single component is desired, `get_component`. may be used in combination with a respective filter. If the filter specified for the latter function matches none or multiple components, `None` will be returned. Additionally, `is_class_of` can be used to determine whether a given component is of a desired type. Finally, `has_component_of_type` returns true only if the gate type has a component of the specified type.
+
+```
+all_components = gt.get_components()   # get all components of the gate type
+lut_components = gt.get_components(lambda c: hal_py.LUTComponent.is_class_of(c))   # get all components of type `lut` (commonly only a single one)
+lut_component = get_component(lambda c: hal_py.LUTComponent.is_class_of(c))   # get a component of type `lut`
+has_component_of_type(hal_py.GateTypeComponent.ComponentType.lut)   # True for LUT gate types
+```
+
+Below we reflect on the most common gate types and go into more details on the components they make use of.
+
+## LUT Gate Types
 **WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
 
 It lies within the nature of LUTs that their implemented function varies depending on an initialization string provided to each LUT at device configuration. Thus, gates of a `lut` gate type do not necessarily need to implement the same function.
@@ -136,7 +158,7 @@ To tell an output pin to generate its Boolean function from the initialization s
 gt_lut.add_pin("O", hal_py.PinDirection.output, hal_py.PinType.lut)
 ```
 
-# Sequential Gate Type
+## Sequential Gate Type
 **WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
 
 Sequential gates can, for example, be flip-flops (`ff`) or latches (`latch`) with the difference being that a flip-flop adheres to a clock signal while a latch can merely be enabled and disabled. Some FPGA netlists also contain an initialization value for the respective flip-flop or latch. Similar to LUTs, the location of this value needs to be specified for each gate type such that HAL can extract it from the data stored alongside the gate. Since this initial value comprises only a single bit, it suffices to use the functions `set_config_data_category` and `set_config_data_identifier` and no bit-order needs to be specified.
