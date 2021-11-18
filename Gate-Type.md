@@ -157,7 +157,7 @@ lut_comp.is_init_ascending()      # returns True
 
 Note that only output pins of type 'lut' generate their Boolean function from the respective configuration string.
 
-## Flip-Flop
+## Flip-Flop Gate Types
 **WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
 Whenever `clock` evaluates to true, the result of the Boolean function called `next_state` is forwarded to the previously specified output pins. This also allows for a clock enable signal to be taken into consideration within the `clock` function as shown below. Furthermore, input pins carrying a clock signal such as `"C"` need to be declared clock pins by assigning pin type `clock` to them, i.e., in order to facilitate netlist simulation.
 
@@ -170,7 +170,7 @@ gt.add_boolean_function("clock", hal_py.BooleanFunction.from_string("C & CE")   
 gt.add_boolean_function("next_state", hal_py.BooleanFunction.from_string("I1 + I2")   # compute next state
 ```   
 
-## Latch
+## Latch Gate Types
 **WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
 Latches are not controlled by a clock and simply emit their state whenever they are enabled. Hence, as soon as `enable` evaluates to true, the result of the `data` function is passed to the previously specified output pins.
 
