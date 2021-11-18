@@ -95,7 +95,7 @@ sim = pl_sim.create_simulator()
 sim.add_gates(netlist.get_gates())
 sim.load_initial_values(hal_py.BooleanFunction.Value.ZERO)
 
-Clock_enable_B = netlist.get_net_by_id(8)
+clock_enable_B = netlist.get_net_by_id(8)
 clock = netlist.get_net_by_id(9)
 reset = netlist.get_net_by_id(7)
 output_0 = netlist.get_net_by_id(6)
@@ -105,11 +105,11 @@ output_3 = netlist.get_net_by_id(3)
 
 sim.add_clock_period(clock, 10000)
 
-sim.set_input(Clock_enable_B, hal_py.BooleanFunction.Value.ONE)
+sim.set_input(clock_enable_B, hal_py.BooleanFunction.Value.ONE)
 sim.set_input(reset, hal_py.BooleanFunction.Value.ZERO)
 sim.simulate(40 * 1000)
 
-sim.set_input(Clock_enable_B, hal_py.BooleanFunction.Value.ZERO)
+sim.set_input(clock_enable_B, hal_py.BooleanFunction.Value.ZERO)
 sim.simulate(110 * 1000)
 
 sim.set_input(reset, hal_py.BooleanFunction.Value.ONE)
@@ -118,7 +118,7 @@ sim.simulate(20 * 1000)
 sim.set_input(reset, hal_py.BooleanFunction.Value.ZERO)
 sim.simulate(70 * 1000)
 
-sim.set_input(Clock_enable_B, hal_py.BooleanFunction.Value.ONE)
+sim.set_input(clock_enable_B, hal_py.BooleanFunction.Value.ONE)
 sim.simulate(23 * 1000)
 
 sim.set_input(reset, hal_py.BooleanFunction.Value.ONE)
