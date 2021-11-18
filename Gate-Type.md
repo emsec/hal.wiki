@@ -158,7 +158,7 @@ Note that only output pins of type 'lut' generate their Boolean function from th
 ## Flip-Flop Gate Types
 Flip-flops are clocked sequential gates that keep an internal state based on the input values being applied on a (commonly) positive clock edge. Their outputs are generated based on their current internal state. In HAL, the internal state is computed based on a `next_state` function. While synchronous set and reset can be realized using this `next_state` function, two designated functions are used for asynchronous set (`async_set`) and reset (`async_set`). Clock enable and inverted clocks may be realized using the `clock` function. Whenever `clock` evaluates to True, the internal state is set to the result of the `next_state` function. Furthermore, input pins carrying a clock signal must be declared clock pins by assigning pin type `clock`. This in required in order to facilitate netlist simulation.
 
-The described functionality is implemented within the `FFComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `FFComponent.get_clock_function`, `FFComponent.get_next_state_function`, `FFComponent.get_async_set_function`, and `FFComponent.get_async_set_function`. Additionally, the behavior that the FF exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `FFComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. The following behaviors are allowed:
+The described functionality is implemented within the `FFComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `FFComponent.get_clock_function`, `FFComponent.get_next_state_function`, `FFComponent.get_async_set_function`, and `FFComponent.get_async_set_function`. Additionally, the behavior that the flip-flop exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `FFComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. The following behaviors are allowed:
 
 * `L`: the state is set to 0.
 * `H`: the state is set to 1.
@@ -166,16 +166,16 @@ The described functionality is implemented within the `FFComponent` that holds a
 * `T`: the state is toggled, i.e., a 0 becomes a 1 and a 1 becomes a 0.
 * `X`: the state is undefined.
 
-An additional `StateComponent` holds identifiers for both the internal state as well as the negated internal state. These identifiers may be used within any of the Boolean functions describing clock, next state, or asynchronous set and reset to reference the current internal state. Hence, `StateComponent.get_state_identifier` and `StateComponent.get_neg_state_identifier` provide access to these identifiers.
+An additional `StateComponent` holds identifiers for both the internal state as well as the negated internal state. These identifiers may be used within any of the Boolean functions describing output, clock, next state, or asynchronous set and reset to reference the current internal state. Hence, `StateComponent.get_state_identifier` and `StateComponent.get_neg_state_identifier` provide access to these identifiers.
 
 ```python
 ff_comp = ff_gt.get_component(lambda c: hal_py.FFComponent.is_class_of(c))
 state_comp = ff_gt.get_component(lambda c: hal_py.StateComponent.is_class_of(c))
 ff_comp.get_clock_function()              # returns the clock function
-ff_comp.get_nexst_state_function()        # returns the next_state function
+ff_comp.get_next_state_function()         # returns the next_state function
 ff_comp.get_async_set_function()          # returns the asynchronous set function
 ff_comp.get_async_reset_function()        # returns the asynchronous reset function
-ff_comp.get_async_set_reset_behaviorU()   # returns a tuple describing the behavior when both asynchronous set and reset are active
+ff_comp.get_async_set_reset_behavior()    # returns a tuple describing the behavior when both asynchronous set and reset are active
 state_comp.get_state_identifier()         # returns the identifier for the internal state
 state_comp.get_neg_state_identifier()     # returns the identifier for the negated internal state
 ```
@@ -189,13 +189,20 @@ init_comp.get_init_identifiers()  # returns ["INIT"]
 ```
 
 ## Latch Gate Types
-**WARNING:** This section is outdated and is not applicable to recent versions of HAL. We will update this description as soon as possible. 
-Latches are not controlled by a clock and simply emit their state whenever they are enabled. Hence, as soon as `enable` evaluates to true, the result of the `data` function is passed to the previously specified output pins.
+Latches are not controlled by a clock and simply emit their state whenever they are enabled. Hence, as soon as their `enable` function evaluates to `True`, the output of the `data_in` function is written to the internal state. Similar to flip-flops, latches additionally come with asynchronous set and reset functionality provided by the `async_set` and `async_reset` functions.
+
+The described functionality is implemented within the `LatchComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `LatchComponent.get_enable_function`, `LatchComponent.get_data_in_function`, `LatchComponent.get_async_set_function`, and `LatchComponent.get_async_set_function`. Additionally, the behavior that the latch exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `LatchComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. Allowed values are equal to the flip-flop case.
+
+An additional `StateComponent` holds identifiers for both the internal state as well as the negated internal state. These identifiers may be used within any of the Boolean functions describing output, enable, data in, or asynchronous set and reset to reference the current internal state. Hence, `StateComponent.get_state_identifier` and `StateComponent.get_neg_state_identifier` provide access to these identifiers.
 
 ```python
-gt.add_pin("I1", hal_py.PinDirection.input)
-gt.add_pin("I2", hal_py.PinDirection.input)
-gt.add_pin("EN", hal_py.PinDirection.input, hal_py.PinType.enable)              # enable pin
-gt.add_boolean_function("enable", hal_py.BooleanFunction.from_string("EN")      # enable function
-gt.add_boolean_function("data", hal_py.BooleanFunction.from_string("I1 + I2")   # compute next state
+latch_comp = latch_gt.get_component(lambda c: hal_py.LatchComponent.is_class_of(c))
+state_comp = latch_gt.get_component(lambda c: hal_py.StateComponent.is_class_of(c))
+latch_comp.get_enable_function()             # returns the enable function
+latch_comp.get_data_in_function()            # returns the data_in function
+latch_comp.get_async_set_function()          # returns the asynchronous set function
+latch_comp.get_async_reset_function()        # returns the asynchronous reset function
+latch_comp.get_async_set_reset_behavior()    # returns a tuple describing the behavior when both asynchronous set and reset are active
+state_comp.get_state_identifier()            # returns the identifier for the internal state
+state_comp.get_neg_state_identifier()        # returns the identifier for the negated internal state
 ```
