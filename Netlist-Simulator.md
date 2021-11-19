@@ -22,7 +22,7 @@ Now the user must specify the subset of the netlist he wants to simulate. For th
 
 ```python
 gate_list = [g1, g2, g3, g4]   # collect gates to simulate in a list
-sim.add_gates(sim_list)        # add the gates to the simulation instance
+sim.add_gates(gate_list)        # add the gates to the simulation instance
 ```
 
 As stated before, the simulator will automatically detect all inputs and outputs to the simulated subgraph. Using `get_input_nets` and `get_output_nets`, the user can retrieve those nets and may use them later on to, e.g., set input values during simulation.
