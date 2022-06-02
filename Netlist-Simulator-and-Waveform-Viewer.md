@@ -1,4 +1,4 @@
-<div style="border: 1px solid black; border-radius: 8px; font-size: 14px; background-color: #ddf4ff; border-color: #0969da;">
+<div style="background-color: #ddf4ff;">
 <p><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch v4.0.0</strong></p>
 </div>
 
