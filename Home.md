@@ -33,7 +33,7 @@
 * Advanced Functionalities
   * [Provided Plugins](Provided-Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
     * [Gate Library Files](Gate-Library-Files) - The gate libraries supported by HAL by default.
-    * [Netlist Simulator](Netlist-Simulator) - A simulator that is capable of simulating selected parts of the netlist.
+    * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulator that is capable of simulating selected parts of the netlist.
     * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
     * [Dataflow Analysis](Dataflow-Analysis) (TODO) - A tool used to automatically analyze the flow of data through the netlist.
     * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
