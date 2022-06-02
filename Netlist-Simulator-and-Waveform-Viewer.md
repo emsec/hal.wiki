@@ -1,4 +1,4 @@
-<div class="extended-markdown tip border rounded-1 mb-4 p-3 color-border-accent-emphasis color-bg-accent f5">
+<div style="border: 1px solid black; border-radius: 8px; font-size: 14px; background-color: #ddf4ff; border-color: #0969da;">
 <p><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch v4.0.0</strong></p>
 </div>
 
