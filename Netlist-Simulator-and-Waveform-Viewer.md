@@ -1,5 +1,7 @@
-<div style="background-color: #ddf4ff;">
+<div id="outer" name="outer" style="background-color: #ddf4ff;">
+<div id="inner" name="inner" style="background-color: #fff400;">
 <p><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch v4.0.0</strong></p>
+</div>
 </div>
 
 The **netlist simulator** enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion. It operates on a user-defined set of [gates](Gate) and allows for all kinds of customization. The netlist simulator is not build automatically and needs to be enabled before starting the build process using the `-DPL_NETLIST_SIMULATOR=1` flag when calling `cmake`.
