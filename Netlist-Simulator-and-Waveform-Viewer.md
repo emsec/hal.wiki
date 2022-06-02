@@ -1,5 +1,5 @@
-<div id="outer" name="outer" style="background-color: #ddf4ff;">
-<div id="inner" name="inner" style="background-color: #fff400;">
+<div id="outer" name="outer" class="outer" style="background-color: #ddf4ff;">
+<div id="inner" name="inner" class="inner" style="background-color: #fff400;">
 <p><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch v4.0.0</strong></p>
 </div>
 </div>
