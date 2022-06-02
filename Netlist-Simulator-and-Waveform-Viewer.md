@@ -1,9 +1,9 @@
-<div id="outer" name="outer" class="outer" style="background-color: #ddf4ff;">
-<div id="inner" style="background-color: #fff0e0;">Attention:&nbsp;</div>
-<p class="parag"><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch v4.0.0</strong></p>
+<div id="outer">
+<div id="inner">Attention:&nbsp;</div>
+<p class="parag"><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch [v4.0.0](https://github.com/emsec/hal/tree/v4.0.0)</strong></p>
 </div>
 
-The **netlist simulator** enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion. It operates on a user-defined set of [gates](Gate) and allows for all kinds of customization. The netlist simulator is not build automatically and needs to be enabled before starting the build process using the `-DPL_NETLIST_SIMULATOR=1` flag when calling `cmake`.
+The **simulator** framework enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion and analyze the results in a graphical viewer. The framework comprises a controller which provides the basic API, integrated external simulation packages and a viewer which interacts with the graphical netlist. It operates on a user-defined set of [gates](Gate) and allows for all kinds of customization. The netlist simulator is not build automatically and needs to be enabled before starting the build process using the `-DPL_NETLIST_SIMULATOR=1` flag when calling `cmake`.
 
 # Loading the Plugin
 
