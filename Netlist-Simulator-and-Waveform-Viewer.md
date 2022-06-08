@@ -3,7 +3,19 @@
 <p class="parag"><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch [v4.0.0](https://github.com/emsec/hal/tree/v4.0.0)</strong></p>
 </div>
 
-The **simulator** framework enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion and analyze the results in a graphical viewer. The framework comprises a controller which provides the basic API, integrated external simulation packages and a viewer which interacts with the graphical netlist. It operates on a user-defined set of [gates](Gate) and allows for all kinds of customization. The netlist simulator is not build automatically and needs to be enabled before starting the build process using the `-DPL_NETLIST_SIMULATOR=1` flag when calling `cmake`.
+The **simulator** framework enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion and analyze the results in a graphical viewer. The simulator framework is made out of several plugins, like controller plugin to provide common functionality and API, Verilator simulator plugin and waveform viewer plugin. These plugins are not build automatically. It is recommended to force the build of all available plugins by issuing the flag `-DBUILD_ALL_PLUGINS=1` flag when calling `cmake`.
+
+# Understanding the simulation procedure
+The simulation can be controlled from waveform viewer GUI or via Python script or Python command line. In both cases the following steps are necessary
+* Instantiate a simulation controller
+* Select parts of the current netlist or entire netlist to be simulated
+* Prepare simulation by doing the following steps (in any order)
+  - Select the clock(s) driving the simulation or waive the use off clocks.
+  - Select the simulation engine and (optional) provide parameter for this engine.
+  - Load or create data for the inputs of the selected partial netlisst.
+* Run the simulation
+* Load, view, and analyze the simulated waveforms.
+
 
 # Loading the Plugin
 
