@@ -5,33 +5,36 @@
 
 The **simulator** framework enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion and analyze the results in a graphical viewer. The simulator framework is made out of several plugins, like controller plugin to provide common functionality and API, Verilator simulator plugin and waveform viewer plugin. These plugins are not build automatically. It is recommended to force the build of all available plugins by issuing the flag `-DBUILD_ALL_PLUGINS=1` flag when calling `cmake`.
 
-# Understanding the simulation procedure
+# The simulation procedure (Overview)
 The simulation can be controlled from waveform viewer GUI or via Python script or Python command line. In all cases the following steps are necessary
 * Instantiate a simulation controller
-* Select parts of the current netlist or entire netlist to be simulated
-* Prepare simulation by doing the following steps (in any order)
-  - Select the clock(s) driving the simulation or waive the use off clocks.
-  - Select the simulation engine and (optional) provide parameter for this engine.
+* Select parts of the current netlist to be simulated
+* Prepare simulation
+  - Select the clock(s) driving the simulation
+  - Select the simulation engine
   - Load or create data for the inputs of the selected partial netlisst.
 * Run the simulation
-* Load, view, and analyze the simulated waveforms.
+* Analyze the results
 
-## Instantiate a simulation controller
+# Instantiate a simulation controller
+**Python**
 ```python
 from hal_plugins import netlist_simulator_controller
 
 pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator_controller")
 ```
+**GUI**
+Create a new controller by (left-)click on '+' button, the leftmost button in waveform viewer button toolbar.
+ 
+# Select parts of the current netlist to be simulated
 
-## Select parts of the current netlist or entire netlist to be simulated
-## Prepare simulation by doing the following steps (in any order)
-### Select the clock(s) driving the simulation or waive the use off clocks.
-### Select the simulation engine and (optional) provide parameter for this engine.
-### Load or create data for the inputs of the selected partial netlisst.
-## Run the simulation
-## Load, view, and analyze the simulated waveforms.
-
-# Loading the Plugin
+# Prepare simulation
+The sequence of the following steps is not important, they can be done in any order. However, GUI will only allow to do the actual simulation if all steps below have been completed.
+## Select the clock(s) driving the simulation
+## Select the simulation engine
+## Load or create data for the inputs of the selected partial netlisst.
+# Run the simulation
+# Analyze the results
 
 Similar to all other plugins, the netlist simulator can be loaded using the following Python snippet:
 
