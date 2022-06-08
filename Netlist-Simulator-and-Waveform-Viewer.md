@@ -17,13 +17,13 @@ The simulation can be controlled from waveform viewer GUI or via Python script o
 * Analyze the results
 
 # Instantiate a simulation controller
-**Python**
+**Python:**
 ```python
 from hal_plugins import netlist_simulator_controller
 
 pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator_controller")
 ```
-**GUI**
+**GUI:**
 Create a new controller by (left-)click on '+' button, the leftmost button in waveform viewer button toolbar.
  
 # Select parts of the current netlist to be simulated
@@ -32,6 +32,16 @@ Create a new controller by (left-)click on '+' button, the leftmost button in wa
 The sequence of the following steps is not important, they can be done in any order. However, GUI will only allow to do the actual simulation if all steps below have been completed.
 ## Select the clock(s) driving the simulation
 ## Select the simulation engine
+While the menu offers three different engines the user should always select the external Verilator engine for most accurate simulation. The build-in HAL-simulator has known issues and is kept only for testing and comparison with simulation results from early HAL days. The dummy engine is for debugging purpose only.
+**Python:**
+```python
+from hal_plugins import netlist_simulator_controller
+
+pl_sim = hal_py.plugin_manager.get_plugin_instance("netlist_simulator_controller")
+```
+**GUI:**
+
+
 ## Load or create data for the inputs of the selected partial netlisst.
 # Run the simulation
 # Analyze the results
