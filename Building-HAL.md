@@ -1,4 +1,4 @@
-If you plan to use HAL for your own research, we strongly recommend building it yourself instead of using our [ppa](https://launchpad.net/~sebastian-wallat/+archive/ubuntu/hal). HAL officially supports (and is tested for) Ubuntu 20.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS.
+HAL officially supports (and is tested for) Ubuntu 20.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS.
 
 # Ubuntu 20.04
 
