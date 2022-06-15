@@ -20,11 +20,7 @@ The reverse engineer may also create new Boolean functions by constructing them 
 func = hal_py.BooleanFunction.from_string("(A & B) + C").  # constructs a Boolean function object from string
 ```
 
-In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets (`"("`, `")"`) when being parsed from a string. If any of the variables used within the function contains brackets, it is required to additionally specify the variable names of the function as follows:
-
-```python
-func = hal_py.BooleanFunction.from_string("A(1) & A(2)", ["A(1)", "A(2)"])
-```
+In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets (`"("`, `")"`) when being parsed from a string.
 
 The string representation of a Boolean function is available via the `str` function. To print a Boolean function, it suffices to call `print` on the function itself.
 
@@ -33,22 +29,23 @@ func_str = str(func)   # returns the string representation of the Boolean functi
 print(func)            # prints the Boolean function
 ```
 
-In addition to the construction from a string, Boolean functions can also be composed by using their constructors and provided operators. By calling the Boolean function constructor on a string like `"A"`, a Boolean function containing only that variable is constructed. To construct a constant Boolean function, the enum `Value` may be used instead. 
+In addition to the construction from a string, Boolean functions can also be composed by using their constructors and provided operators. Oftentimes, the size of the Boolean function (in bits) must be provided as well.
 
 ```python
-func_A = hal_py.BooleanFunction("A")                                # Boolean function containing only variable A
-func_1 = hal_py.BooleanFunction(hal_py.BooleanFunction.Value.ONE)   # constant 1
+var_A = hal_py.BooleanFunction.Var("A")                                    # variable A
+const_1 = hal_py.BooleanFunction.Const(hal_py.BooleanFunction.Value.ONE)   # constant 1
+func = hal_py.BooleanFunction.And(var_1, const_1, 1)                       # Boolean function "A & 1" of size 1
 ```
 
 # Combining Boolean Functions
 Two Boolean functions can be joined using the `&`, `|`, and `^` operators and negated using the `~` operator. Most of these operations are also available in-place.
 
 ```python
-func_A = hal_py.BooleanFunction("A")                                # Boolean function containing only variable A
-func_B = hal_py.BooleanFunction("B")                                # Boolean function containing only variable B
-func_1 = hal_py.BooleanFunction(hal_py.BooleanFunction.Value.ONE)   # constant 1
-nand_func = ~(func_A & func_B)                                      # build a NAND from A and B
-nand_func |= func_1                                                 # in-place OR
+func_A = hal_py.BooleanFunction.Var("A")                                  # Boolean function containing only variable A
+func_B = hal_py.BooleanFunction.Var("B")                                  # Boolean function containing only variable B
+func_1 = hal_py.BooleanFunction.Const(hal_py.BooleanFunction.Value.ONE)   # constant 1
+nand_func = ~(func_A & func_B)                                            # build a NAND from A and B
+nand_func |= func_1                                                       # in-place OR
 ```
 
 Additionally, two Boolean functions may also be combined by replacing a variable in one function with the other function using `substitute`. This allows to retrieve the combined Boolean function of gates that are connected in series. Combining two Boolean functions in this way may require the renaming of some variables before substitution. In the example below, `func_1` represents the function of an OR gate, while `func_2` gives the function of an AND gate. Both gates use the variables `"A"`and `"B"` as inputs, although they are not connected to the same net and may thus have different values. Therefore, when replacing `"B"` of `func_1` with `func_2`, at least `"A"` of `func_2` should be renamed.
