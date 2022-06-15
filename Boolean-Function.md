@@ -59,35 +59,3 @@ print(func_1)                                          # prints "A + (C & B)"
 ```
 
 **Note**: For more information on how to combine multiple gates and generate a Boolean Function depending on multiple gates and inputs, have a look at the [netlist utilities class](https://github.com/emsec/hal/wiki/Netlist-Utilities)
-
-
-# Optimizing Boolean Functions
-
-A Boolean function may be optimized by either converting it to *disjunctive normale form* (DNF) using `to_dnf` or applying the Quine-McCluskey algorithm using `optimize`. Furthermore, `is_dnf` can be used to verify whether a function is already in DNF.
-
-**Warning:** The runtime of `optimize` depends on the the underlying Quine–McCluskey algorithm (QMC), which may be exponential in the number of variables, so be careful with the Boolean functions you provide it with.
-
-```python
-func_dnf = func.to_dnf()
-func_opt = func.optimize()
-```
-
-# Evaluating Boolean Functions
-
-Evaluation of a Boolean function can be done using the `evaluate` function. It takes a dict from variable names to values as input and outputs the result. Values are always given using the `Value` enum. Furthermore, the functions `is_constant_one` and `is_constant_zero` can be used to determine whether a Boolean function always returns a constant output. 
-
-```python
-func = hal_py.BooleanFunction.from_string("A & B")                                                       # create Boolean function
-res = func.evaluate({"A" : hal_py.BooleanFunction.Value.ONE, "B" : hal_py.BooleanFunction.Value.ZERO})   # return hal_py.BooleanFunction.Value.ZERO
-const_one = func.is_constant_one()                                                                       # return false
-```
-
-Finally, `get_truth_table` may be used to generate the truth table outputs of a Boolean function. If provided with a list of variables, the truth table is generated using the variable order of that list for the inputs. Otherwise, the variables are ordered alphabetically. 
-
-**Warning:** The runtime of `get_truth_table` is exponential in the number of variables by nature, so be careful with the Boolean functions you provide it with.
-
-```python
-func = hal_py.BooleanFunction.from_string("(A + B) & C")   # create Boolean function
-tt_alph = func.get_truth_table()                           # get truth table outputs for input order A, B, C
-tt_cust = func.get_truth_table(["A", "C", "B"])            # get truth table outputs for input order A, C, B
-```
