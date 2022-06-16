@@ -1,7 +1,5 @@
-<div id="outer">
-<div id="inner">Attention:&nbsp;</div>
-<p class="parag"><strong>Note: netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch [v4.0.0](https://github.com/emsec/hal/tree/v4.0.0)</strong></p>
-</div>
+**Note: <strong>netlist simulator is currently experiencing a major makeover. The code has not been merged into master yet but can be obtained in branch</strong> [summer_school_2022](https://github.com/emsec/hal/tree/summer_school_2022)**
+
 
 The **simulator** framework enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion and analyze the results in a graphical viewer. The simulator framework is made out of several plugins, like controller plugin to provide common functionality and API, Verilator simulator plugin and waveform viewer plugin. These plugins are not build automatically. It is recommended to force the build of all available plugins by issuing the flag `-DBUILD_ALL_PLUGINS=1` flag when calling `cmake`.
 
