@@ -107,18 +107,47 @@ ctrl_sim.run_simulation()
 while eng.get_state() > 0 and eng.get_state() != 2:
     print ("eng state running %d" % (eng.get_state())) # Output: 1
     time.sleep(1)    
-print ("final state %d" % (eng.get_state())) # Output: 0 on success, -1 on error
+if not eng.get_state()==0:
+   # ... Error handling when simulation engine failed to complete
+if not ctrl_sim.get_results():
+   # ... Error handling when simulation results cannot be parsed
 ```
-Simulation will be startet in a separate thread. Therefore a loop is mandatory to check the engines state (1=Simulation running, 0=Ended successfully, -1=Some error).
+Simulation will be startet in a separate thread. Therefore a loop is mandatory to check the engines state (1=Simulation running, 0=Ended successfully, -1=Some error). Once the engine completed successfully the `ctrl_sim.get_results()` method must be called to parse engines output into waveform database. Waveform results are not loaded into the viewer immediately (See 'Analyze the results').
 
 **GUI:**
 ```
 Click 'run simulation' icon (green triangle)
 ```
-A status message at the bottem of the waveform viewer widget informs the user whether the simulation is still running, has ended successfully or crashed with some error.
+A status message at the bottem of the waveform viewer widget informs the user whether the simulation is still running, has ended successfully or crashed with some error. On success the controller will try to parse the results and create the waveform database. Dependend on the size of the simulated network this may take a while.
 
 # Analyze the results
+All results parsed from simulation engine are 'regular' waveforms which can be considered as a function of values 0,1,X,Z over simulated time. Typical steps in analysis are to form groups out of signals representing a single bit, to combine waveform by logical operations, or to extract a set of 'trigger' timestamps at interesting events.
 
+While the commands and options to analyze waveform results from simulation are different in Python and GUI the user can combine the most convenient tools from both 'worlds'. Whenever a waveform gets loaded or assigned to a group its graphical representation gets visible in the waveform viewer and the user can interact with it through GUI. When the user wants to work with elements produced by GUI commands he can access them through netlist controller using the command `pl_sim.get_controller_by_id(<id>)`.
+
+## Python commands for waveform analysis
+**Python:**
+Get a waveform object and load waveform to viewer:
+```python
+waveform = sim_ctrl.get_waveform_by_net(net)
+```
+
+Get value at time _t_ as integer value. The undecided state 'X' will be represented by -1.
+```python
+value = waveform.get_value_at(t)
+```
+
+It is possible to retrieve all events from a waveform using the `waveform.get_events(t0)` method. However, a single call must not consume all of the computers memory by generating an extremly big list. Therefore list size is limited and for waveforms with a very high number of transitions multiple calls must be issued according to the following scheme:
+```python
+waveform = s.get_waveform_by_net(n)
+t0 = 0         # start time for requested event data buffer (list of tuples)
+while (evts := waveform.get_events(t0)):   # as long as there are events …
+    t0 = evts[-1][0] + 1                   # next start time := maxtime + 1
+    for tuple in evts:                     # dump events in console
+        print ("%8d %4d" % (tuple))
+```
+
+## GUI interactions for waveform analysis
 
 # Restore Results from previous Simulation
 When a HAL project is saved to disk and gets reopened the simulation results are restored as well. Note that the core waveform data is implemented as database so
