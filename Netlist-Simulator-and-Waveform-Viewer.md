@@ -287,5 +287,5 @@ sim_ctrl.generate_vcd("counter.vcd", 0, 300000)
 
 The generated vcd can be viewed using gtkwave.
 
-![Waveform of a simple counter](https://github.com/emsec/hal/blob/master/wiki_images/simulator/counter_gtkwave.png)
+![Waveform of a simple counter](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/counter_gtkwave.png)
 
