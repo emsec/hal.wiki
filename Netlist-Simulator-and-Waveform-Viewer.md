@@ -122,7 +122,7 @@ if not ctrl_sim.get_results():
 Simulation will be startet in a separate thread. Therefore a loop is mandatory to check the engines state (1=Simulation running, 0=Ended successfully, -1=Some error). Once the engine completed successfully the `ctrl_sim.get_results()` method must be called to parse engines output into waveform database. Waveform results are not loaded into the viewer immediately (See 'Analyze the results').
 
 **GUI:**
-![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/run.png
+![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/run.png)
 ```
 'run simulation' button
 ```
@@ -169,7 +169,7 @@ sim_ctrl.rename_waveform(waveform,<new name>)
 Waveforms to be analyzed must be loaded into viewer first.
 
 **GUI:**
-![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/add_waveform_net.png
+![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/add_waveform_net.png)
 ```
 'load waveform' button -> select waveforms or ...
  - all waveform data
