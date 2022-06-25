@@ -28,7 +28,7 @@ When creating a new controller instance a log message will be written on console
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/plus.png)
 ```
-[add controller] button
+[Add controller] from toolbar
 ```
  
 # Select parts of the current netlist to be simulated
@@ -41,7 +41,7 @@ The list of gates defining the partial netlist for simulation can be prepared us
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/preferences.png)
 ```
-[settings] button -> 'Select gates for simulation'
+[Settings] from toolbar -> 'Select gates for simulation'
 ```
 The user has the choice to pick the gates for the partial netlist individually, to select the entire netlist, or to use a selection previously made in the graph view from the netlist.
 
@@ -64,7 +64,7 @@ ctrl_sim.set_no_clock_used()
 
 **GUI:**
 ```
-[settings] button -> 'Select clock net'
+[Settings] from toolbar -> 'Select clock net'
 ```
 Setup parameter for selected clock as above or check 'Do not use clock in simulation'.
 
@@ -78,7 +78,7 @@ eng = ctrl_sim.create_simulation_engine("verilator")
 
 **GUI:**
 ```
-[settings] button -> 'Select engine ...' -> 'verilator'
+[Settings] from toolbar -> 'Select engine ...' -> 'verilator'
 ```
 
 The Verilator engine will be started as a separate process. For special cases (number of threads, additional input, remote execution) the engine might need additional parameter.
@@ -90,22 +90,30 @@ eng.set_engine_property("num_of_threads", "8")
 
 **GUI:**
 ```
-[settings] button -> 'Settings ...' -> 'Engine properties'-Tab
+[Settings] from toolbar -> 'Settings ...' -> 'Engine properties'-Tab
 ```
 
 
 The output and error messages the engine generates while performing the simulation will be dumped into console. GUI users can get a slightly enhanced view of the engines output.
 **GUI:**
 ```
-[settings] button -> 'Show output of engine'
+[Settings] from toolbar -> 'Show output of engine'
 ```
 
 ## Load or create data for the inputs of the selected partial netlist.
+**Python:**
+```python
+ctrl_sim.import_vcd(<filename>,<filter>)                            # import .vcd input
+ctrl_sim.import_csv(<filename>,<filter>,<timescale>)                # import .csv input
+ctrl_sim.import_saleae(<directory>,<lookupDictionary>,<timescale>)  # import .csv input
+```
+
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/folder.png)
 ```
-[open file] button -> select one of (*.vcd) (*.csv) (saleae.json)
+[Open input file] from toolbar -> select one of (*.vcd) (*.csv) (saleae.json)
 ```
+
 
 The regular way providing input data to drive the simulation is by importing a waveform data file. Supported file formats are [.VCD](https://en.wikipedia.org/wiki/Value_change_dump), [.CSV](https://en.wikipedia.org/wiki/Comma-separated_values), and [Saleae](https://support.saleae.com/faq/technical-faq/binary-export-format-logic-2). GUI user can double click on input data to open an editor and modify individual values. In python individual values can be set by 'sim_ctrl.set_input()' command but performance would be lousy since every input requires synchronization with database.
 
@@ -130,7 +138,7 @@ Simulation will be startet in a separate thread. Therefore a loop is mandatory t
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/run.png)
 ```
-[run simulation] button
+[Run simulation] from toolbar
 ```
 A status message at the bottem of the waveform viewer widget informs the user whether the simulation is still running, has ended successfully or crashed with some error. On success the controller will try to parse the results and create the waveform database. Dependend on the size of the simulated network this may take a while.
 
@@ -177,7 +185,7 @@ Waveforms to be analyzed must be loaded into viewer first.
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/add_waveform_net.png)
 ```
-[load waveform] button -> select waveforms to analyze or ...
+[Load waveform] from toolbar -> select waveforms to analyze or ...
  - [All waveform items] button
  - [Current GUI selection] button
 ```
@@ -195,9 +203,40 @@ sim_ctrl = pl_sim.restore_simulator(netlist,"<path_to_external_simulation_workdi
 
 **GUI:**
 ```
-Click 'open file' icon
+[Open input file] from toolbar
 Select file 'netlist_simulator_controller.json' in working directory of external simulation
 ```
+
+# Sample GUI session to simulate cipher network
+In hal import netlist `<hal-directory>/plugins/simulator/netlist_simulator_controller/test/netlists/toycipher/cipher_flat.vhd` into project. It is Ok to unfold the top_module.
+
+```
+[Add controller] from toolbar.
+
+[Settings] from toolbar -> 'Select gates for simulation' -> 'All gates' -> 'Ok'
+
+[Settings] from toolbar -> 'Select clock net'  -> 'Do not use clock in simulation' -> 'Ok'
+
+[Settings] from toolbar -> 'Select engine ...'  -> 'verilator'
+
+[Open input file] from toolbar -> files of type : VCD files (*.vcd) -> <hal-directory>/plugins/simulator/netlist_simulator_controller/test/netlists/toycipher/dump.vcd
+
+[Run simulation] from toolbar
+
+[Add waveform by net] from toolbar -> 'All waveform items' -> 'Ok'
+
+Might be a good time to detach waveform viewer widget and enlarge its viewport.
+
+[Toggle waveform resolution]
+
+Moving cursor by drag'n drop or double click reveals simulated value at any time
+
+[Settings] from toolbar -> Visualize net state by color
+```
+
+Nets are colored according to simulated value (0=blue, 1=red, X=grey)
+
+![Sample screenshot from cipher simulation](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/screenshot_cipher_waveform_colored_nets.png)
 
 # Running the build in hal simulator
 This part describes the hal build-in simulater which is should not be used any more. However, for the moment it is kept for testing and prove of backward compatibility. For this purpose the documentation behind this point is kept ... but will be removed eventually.
