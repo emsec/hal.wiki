@@ -28,7 +28,7 @@ When creating a new controller instance a log message will be written on console
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/plus.png)
 ```
-[Add controller] from toolbar
+[Create simulation controller] from toolbar
 ```
  
 # Select parts of the current netlist to be simulated
@@ -41,7 +41,7 @@ The list of gates defining the partial netlist for simulation can be prepared us
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/preferences.png)
 ```
-[Settings] from toolbar -> 'Select gates for simulation'
+[Simulation settings] from toolbar -> 'Select gates for simulation'
 ```
 The user has the choice to pick the gates for the partial netlist individually, to select the entire netlist, or to use a selection previously made in the graph view from the netlist.
 
@@ -64,7 +64,7 @@ ctrl_sim.set_no_clock_used()
 
 **GUI:**
 ```
-[Settings] from toolbar -> 'Select clock net'
+[Simulation settings] from toolbar -> 'Select clock net'
 ```
 Setup parameter for selected clock as above or check 'Do not use clock in simulation'.
 
@@ -78,7 +78,7 @@ eng = ctrl_sim.create_simulation_engine("verilator")
 
 **GUI:**
 ```
-[Settings] from toolbar -> 'Select engine ...' -> 'verilator'
+[Simulation settings] from toolbar -> 'Select engine ...' -> 'verilator'
 ```
 
 The Verilator engine will be started as a separate process. For special cases (number of threads, additional input, remote execution) the engine might need additional parameter.
@@ -90,14 +90,14 @@ eng.set_engine_property("num_of_threads", "8")
 
 **GUI:**
 ```
-[Settings] from toolbar -> 'Settings ...' -> 'Engine properties'-Tab
+[Simulation settings] from toolbar -> 'Settings ...' -> 'Engine properties'-Tab
 ```
 
 
 The output and error messages the engine generates while performing the simulation will be dumped into console. GUI users can get a slightly enhanced view of the engines output.
 **GUI:**
 ```
-[Settings] from toolbar -> 'Show output of engine'
+[Simulation settings] from toolbar -> 'Show output of engine'
 ```
 
 ## Load or create data for the inputs of the selected partial netlist.
@@ -211,13 +211,13 @@ Select file 'netlist_simulator_controller.json' in working directory of external
 In hal import netlist `<hal-directory>/plugins/simulator/netlist_simulator_controller/test/netlists/toycipher/cipher_flat.vhd` into project. It is Ok to unfold the top_module.
 
 ```
-[Add controller] from toolbar.
+[Create simulation controller] from toolbar.
 
-[Settings] from toolbar -> 'Select gates for simulation' -> 'All gates' -> 'Ok'
+[Simulation settings] from toolbar -> 'Select gates for simulation' -> 'All gates' -> 'Ok'
 
-[Settings] from toolbar -> 'Select clock net'  -> 'Do not use clock in simulation' -> 'Ok'
+[Simulation settings] from toolbar -> 'Select clock net'  -> 'Do not use clock in simulation' -> 'Ok'
 
-[Settings] from toolbar -> 'Select engine ...'  -> 'verilator'
+[Simulation settings] from toolbar -> 'Select engine ...'  -> 'verilator'
 
 [Open input file] from toolbar -> files of type : VCD files (*.vcd) -> <hal-directory>/plugins/simulator/netlist_simulator_controller/test/netlists/toycipher/dump.vcd
 
@@ -231,7 +231,7 @@ Might be a good time to detach waveform viewer widget and enlarge its viewport.
 
 Moving cursor by drag'n drop or double click reveals simulated value at any time
 
-[Settings] from toolbar -> Visualize net state by color
+[Simulation settings] from toolbar -> Visualize net state by color
 ```
 
 Nets are colored according to simulated value (0=blue, 1=red, X=grey)
