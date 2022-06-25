@@ -28,7 +28,7 @@ When creating a new controller instance a log message will be written on console
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/plus.png)
 ```
-'add controller' button
+[add controller] button
 ```
  
 # Select parts of the current netlist to be simulated
@@ -41,7 +41,7 @@ The list of gates defining the partial netlist for simulation can be prepared us
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/preferences.png)
 ```
-'settings' button -> 'Select gates for simulation'
+[settings] button -> 'Select gates for simulation'
 ```
 The user has the choice to pick the gates for the partial netlist individually, to select the entire netlist, or to use a selection previously made in the graph view from the netlist.
 
@@ -64,7 +64,7 @@ ctrl_sim.set_no_clock_used()
 
 **GUI:**
 ```
-'settings' button -> 'Select clock net'
+[settings] button -> 'Select clock net'
 ```
 Setup parameter for selected clock as above or check 'Do not use clock in simulation'.
 
@@ -78,7 +78,7 @@ eng = ctrl_sim.create_simulation_engine("verilator")
 
 **GUI:**
 ```
-'settings' button -> 'Select engine ...' -> 'verilator'
+[settings] button -> 'Select engine ...' -> 'verilator'
 ```
 
 The Verilator engine will be started as a separate process. For special cases (number of threads, additional input, remote execution) the engine might need additional parameter.
@@ -90,17 +90,23 @@ eng.set_engine_property("num_of_threads", "8")
 
 **GUI:**
 ```
-'settings' button -> 'Settings ...' -> 'Engine properties'-Tab
+[settings] button -> 'Settings ...' -> 'Engine properties'-Tab
 ```
 
 
 The output and error messages the engine generates while performing the simulation will be dumped into console. GUI users can get a slightly enhanced view of the engines output.
 **GUI:**
 ```
-'settings' button -> 'Show output of engine'
+[settings] button -> 'Show output of engine'
 ```
 
 ## Load or create data for the inputs of the selected partial netlist.
+**GUI:**
+![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/folder.png)
+```
+[open file] button -> select one of (*.vcd) (*.csv) (saleae.json)
+```
+
 The regular way providing input data to drive the simulation is by importing a waveform data file. Supported file formats are [.VCD](https://en.wikipedia.org/wiki/Value_change_dump), [.CSV](https://en.wikipedia.org/wiki/Comma-separated_values), and [Saleae](https://support.saleae.com/faq/technical-faq/binary-export-format-logic-2). GUI user can double click on input data to open an editor and modify individual values. In python individual values can be set by 'sim_ctrl.set_input()' command but performance would be lousy since every input requires synchronization with database.
 
 While the name (or ID) of the assigned net from netlist is expected to be found in header data of VCD or CSV files this information is missing in binary Saleae data format. Therefore in hal a file named `saleae.json` must reside in the same directory where the binary files are located providing the link to nets from netlist. GUI users have to pick that file from file selection dialog when importing Saleae data. In python a lookup dictionary providing that information must be given as parameter.
@@ -124,7 +130,7 @@ Simulation will be startet in a separate thread. Therefore a loop is mandatory t
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/run.png)
 ```
-'run simulation' button
+[run simulation] button
 ```
 A status message at the bottem of the waveform viewer widget informs the user whether the simulation is still running, has ended successfully or crashed with some error. On success the controller will try to parse the results and create the waveform database. Dependend on the size of the simulated network this may take a while.
 
@@ -171,9 +177,9 @@ Waveforms to be analyzed must be loaded into viewer first.
 **GUI:**
 ![](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/add_waveform_net.png)
 ```
-'load waveform' button -> select waveforms or ...
- - all waveform data
- - selected nets from graph view
+[load waveform] button -> select waveforms to analyze or ...
+ - [All waveform items] button
+ - [Current GUI selection] button
 ```
 
 # Restore Results from previous Simulation
