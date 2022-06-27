@@ -222,11 +222,32 @@ sim_ctrl = pl_sim.restore_simulator(netlist,"<path_to_external_simulation_workdi
 [Open input file] from toolbar
 Select file 'netlist_simulator_controller.json' in working directory of external simulation
 ```
+# User settings for waveform viewer
+![Screenshot color settings](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/waveform_setting.png)
+```
+[Simulation settings] from toolbar -> 'settings ...'
+```
+
+The waveform viewer plugin has its own user settings file. Choices made are stored and restored in next session. Settings items are:
+
+**Global settings**
+* Load waveform to memory if number transitions &lt;
+* Maximum number of values to load into editor
+* Custom base directory instead of project dir:
+
+**Enging properties**
+* Engine property name and value
+
+** Color settings
+* Color for regular waveform in waveform diagram
+* Color for selected waveform in waveform diagram
+* Color for waveform with undefined value
+* Value (0,1,X) specific color both for background of bullet icon and net in graphical netlist.
 
 # Sample GUI session to simulate cipher network
 In hal import netlist `<hal-directory>/plugins/simulator/netlist_simulator_controller/test/netlists/toycipher/cipher_flat.vhd` into project. It is Ok to unfold the top_module.
 
-The module has alltogether 34 inputs: the clock CLK, START, 16 KEY pins, and 16 PLAINTEXT pins. The followin python skript generates sample input for simulation.
+The module has alltogether 34 inputs: the clock CLK, START, 16 KEY pins, and 16 PLAINTEXT pins. The following python skript generates sample input for simulation.
 ```python
 def toBinary(hex):
     retval = []
