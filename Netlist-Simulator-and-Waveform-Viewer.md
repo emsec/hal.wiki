@@ -238,7 +238,7 @@ The waveform viewer plugin has its own user settings file. Choices made are stor
 **Enging properties**
 * Engine property name and value
 
-** Color settings
+**Color settings**
 * Color for regular waveform in waveform diagram
 * Color for selected waveform in waveform diagram
 * Color for waveform with undefined value
