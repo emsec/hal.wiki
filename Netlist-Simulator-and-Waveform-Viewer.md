@@ -143,6 +143,22 @@ Simulation will be startet in a separate thread. Therefore a loop is mandatory t
 A status message at the bottem of the waveform viewer widget informs the user whether the simulation is still running, has ended successfully or crashed with some error. On success the controller will try to parse the results and create the waveform database. Dependend on the size of the simulated network this may take a while.
 
 # Analyze the results
+![Screenshot waveform viewer](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/screenshot_waveform_viewer.png)
+## Waveform viewer elements
+**Tree view** controls order of waveform shown. Reorder or assign to groups by drag'n drop. Invoke context menu to remove items, rename, or create groups.
+
+**Waveform diagram** shows graphical representation of waveform. Use mouse wheel to zoom in or out. Can also drag over region to zoom in.
+
+**Cursor** reports waveform value for selected cursor time. Cursor can be moved by drag or double click to new postion.
+
+**1** Example for 'regular waveform' : CLK, START, DONE.
+
+**2** Example for 'waveform group' : OUTPUT (combining 16 bit OUTPUT_0 ... OUTPUT_15 to value displayed as hex number).
+
+**3** Example for 'boolean waveform' : A^B (performing XOR operation on waveform A and B).
+
+**4** Example for 'trigger time set' : trigger1 (time stamps whenever waveform plusOp_0 has a raising edge).
+
 All results parsed from simulation engine are 'regular' waveforms which can be considered as a function of values 0,1,X,Z over simulated time. Typical steps in analysis are to form groups out of signals representing a single bit, to combine waveform by logical operations, or to extract a set of 'trigger' timestamps at interesting events.
 
 While the commands and options to analyze waveform results from simulation are different in Python and GUI the user can combine the most convenient tools from both 'worlds'. Whenever a waveform gets loaded or assigned to a group its graphical representation gets visible in the waveform viewer and the user can interact with it through GUI. When the user wants to work with elements produced by GUI commands he can access them through netlist controller using the command `pl_sim.get_controller_by_id(<id>)`.
@@ -210,6 +226,68 @@ Select file 'netlist_simulator_controller.json' in working directory of external
 # Sample GUI session to simulate cipher network
 In hal import netlist `<hal-directory>/plugins/simulator/netlist_simulator_controller/test/netlists/toycipher/cipher_flat.vhd` into project. It is Ok to unfold the top_module.
 
+The module has alltogether 34 inputs: the clock CLK, START, 16 KEY pins, and 16 PLAINTEXT pins. The followin python skript generates sample input for simulation.
+```python
+def toBinary(hex):
+    retval = []
+    for cc in hex[::-1]:
+        hexdigit = int(cc,16)
+        mask = 1
+        for j in range(4):
+            bit = 0 if (hexdigit&mask==0) else 1
+            retval.append(bit)
+            mask <<= 1
+    return retval
+
+class Waveform:
+    def __init__(self,name,trans):
+        self.tr = trans
+        self.name = name
+
+    def value(self,t):
+        count = 0
+        while count < len(self.tr):
+            if self.tr[count] > t:
+                return count % 2
+            count += 1
+        return count % 2
+
+#Input values for cipher converted to LSB list of binary values
+key = "ABCD"
+txt = "1337"
+print ("key..............<%s>" % (key))
+print ("plaintext....... <%s>" % (txt))
+key_bits = toBinary(key)
+txt_bits = toBinary(txt)
+
+#Transition times (unit=100ps) for input waveform
+strt = Waveform("START",[10,20,130,140,250,260])
+inputs = [strt]
+for i in range(16):
+    inputs.append(Waveform("KEY_%d"%(i), [] if key_bits[i] == 0 else [5,240]))
+    inputs.append(Waveform("PLAINTEXT_%d"%(i), [] if txt_bits[i] == 0 else [120,240]))
+
+#Generate CSV header, net names must be enclosed in quotes
+of=open("cipher_simul_input.csv","w")
+of.write("time,\"CLK\"")
+for inp in inputs:
+    of.write (",\"" + inp.name + "\"")
+of.write("\n")
+
+#Generate values for nets, first column is time (unit ms)
+t = 0
+clk = 0
+while t < 290:
+    of.write("%8.7f,%d" % (t/10000000.0,clk))
+    for inp in inputs:
+        of.write(",%d" % (inp.value(t)))
+    t += 5
+    clk = 1 if clk==0 else 0
+    of.write("\n")
+```
+
+Running the simple python script above (with hard-coded key and plaintext values and build-in output file name) will produce the workbench file 'cipher_simul_input.csv'.
+
 ```
 [Create simulation controller] from toolbar.
 
@@ -219,7 +297,7 @@ In hal import netlist `<hal-directory>/plugins/simulator/netlist_simulator_contr
 
 [Simulation settings] from toolbar -> 'Select engine ...'  -> 'verilator'
 
-[Open input file] from toolbar -> files of type : VCD files (*.vcd) -> <hal-directory>/plugins/simulator/netlist_simulator_controller/test/netlists/toycipher/dump.vcd
+[Open input file] from toolbar -> files of type : CSV files (*.csv) -> locate the generated workbench file 'cipher_simul_input.csv'
 
 [Run simulation] from toolbar
 
