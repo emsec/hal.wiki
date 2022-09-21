@@ -1,0 +1,7 @@
+Users might want to test this highly experimental feature in branch v4.0.0. The Python interpreter (regardless whether called from script or console) will run in background thread. Doing so we can implement the following features:
+* Scripts or commands can be aborted when entering an infinite loop or consuming to much time
+* The build-in commands input() and raw_input() get input from console rather than from stdin
+* There are new gui_input features available. The Python programmer can invoke a GUI input dialog or a graphical module/gate picker. 
+
+Have a look at the demo:
+https://user-images.githubusercontent.com/67793777/191590033-4c3e9984-5813-4a67-af23-076f543c259d.mp4
