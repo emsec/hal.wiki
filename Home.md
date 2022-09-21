@@ -28,6 +28,7 @@
       * [Python Editor Widget](Python-Editor-Widget) - A lightweight tool for developing HAL python scripts.
       * [Python Console Widget](Python-Console-Widget) - Fast and easy access to the HAL Python API.
     * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
+    * [Python Thread](Python-Thread) - Running Python interpreter in background thread.
     * [Settings](Settings) - Settings for the HAL GUI.
   
 * Advanced Functionalities
