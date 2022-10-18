@@ -11,7 +11,9 @@ If you want to build HAL on Ubuntu 20.04, run the following commands:
 5. `make` to compile HAL 
 
 After completing step 5 successfully the binary will end up in `build/bin/` and can be launched from there.
-6. `bin/hal -g` (example) to launch HAL in gui mode. More command line options can be found in (['Starting HAL'](https://github.com/emsec/hal/wiki/Building-HAL)).
+
+6. `bin/hal -g` (example) to launch HAL in gui mode. More command line options can be found in (['Starting HAL'](https://github.com/emsec/hal/wiki/Starting-HAL)).
+
 Specifying options for `cmake` is optional and only required to build tests, documentation, or specific plugins that are disabled by default (see below). We do currently not support building on any other Linux distribution.
 
 # macOS
