@@ -8,7 +8,7 @@ If you want to build HAL on Ubuntu 20.04, run the following commands:
 2. `./install_dependencies.sh` to install all required dependencies
 3. `mkdir build && cd build` to create and move to the build folder
 4. `cmake .. [OPTIONS]` to run cmake
-5. `make` to compile HAL
+5. `make` to compile HAL (the binary will end up in `build/bin/` and can be launched from there)
 6. `make install` (optionally) to install HAL
 
 Specifying options for `cmake` is optional and only required to build tests, documentation, or specific plugins that are disabled by default (see below). We do currently not support building on any other Linux distribution.
