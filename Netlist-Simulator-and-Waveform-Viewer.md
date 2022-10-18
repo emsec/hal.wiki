@@ -336,7 +336,7 @@ Nets are colored according to simulated value (0=blue, 1=red, X=grey)
 
 ![Sample screenshot from cipher simulation](https://github.com/emsec/hal/blob/v4.0.0/wiki_images/simulator/screenshot_cipher_waveform_colored_nets.png)
 
-# Running the build in hal simulator
+# Running the built-in hal simulator
 This part describes the hal build-in simulator which is should not be used any more. However, for the moment it is kept for testing and prove of backward compatibility. For this purpose the documentation behind this point is kept ... but will be removed eventually.
 
 The user must specify the subset of the netlist he wants to simulate. For this purpose, a list of gates must be specified and passed to the simulator instance `sim` such that it can automatically determine input and output [nets](Net) of the subgraph. This can be done using the `add_gates` function as shown below.
