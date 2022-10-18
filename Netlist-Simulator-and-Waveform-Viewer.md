@@ -302,6 +302,8 @@ while t < 290:
     t += 5
     clk = 1 if clk==0 else 0
     of.write("\n")
+
+of.close()
 ```
 
 Running the simple python script above (with hard-coded key and plaintext values and build-in output file name) will produce the workbench file 'cipher_simul_input.csv'.
