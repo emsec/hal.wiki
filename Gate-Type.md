@@ -65,7 +65,7 @@ gl = gt.get_gate_library()                           # returns the gate library
 
 Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
 
-# Managing Pins
+# (OUTDATED) Managing Pins
 
 Each gate type comes with at least one pin to facilitate connections between gates. As mentioned above, a pin always has one of four directions (`PinDirection`). Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. 
 
@@ -91,7 +91,7 @@ input_pins = gt.get_pins_of_direction(hal_py.PinDirection.input)   # get all inp
 address_pins = gt.get_pins_of_direction(hal_py.PinType.address)    # get all address pins off the gate type
 ```
 
-# Managing Pin Groups
+# (OUTDATED) Managing Pin Groups
 
 So called *pin groups* are used to facilitate multi-bit pins. Before being able to set up such a group, the respective pins of that group need to be created using the previously mentioned functions. Then, pin groups can be created using `assign_pin_group` respectively. The function expects a name for the group and a map from index to pin name as input. The individual pins keep their name but can be addressed using the group name and their index during netlist parsing. All available pin groups of a gate type can be accessed using `get_pin_groups`. To get all pins of a group, one can call `get_pins_of_group` to retrieve a map from index to pin name containing all pins assigned to the specified group. Using `get_pin_group`, the user can request the group that a given pin belongs to.
 
@@ -104,7 +104,7 @@ pins = gt.get_pins_of_group("A")                     # get all pins belonging to
 group_name = gt.get_pin_group("A(0)")                # returns "A"
 ```
 
-# Boolean Functions
+# (OUTDATED) Boolean Functions
 
 A gate type should feature one [Boolean function](Boolean-Function) for each of its output pins to describe the output's value as a function of its inputs. A Boolean function may be added using `add_boolean_function` by providing a name for the function and the Boolean function itself. The variables of the Boolean function should correspond to the names of the input pins of the gate. To get all Boolean function of a gate type, `get_boolean_functions` should be used.
 
