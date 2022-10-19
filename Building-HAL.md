@@ -1,18 +1,15 @@
-HAL officially supports (and is tested for) Ubuntu 20.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS.
+HAL officially supports (and is tested for) Ubuntu 20.04 and 22.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS.
 
-# Ubuntu 20.04
+# Ubuntu 20.04 and 22.04
 
-If you want to build HAL on Ubuntu 20.04, run the following commands:
+If you want to build HAL on Ubuntu 20.04 or 22.04, run the following commands:
 
 1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
 2. `./install_dependencies.sh` to install all required dependencies
 3. `mkdir build && cd build` to create and move to the build folder
 4. `cmake .. [OPTIONS]` to run cmake
 5. `make` to compile HAL 
-
-After completing step 5 successfully the binary will end up in `build/bin/` and can be launched from there.
-
-6. `bin/hal -g` (example) to launch HAL in GUI mode. More command line options can be found in (['Starting HAL'](https://github.com/emsec/hal/wiki/Starting-HAL)).
+6. from within the `build` folder, run `./bin/hal -g` to launch HAL in GUI mode. More details on this can be found in (['Starting HAL'](https://github.com/emsec/hal/wiki/Starting-HAL)).
 
 Specifying options for `cmake` is optional and only required to build tests, documentation, or specific plugins that are disabled by default (see below). We do currently not support building on any other Linux distribution.
 
@@ -37,7 +34,7 @@ a good idea to hide the llvm version number by creating a symbolic link.
 
 # Windows
 
-You can try using HAL directly on Windows using an Ubuntu 20.04 subsystem on WSL 2. After setting up WSL 2, follow the installation instructions for Ubuntu 20.04 provided above.
+You can try using HAL directly on Windows using an Ubuntu 20.04 subsystem on WSL 2. After setting up WSL 2, follow the installation instructions for Ubuntu 20.04 and 22.04 provided above.
 
 To work with the HAL GUI, you will need to set up an XServer. Install [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) and run `Xlaunch` on your Windows machine. Now go to Ubuntu 20.04 and start HAL with GUI support using the command below. Note that the command assumes the `DISPLAY` to be at located at `localhost:0`. This will need adjustment on your machine. 
 
