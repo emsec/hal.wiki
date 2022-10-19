@@ -22,9 +22,7 @@ All essential tools and dependencies for the HAL build must be installed via ([H
 1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
 2. `./install_dependencies.sh` to install all required dependencies
 
-The latter command will not only install all dependencies listed in the `Brewfile` file but also build the igraph-0.9 library from source, 
-so it make take some time. Once this is done the HAL build be done using a compiler that supports OpenMP (currently llvm@14). It might be
-a good idea to hide the llvm version number by creating a symbolic link. 
+The latter command will not only install all dependencies listed in the `Brewfile` file, but also build the igraph-0.9 library from source and hence may take some time. Ensure building HAL using a compiler that supports OpenMP (currently llvm@14). You may hide the llvm version number by creating a symbolic link. 
 
 3. `mkdir build && cd build` to create and move to the build folder
 4. `cmake -G Ninja .. -DQt5_DIR=/usr/local/opt/qt@5/lib/cmake -DPL_GUI=ON 
@@ -51,5 +49,55 @@ This also builds all tests of plugins that are built.
 - `PL_<plugin name>`: enable (or disable) building a specific plugin
 - `BUILD_ALL_PLUGINS`: all-in-one option to build all available plugins, overrides the options for individual plugins
 - `SANITIZE_ADDRESS`, `SANITIZE_MEMORY`, `SANITIZE_THREAD`, `SANITIZE_UNDEFINED `: builds with the respective sanitizers (recommended only for debug builds)
+- `ABC_PATH`: optionally provide your the path to the shared library of Berkeley ABC to avoid re-building it all the time. Look at the `Notes on ABC` section below.
 
 If you do not specify `CMAKE_BUILD_TYPE`, it defaults to `Release`.
+
+
+## Troubleshooting
+
+### Notes on ABC (Mandatory on M1 Macs)
+To speed up the build process, you may install ABC at a location of your choice and provide the path to CMake or put in a standard path like (`/usr/local/lib/`).
+**Important:** To ensure correct execution of ABC from within HAL, we had to modify some buffer sizes because Boolean functions generated in HAL can be quite large. Hence, make sure to adjust the buffer in `abc/src/base/ver/verStream.c` as shown below:
+
+
+```git
+-#define VER_BUFFER_SIZE          1048576
+-#define VER_OFFSET_SIZE            65536 
+-#define VER_WORD_SIZE              65536
++#define VER_BUFFER_SIZE        104857600 
++#define VER_OFFSET_SIZE          6553600
++#define VER_WORD_SIZE            6553600
+```
+
+We also adjusted the file `abc/src/base/abc/abcFunc.c` as follows:
+
+```git
+-#define ABC_MAX_CUBES   100000
++#define ABC_MAX_CUBES   2000000
+```
+
+Installation instructions:
+
+```bash
+cd deps/abc
+make ABC_USE_PIC=1 libabc.so
+sudo cp libabc.so /usr/local/lib/
+```
+(See [abc troubleshooting](https://github.com/berkeley-abc/abc#troubleshooting) on failure)
+
+### pybind11
+```
+CMake Error in src/python_bindings/CMakeLists.txt:
+  Imported target "pybind11::module" includes non-existent path
+    "/include"
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+  * The path was deleted, renamed, or moved to another location.
+  * An install or uninstall procedure did not complete successfully.
+  * The installation package was faulty and references files it does not
+  provide.
+```
+
+Try the following:
+-  Make sure you have the most recent `pybind11-dev` version installed.
+-  `-DCMAKE_PREFIX_PATH=<root_of_pybind>` can be provided as additional flag to `cmake`. For some reason this variable sometimes remains empty in the pybind11 CMakeLists and results in faulty paths.
