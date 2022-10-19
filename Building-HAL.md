@@ -20,11 +20,18 @@ Specifying options for `cmake` is optional and only required to build tests, doc
 
 **Warning:** Building on macOS is experimental and may not always work.
 
-Please make sure to use a compiler that supports OpenMP. You can install one using, e.g., Homebrew via: `brew install llvm`.
+All essential tools and dependencies for the HAL build must be installed via ([Homebrew](https://brew.sh/)), so please make sure it is available on your system. Also make sure that you have git installed (`brew install git`).
 
-To let cmake know of the custom compiler use following command.
+1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
+2. `./install_dependencies.sh` to install all required dependencies
 
-`cmake .. -DCMAKE_C_COMPILER=/usr/local/opt/llvm/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++`
+The latter command will not only install all dependencies listed in the `Brewfile` file but also build the igraph-0.9 library from source, 
+so it make take some time. Once this is done the HAL build be done using a compiler that supports OpenMP (currently llvm@14). It might be
+a good idea to hide the llvm version number by creating a symbolic link. 
+
+3. `mkdir build && cd build` to create and move to the build folder
+4. `cmake -G Ninja .. -DQt5_DIR=/usr/local/opt/qt@5/lib/cmake -DPL_GUI=ON -DCMAKE_C_COMPILER=/usr/local/opt/llvm@14/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@14/bin/clang++` explicitly pointing to compiler.
+5. `ninja`
 
 # Windows
 
