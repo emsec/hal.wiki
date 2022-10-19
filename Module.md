@@ -57,3 +57,5 @@ internal_nets = m.get_internal_nets()   # get all internal nets of the module
 ```
 
 Additional functions to operate on the port names of a module are available, though will not be discussed in detail here. For additional information on these, refer to the Python API documentation.
+
+# (TODO) Managing Module Pins
