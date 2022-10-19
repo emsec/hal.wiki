@@ -47,7 +47,7 @@ top.get_parent_module()                            # return None
 top.get_gate_by_id(4)                              # get gate with ID 4 from top module if present within the module
 ```
 
-# Managing Nets
+# (OUTDATED) Managing Nets
 
 The nets within a module are dynamically classified depending on the gates contained within the module. Nets can either be inputs, outputs, or internal to the module. However, a net may fall into multiple of these categories at the same time. Input nets are all those nets that are either a global input to the netlist or have one of its sources outside of the module. Similarly, output nets either represent a global output or have at least one destination outside of the module. Internal nets do have at least one source and one destination within the module. Hence, a net with sources and destinations both inside and outside of the module is regarded as input, output, and internal. To access those nets, the functions `get_input_nets`, `get_output_nets`, and `get_internal_nets` each returning a list of nets are provided.
 
