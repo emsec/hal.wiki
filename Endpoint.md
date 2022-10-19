@@ -1,4 +1,4 @@
-An **endpoint** represents the point where a [net](Net) connects to a [gate](Gate). Each endpoint comprises the associated gate, the name of the respective pin of the gate, and the connected net. In addition, it distinguishes between inputs (*destinations*) and outputs (*sources*).
+An **endpoint** represents the point where a [net](Net) connects to a [gate](Gate). Each endpoint comprises the associated gate, respective pin of the gate, and the connected net. In addition, it distinguishes between inputs (*destinations*) and outputs (*sources*).
 
 # Endpoint Information
 
