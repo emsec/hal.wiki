@@ -51,7 +51,7 @@ This also builds all tests of plugins that are built.
 - `PL_<plugin name>`: enable (or disable) building a specific plugin
 - `BUILD_ALL_PLUGINS`: all-in-one option to build all available plugins, overrides the options for individual plugins
 - `SANITIZE_ADDRESS`, `SANITIZE_MEMORY`, `SANITIZE_THREAD`, `SANITIZE_UNDEFINED `: builds with the respective sanitizers (recommended only for debug builds)
-- `ABC_PATH`: optionally provide your the path to the shared library of Berkeley ABC to avoid re-building it all the time. Look at the `Notes on ABC` section below.
+- `ABC_PATH`: optionally provide your the path to the shared library of Berkeley ABC to avoid re-building it all the time, see [Notes on ABC](https://github.com/emsec/hal/wiki/Building-HAL#notes-on-abc-mandatory-on-m1-macs).
 
 If you do not specify `CMAKE_BUILD_TYPE`, it defaults to `Release`.
 
