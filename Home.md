@@ -10,7 +10,7 @@
     * [Data Container](Data-Container) - A general structure to hold arbitrary data.
     * [Gate](Gate) - Represents the functional or sequential building blocks of a netlist.
     * [Net](Net) - Serves as a connection between gates within the netlist.
-    * [Module](Module) - Represents a functional unit of gates fulfilling a dedicated purpose.
+    * [(OUTDATED/TODO) Module](Module) - Represents a functional unit of gates fulfilling a dedicated purpose.
     * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
     * [Endpoint](Endpoint) - The point where a net connects to a gate.
     * [Netlist Utilities](Netlist-Utilities) - A set of utility functions operating on the netlist providing diverse functionality.
