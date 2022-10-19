@@ -20,7 +20,7 @@ netlist.delete_gate(g)          # delete the gate
 
 # Gate Connections
 
-Each gate has multiple input, output, inout or internal pins that are potentially connected to a variety of nets. The user can retrieve the names of the in- and output pins via its gate type. The net connected to a pin can be retrieved using `get_fan_in_net` and `get_fan_out_net`. If required, the [endpoint](Endpoint) of a pin is accessible via `get_fan_in_endpoint` and `get_fan_out_endpoint`. A list of all connected nets or endpoints of the gate is also available via `get_fan_in_nets`, `get_fan_out_nets`, `get_fan_in_endpoints` and `get_fan_out_endpoints`.
+Each gate has multiple input, output, inout or internal pins that are potentially connected to a variety of nets. The user can retrieve the pins via its gate type. The net connected to a pin can be retrieved using `get_fan_in_net` and `get_fan_out_net` by providing either the pin itself or just its name. If required, the [endpoint](Endpoint) of a pin is accessible via `get_fan_in_endpoint` and `get_fan_out_endpoint`. A list of all connected nets or endpoints of the gate is also available via `get_fan_in_nets`, `get_fan_out_nets`, `get_fan_in_endpoints` and `get_fan_out_endpoints`.
 
 ```python
 out_net = g.get_fan_out_net(out_pins[0])       # get net connected to first output pin
