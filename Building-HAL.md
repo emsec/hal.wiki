@@ -9,7 +9,7 @@ If you want to build HAL on Ubuntu 20.04 or 22.04, run the following commands:
 3. `mkdir build && cd build` to create and move to the build folder
 4. `cmake .. [OPTIONS]` to run cmake
 5. `make` to compile HAL 
-6. from within the `build` folder, run `./bin/hal -g` to launch HAL in GUI mode. More details on this can be found in [here](https://github.com/emsec/hal/wiki/Starting-HAL).
+6. from within the `build` folder, run `./bin/hal -g` to launch HAL in GUI mode. For details on starting HAL, see [here](https://github.com/emsec/hal/wiki/Starting-HAL).
 
 Specifying options for `cmake` is optional and only required to build tests, documentation, or specific plugins that are disabled by default (see below). We do currently not support building on any other Linux distribution.
 
