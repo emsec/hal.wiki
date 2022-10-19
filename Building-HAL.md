@@ -1,6 +1,8 @@
 HAL officially supports (and is tested for) Ubuntu 20.04 and 22.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS.
 
-# Ubuntu 20.04 and 22.04
+# Build Instructions
+
+## Ubuntu 20.04 and 22.04
 
 If you want to build HAL on Ubuntu 20.04 or 22.04, run the following commands:
 
@@ -13,7 +15,7 @@ If you want to build HAL on Ubuntu 20.04 or 22.04, run the following commands:
 
 Specifying options for `cmake` is optional and only required to build tests, documentation, or specific plugins that are disabled by default (see below). We do currently not support building on any other Linux distribution.
 
-# macOS
+## macOS
 
 **Warning:** Building on macOS is experimental and may not always work.
 
@@ -30,7 +32,7 @@ The latter command will not only install all dependencies listed in the `Brewfil
    ‐DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@14/bin/clang++` run cmake explicitly pointing to compiler location
 5. `ninja` to compile HAL
 
-# Windows
+## Windows
 
 You can try using HAL directly on Windows using an Ubuntu 20.04 subsystem on WSL 2. After setting up WSL 2, follow the installation instructions for Ubuntu 20.04 and 22.04 provided above.
 
@@ -54,9 +56,9 @@ This also builds all tests of plugins that are built.
 If you do not specify `CMAKE_BUILD_TYPE`, it defaults to `Release`.
 
 
-## Troubleshooting
+# Troubleshooting
 
-### Notes on ABC (Mandatory on M1 Macs)
+## Notes on ABC (Mandatory on M1 Macs)
 To speed up the build process, you may install ABC at a location of your choice and provide the path to CMake or put in a standard path like (`/usr/local/lib/`).
 **Important:** To ensure correct execution of ABC from within HAL, we had to modify some buffer sizes because Boolean functions generated in HAL can be quite large. Hence, make sure to adjust the buffer in `abc/src/base/ver/verStream.c` as shown below:
 
@@ -86,7 +88,7 @@ sudo cp libabc.so /usr/local/lib/
 ```
 (See [abc troubleshooting](https://github.com/berkeley-abc/abc#troubleshooting) on failure)
 
-### pybind11
+## pybind11
 ```
 CMake Error in src/python_bindings/CMakeLists.txt:
   Imported target "pybind11::module" includes non-existent path
