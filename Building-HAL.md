@@ -30,7 +30,9 @@ so it make take some time. Once this is done the HAL build be done using a compi
 a good idea to hide the llvm version number by creating a symbolic link. 
 
 3. `mkdir build && cd build` to create and move to the build folder
-4. `cmake -G Ninja .. -DQt5_DIR=/usr/local/opt/qt@5/lib/cmake -DPL_GUI=ON -DCMAKE_C_COMPILER=/usr/local/opt/llvm@14/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@14/bin/clang++` run cmake explicitly pointing to compiler location
+4. `cmake -G Ninja .. -DQt5_DIR=/usr/local/opt/qt@5/lib/cmake -DPL_GUI=ON 
+   -DCMAKE_C_COMPILER=/usr/local/opt/llvm@14/bin/clang 
+   -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@14/bin/clang++` run cmake explicitly pointing to compiler location
 5. `ninja` to compile HAL
 
 # Windows
