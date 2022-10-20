@@ -69,26 +69,24 @@ Two gate types may be evaluated for equality using the `==` and `!=` operators. 
 
 Each gate type comes with at least one pin to facilitate connections between gates. As mentioned above, a pin always has one of four directions (`PinDirection`). Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. 
 
-Pins can be added using the `add_pin` and `add_pins` functions by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. For legacy reasons, the functions `add_input_pin`, `add_input_pins`, `add_output_pin`, and `add_output_pins` are also still available. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called.
+Pins can be added using the `create_pin` function by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called. Furthermore, `get_pin_names`, `get_input_pin_names`, and `get_output_pin_names` return an ordered list of the names of the pins instead of the pins themselves.
   
 ```python
-gt.add_pin("A", hal_py.PinDirection.input)                           # add an input pin called "A"
-gt.add_pin("B", hal_py.PinDirection.input)                           # add an input pin called "B"
-gt.add_pin("S", hal_py.PinDirection.input, hal_py.PinType.select)    # add an input select pin called "S"
-gt.add_pin("O", hal_py.PinDirection.output)                          # add an output pin called "O"
-out_pins = gt.get_pins()                                             # get all pins as a list
+gt.create_pin("A", hal_py.PinDirection.input)                           # add an input pin called "A"
+gt.create_pin("B", hal_py.PinDirection.input)                           # add an input pin called "B"
+gt.create_pin("S", hal_py.PinDirection.input, hal_py.PinType.select)    # add an input select pin called "S"
+gt.create_pin("O", hal_py.PinDirection.output)                          # add an output pin called "O"
+out_pins = gt.get_pins()                                                # get all pins as a list
 ```
 
-Furthermore, multiple functions are provided to interact with and manipulate a pin's direction and type. Using `assign_pin_type`, a pin's type can be changed at any time. Note that it is not possible to change a pin's direction after creation of the pin. By calling `get_pin_direction` or `get_pin_type` one can retrieve the direction or type of a single pin. Calling `get_pin_directions` or `get_pin_types` returns a dictionary from all pins of a gate type to their directions or types. Finally, `get_pins_of_direction` and `get_pins_of_type` can be used to get all pins of a desired direction or type.
+All pins are uniquely identified by their name and an internal ID assigned by HAL. Each pin ID is unique within the gate type. HAL provides `get_pin_by_id` and `get_pin_by_name` to retrieve the respective pin object. Furthermore, the `GatePin` class features functions to retrieve a pin's ID (`get_id`), name (`get_name`), direction (`get_direction`), and type (`get_type`). While technically possible, these properties should not be changed after the pin has been created.
 
 ```python
-gt.assign_pin_type("D", hal_py.PinType.data)                       # assign type 'data' to pin "D"
-dir = gt.get_pin_direction("A")                                    # get the direction of pin "A"
-type = gt.get_pin_type("A")                                        # get the type of pin "A"
-direction_dict = gt.get_pin_directions()                           # get the mapping from pins to direction
-type_dict = gt.get_pin_types()                                     # get the mapping from pins to type
-input_pins = gt.get_pins_of_direction(hal_py.PinDirection.input)   # get all input pins off the gate type
-address_pins = gt.get_pins_of_direction(hal_py.PinType.address)    # get all address pins off the gate type
+pin = gt.get_pin_by_name("A")     # get the pin with name "A" of gate type
+id = pin.get_id()                 # get the ID of the pin
+name = pin.get_name()             # get the name of the pin
+direction = pin.get_direction()   # get the direction of the pin
+type = pin.get_type()             # get the type of the pin
 ```
 
 # (OUTDATED) Managing Pin Groups
