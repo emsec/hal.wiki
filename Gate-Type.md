@@ -65,7 +65,7 @@ gl = gt.get_gate_library()                           # returns the gate library
 
 Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
 
-# (OUTDATED) Managing Pins
+# Managing Pins
 
 Each gate type comes with at least one pin to facilitate connections between gates. As mentioned above, a pin always has one of four directions (`PinDirection`). Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. 
 
@@ -104,12 +104,12 @@ group_name = gt.get_pin_group("A(0)")                # returns "A"
 
 # (OUTDATED) Boolean Functions
 
-A gate type should feature one [Boolean function](Boolean-Function) for each of its output pins to describe the output's value as a function of its inputs. A Boolean function may be added using `add_boolean_function` by providing a name for the function and the Boolean function itself. The variables of the Boolean function should correspond to the names of the input pins of the gate. To get all Boolean function of a gate type, `get_boolean_functions` should be used.
+A gate type should feature one [Boolean function](Boolean-Function) for each of its output pins to describe the output's value as a function of its inputs. A Boolean function may be added using `add_boolean_function` by providing a name for the function and the Boolean function itself. The variables of the Boolean function should correspond to the names of the input pins of the gate. To get all Boolean function of a gate type, the function `get_boolean_functions` is provided.
 
 ```python
-gt.add_pin("A", hal_py.PinDirection.input)         # create input pin "A"
-gt.add_pin("B", hal_py.PinDirection.input)         # create input pin "B"
-gt.add_pin("O", hal_py.PinDirection.output)        # create output pin "O"
+gt.create_pin("A", hal_py.PinDirection.input)      # create input pin "A"
+gt.create_pin("B", hal_py.PinDirection.input)      # create input pin "B"
+gt.create_pin("O", hal_py.PinDirection.output)     # create output pin "O"
 bf = hal_py.BooleanFunction.from_string("A & B")   # create a new Boolean function representing an AND
 gt.add_boolean_function("O", bf)                   # add the Boolean function named after the output pin
 ```
@@ -128,7 +128,7 @@ A gate type may comprise none, one, or multiple nested components that extend th
 All components of a gate type can be retrieved using `get_components`. This function also takes an optional filter allowing the user to narrow down the resulting list of components. An empty list is returned ion the filter does not match any components. If just a single component is desired, `get_component`. may be used in combination with a respective filter. If the filter specified for the latter function matches none or multiple components, `None` will be returned. Additionally, `is_class_of` can be used to determine whether a given component is of a desired type. Finally, `has_component_of_type` returns true only if the gate type has a component of the specified type.
 
 ```python
-all_components = gt.get_components()   # get all components of the gate type
+all_components = gt.get_components()                                               # get all components of the gate type
 lut_components = gt.get_components(lambda c: hal_py.LUTComponent.is_class_of(c))   # get all components of type `lut` (commonly only a single one)
 lut_component = get_component(lambda c: hal_py.LUTComponent.is_class_of(c))        # get a component of type `lut`
 has_component_of_type(hal_py.GateTypeComponent.ComponentType.lut)                  # True for LUT gate types
