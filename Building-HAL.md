@@ -38,11 +38,15 @@ You can try using HAL directly on Windows using an Ubuntu 20.04 subsystem on WSL
 
 To work with the HAL GUI, you will need to set up an XServer. Install [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) and run `Xlaunch` on your Windows machine. Now go to Ubuntu 20.04 and start HAL with GUI support using the command below. Note that the command assumes the `DISPLAY` to be at located at `localhost:0`. This will need adjustment on your machine. 
 
-`export LIBGL_ALWAYS_INDIRECT=1; export DISPLAY=:0; hal -g`
 
-In case you encounter an error, try restarting the XServer and select `One Large Window`.
+Start the XServer/Xlaunch and select `One Large Window` and set the box `Disable Access Control`. 
+
+
+`export LIBGL_ALWAYS_INDIRECT=1; export DISPLAY=$(grep -m 1 nameserver /etc/resolv.conf | awk '{print $2}'):0; ./bin/hal -g`
+
 
 You might also run in some firewall issues, have a look at this [`stackoverflow discussion`](https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2). You can always install an Ubuntu 22.04 VM.
+
 
 # CMake Options
 Using the CMake build system, your HAL build can be configured quite easily (by adding `-D<OPTION>=1` to the cmake command).
