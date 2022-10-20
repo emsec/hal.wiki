@@ -42,7 +42,7 @@ To work with the HAL GUI, you will need to set up an XServer. Install [`VcXsrv`]
 
 In case you encounter an error, try restarting the XServer and select `One Large Window`.
 
-You might also run in some firewall issues, have a look at this [`stackoverflow`](https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2)
+You might also run in some firewall issues, have a look at this [`stackoverflow discussion`](https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2).
 
 # CMake Options
 Using the CMake build system, your HAL build can be configured quite easily (by adding `-D<OPTION>=1` to the cmake command).
