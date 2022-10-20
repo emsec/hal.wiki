@@ -102,7 +102,7 @@ pins = gt.get_pins_of_group("A")                     # get all pins belonging to
 group_name = gt.get_pin_group("A(0)")                # returns "A"
 ```
 
-# (OUTDATED) Boolean Functions
+# Boolean Functions
 
 A gate type should feature one [Boolean function](Boolean-Function) for each of its output pins to describe the output's value as a function of its inputs. A Boolean function may be added using `add_boolean_function` by providing a name for the function and the Boolean function itself. The variables of the Boolean function should correspond to the names of the input pins of the gate. To get all Boolean function of a gate type, the function `get_boolean_functions` is provided.
 
