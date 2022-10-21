@@ -28,8 +28,8 @@ The latter command will not only install all dependencies listed in the `Brewfil
 
 3. `mkdir build && cd build` to create and move to the build folder
 4. `cmake -G Ninja .. -DQt5_DIR=/usr/local/opt/qt@5/lib/cmake -DPL_GUI=ON 
-   ‐DCMAKE_C_COMPILER=/usr/local/opt/llvm@14/bin/clang 
-   ‐DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@14/bin/clang++` run cmake explicitly pointing to compiler location
+   -DCMAKE_C_COMPILER=/usr/local/opt/llvm@14/bin/clang 
+   -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@14/bin/clang++` run cmake explicitly pointing to compiler location
 5. `ninja` to compile HAL
 
 ## Windows
