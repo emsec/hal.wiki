@@ -14,7 +14,7 @@ output_net = netlist.get_net_by_id(10)
 
 bf = hal_py.NetlistUtils.get_subgraph_function(output_net, subgraph)
 
-print(bf.optimize())
+print(bf.simplify())
 ```
 
 This might return the following output: `3 & 4 & 5 & 6 & 7 & 8 & 9`
