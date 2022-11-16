@@ -88,4 +88,25 @@ m.set_pin_name(some_pin, "new name")       # set the name of the pin to "new nam
 ```
 
 # (TODO) Managing Pin Groups
-Module pins may be grouped in a `ModulePinGroup`.
+A so called `ModulePinGroup` is used to enable multi-bit pins. On creation, every pin is automatically assigned to a pin group that contains just that very pin. If needed, this can be prevented using the `create_group` flag of the `create_pin` function. However, in the end HAL requires each pin to be part of a group to avoid memory inconsistency. Hence, when disabling auto-assignment to a pin group on pin creation, the user must ensure that the respective pin is manually assigned to a pin group later on. 
+
+Pin groups can be created using `create_pin_group` and providing a name for the group and an ordered list of pins to be assigned to the group. Optionally, a direction, type, order (ascending or descending), and start_index can be provided. Pins can then be accesses either directly or through their group. All pin groups of a module can be accessed using `get_pin_groups`. As for module pins, pin groups can also be retrieved by their unique ID or name using `get_pin_group_by_id` and `get_pin_group_by_name`. The class `ModulePinGroup` offers functions to retrieve ID (`get_id`), name (`get_name`), direction (`get_direction`), type (`get_type`), order (`is_ascending`), and start index (`get_start_index`) of a pin group. The pins of the group are returned by `get_pins`. To get a pin at a certain index of the group, `get_pin_at_index` may be used. To get the index of a given pin within a group, the function `get_index` is provided.
+
+```python
+m.create_pin_group("A", [a0, a1], hal_py.PinDirection.input)   # assign both pins to a new pin group with name "A"
+groups = m.get_pin_groups()                                    # get all pin groups of the gate type
+a = m.get_pin_group_by_name("A")                               # get pin group named "A" of the gate type
+pins = a.get_pins()                                            # get all pins belonging to group "A" of the gate type as an ordered list
+```
+
+The class `Module` provides additional functions to facilitate more advanced options to handle pin groups. Module pin groups can be deleted using `delete_pin_group`, which will result in every pin previously belonging to the group being assigned to a new pin group only containing that one pin. In addition, pins may also be assigned to a group after creation of the group using `assign_pin_to_group`. The order of pins within a group can be changed using `move_pin_within_group`. Finally, a pin may be removed from a group using `remove_pin_from_group`. Note that the indices within a pin group are always continuous. Removing a pin will cause the index gap being closed by all subsequent pins resulting in their indices shifting by 1.
+
+```python
+some_group = m.get_pin_group_by_id(3)            # get pin group with ID 3 of module m; assume the group to contain pins "A(0)", "A(2)", and "A(3)"
+pin_a1 = m.get_pin_by_name("A(1)")               # get the pin "A(1)" currently missing from the pin group
+m.assign_pin_to_group(some_group, pin_a1)        # assign "A(1)" to the pin group; it will be appended to the back of the group
+m.move_pin_within_group(some_group, pin_a1, 1)   # move pin to correct position within group
+pin_a3 = m.get_pin_by_name("A(3)")               # get the pin "A(3)" currently belonging to the pin group
+m.remove_pin_from_group(some_group, pin_a3)      # remove "A(3)" from the pin group
+m.delete_pin_group(some_group)                   # delete the entire pin group
+```
