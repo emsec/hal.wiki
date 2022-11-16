@@ -47,17 +47,36 @@ top.get_parent_module()                            # return None
 top.get_gate_by_id(4)                              # get gate with ID 4 from top module if present within the module
 ```
 
-# (OUTDATED) Managing Nets
+# Managing Nets
 
-The nets within a module are dynamically classified depending on the gates contained within the module. Nets can either be inputs, outputs, or internal to the module. However, a net may fall into multiple of these categories at the same time. Input nets are all those nets that are either a global input to the netlist or have one of its sources outside of the module. Similarly, output nets either represent a global output or have at least one destination outside of the module. Internal nets do have at least one source and one destination within the module. Hence, a net with sources and destinations both inside and outside of the module is regarded as input, output, and internal. To access those nets, the functions `get_input_nets`, `get_output_nets`, and `get_internal_nets` each returning a list of nets are provided.
+The nets contained in a module are dynamically assigned depending on the gates belonging to the module. Nets can either be inputs, outputs, or internal to the module. Note that a net may also fall into multiple of these categories at the same time. Input nets are all nets that have a destination within the module and are either a global input to the netlist or have at least one of their sources outside of the module. Similarly, output nets have a source within the module and are either a global netlist output or have at least one destination outside of the module. Internal nets do have at least one source and one destination within the module, but may have additional outside connections. Hence, a net with sources and destinations both inside and outside of the module is regarded as input, output, and internal. To access those nets, the functions `get_input_nets`, `get_output_nets`, and `get_internal_nets` each return a respective list of nets. To get all nets that have at least one source or one destination within the module, `get_nets` may be used. Additionally, to check whether a net is an input, output, or internal net, the functions `is_input_net`, `is_output_net`, `is_internal_net` are provided.
 
 ```python
+nets = m.get_nets()                     # get all nets of the module
 input_nets = m.get_input_nets()         # get all input nets of the module
 internal_nets = m.get_internal_nets()   # get all internal nets of the module
 ```
 
-Additional functions to operate on the port names of a module are available, though will not be discussed in detail here. For additional information on these, refer to the Python API documentation.
+# Managing Pins
+Similar to [gate-type](Gate Types), modules also feature pins through which they are connected to surrounding circuitry. Each `ModulePin` is assigned an ID unique within the owning module, a name, a direction, a type, and a net. Usually, module pins are automatically assigned whenever gates are added or removed to/from the respective module. Manual creation of module pins is usually not desirable and hence strongly discouraged. However, names and types of the pins may be changed on demand.
 
-# (TODO) Managing Pins
+The pins of a module can be retrieved using `get_pins` by optionally providing a filter function. If only the names of the pins are required, `get_pin_names` may be used. Similar short-hand functions are provided to only retrieve input or output pins (including inout pins): `get_input_pins`, `get_input_pin_names`, `get_output_pins`, and `get_output_pin_names`.
+
+```python
+pins = m.get_pins()                                                     # get all pins of module `m`
+input_pins = m.get_input_pins()                                         # get input pins of module `m`
+data_pins = m.get_pins(lambda p: p.get_type() == hal_py.PinType.data)   # get pins of type `data` of module `m`
+```
+
+The ID, name, direction, type, and net associated with a pin can be retrieved using `get_id`, `get_name`, `get_direction`, `get_type`, and `get_net` of class `ModulePin` respectively. To change the name or type of a module pin, use `set_pin_name` and `set_pin_type` provided by the `Module` class.
+
+```python
+some_pin = m.get_pin_by_id(1)              # get pin with ID 1 of module `m`
+pin_name = some_pin.get_name()             # get the name of the pin
+pin_direction = some_pin.get_direction()   # get the direction of the pin
+pin_type = some_pin.get_type()             # get the type of the pin
+m.set_pin_name(some_pin, "new name")       # set the name of the pin to `"new name"`
+```
 
 # (TODO) Managing Pin Groups
+Module pins may be grouped in a `ModulePinGroup`.
