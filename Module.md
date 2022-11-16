@@ -63,19 +63,28 @@ Similar to [gate types](Gate-Type), modules also feature pins through which they
 The pins of a module can be retrieved using `get_pins` by optionally providing a filter function. If only the names of the pins are required, `get_pin_names` may be used. Similar short-hand functions are provided to only retrieve input or output pins (including inout pins): `get_input_pins`, `get_input_pin_names`, `get_output_pins`, and `get_output_pin_names`.
 
 ```python
-pins = m.get_pins()                                                     # get all pins of module `m`
-input_pins = m.get_input_pins()                                         # get input pins of module `m`
-data_pins = m.get_pins(lambda p: p.get_type() == hal_py.PinType.data)   # get pins of type `data` of module `m`
+pins = m.get_pins()                                                     # get all pins of module m
+input_pins = m.get_input_pins()                                         # get input pins of module m
+data_pins = m.get_pins(lambda p: p.get_type() == hal_py.PinType.data)   # get pins of type 'data' of module m
+```
+
+Furthermore, pins can be retrieved using their ID, name, or the associated net using `get_pin_by_id`, `get_pin_by_name`, and `get_pin_by_net`. 
+
+```python
+pin_by_id = m.get_pin_by_id(3)            # get pin with ID 3 of module m
+pin_by_name = m.get_pin_by_name("A")      # get pin with name "A" of module m
+some_net = netlist.get_net_by_id(5)       # get net with ID 5
+pin_by_net = m.get_pin_by_net(some_net)   # get pin associated with net with ID 5 of module m
 ```
 
 The ID, name, direction, type, and net associated with a pin can be retrieved using `get_id`, `get_name`, `get_direction`, `get_type`, and `get_net` of class `ModulePin` respectively. To change the name or type of a module pin, use `set_pin_name` and `set_pin_type` provided by the `Module` class.
 
 ```python
-some_pin = m.get_pin_by_id(1)              # get pin with ID 1 of module `m`
+some_pin = m.get_pin_by_id(1)              # get pin with ID 1 of module m
 pin_name = some_pin.get_name()             # get the name of the pin
 pin_direction = some_pin.get_direction()   # get the direction of the pin
 pin_type = some_pin.get_type()             # get the type of the pin
-m.set_pin_name(some_pin, "new name")       # set the name of the pin to `"new name"`
+m.set_pin_name(some_pin, "new name")       # set the name of the pin to "new name"
 ```
 
 # (TODO) Managing Pin Groups
