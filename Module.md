@@ -58,7 +58,7 @@ internal_nets = m.get_internal_nets()   # get all internal nets of the module
 ```
 
 # Managing Pins
-Similar to [gate-type](Gate Types), modules also feature pins through which they are connected to surrounding circuitry. Each `ModulePin` is assigned an ID unique within the owning module, a name, a direction, a type, and a net. Usually, module pins are automatically assigned whenever gates are added or removed to/from the respective module. Manual creation of module pins is usually not desirable and hence strongly discouraged. However, names and types of the pins may be changed on demand.
+Similar to [gate types](Gate-Type), modules also feature pins through which they are connected to surrounding circuitry. Each `ModulePin` is assigned an ID unique within the owning module, a name, a direction, a type, and a net. Usually, module pins are automatically assigned whenever gates are added or removed to/from the respective module. Manual creation of module pins is usually not desirable and hence strongly discouraged. However, names and types of the pins may be changed on demand.
 
 The pins of a module can be retrieved using `get_pins` by optionally providing a filter function. If only the names of the pins are required, `get_pin_names` may be used. Similar short-hand functions are provided to only retrieve input or output pins (including inout pins): `get_input_pins`, `get_input_pin_names`, `get_output_pins`, and `get_output_pin_names`.
 
