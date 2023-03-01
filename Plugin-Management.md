@@ -2,7 +2,7 @@ _Features described in this section are not available in master yet but can be t
 
 Loading all available plugins prior to opening GUI window consumes a lot of time and is not necessary for most use cases. Therefore a more flexible plugin management has been developed allowing the user to customize the HAL system by loading exactly the plugins he needs. Additionally it is now possible to load, reload, or unload plugins at any time during a HAL session. The management page also provides a quick overview about available plugins and their purpose and CLI extensions (if any).
 
-[[wiki_images/plugin_manager/open_plugin_manager.png]]
+[[../wiki_images/plugin_manager/open_plugin_manager.png]]
 The plugin manager gets opened either by either selecting `Help -> Plugin Manager` from main menu or by clicking the plugin icon next to settings icon. The plugin manager gets closed by `Cancel`. Plugins might contribute GUI extensions which are enabled the moment a netlist is loaded. Activating the GUI extension menu for a given plugin will also return to the main view and graphical netlist.
 
 [[wiki_images/plugin_manager/plugin_manager_table.png]]
