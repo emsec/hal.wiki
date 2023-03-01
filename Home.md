@@ -30,6 +30,7 @@
     * [Python GUI API](Python-GUI-API) - Interact with GUI selections via python.
     * [Python Thread](Python-Thread) - Running Python interpreter in background thread.
     * [Settings](Settings) - Settings for the HAL GUI.
+    * [Plugin Management](Plugin-Management) - Manage plugins from GUI.
   
 * Advanced Functionalities
   * [Provided Plugins](Provided-Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
