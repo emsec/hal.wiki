@@ -24,14 +24,22 @@ Running dataflow analysis using `Dataflow.analyze` produces an object of class `
 
 ```python
 res = dataflow.Dataflow.analyze(netlist)
-res.get_groups()                      # returns all register groups as a dictionary from group ID to a set of the gates contained in the group
-res.get_gates_of_group(3)             # returns all gates belonging to the register group with ID 3
-res.get_group_id_of_gate(some_gate)   # returns the ID of the register group that the given gate belongs to
-res.get_group_predecessors(3)         # returns the predecessor register groups of the group with ID 3 as a set of group IDs
-res.get_group_successors(3)           # returns the successor register groups of the group with ID 3 as a set of group IDs
+res.get_groups()                                      # returns all register groups as a dictionary from group ID to a set of the gates contained in the group
+res.get_gates_of_group(3)                             # returns all gates belonging to the register group with ID 3
+res.get_group_id_of_gate(some_gate)                   # returns the ID of the register group that the given gate belongs to
+res.get_group_predecessors(3)                         # returns the predecessor register groups of the group with ID 3 as a set of group IDs
+res.get_group_successors(3)                           # returns the successor register groups of the group with ID 3 as a set of group IDs
+res.get_group_control_nets(3, hal_py.PinType.clock)   # returns a set of nets connected to the clock input of gates within group with ID 3
 ```
 
-Furthermore, `Dataflow.Result` provides functions to write the results to a file or even merge it into the netlist. All these function take an optional argument that allows to restrict them to only consider selected groups.
+Manual modifications can be applied to the result of dataflow analysis by merging or splitting existing register groups.
+
+```python
+merged_group = res.merge_groups([3, 4])                 # merges the groups with IDs 3 and 4
+split_groups = res.split_group(3, [gates_1, gates_2])   # splits group with ID 3 into a group containing 'gates_1' and another one containing 'gates_2'
+```
+
+Finally, `Dataflow.Result` provides functions to write the results to a file or even merge it into the netlist. All these function take an optional argument that allows to restrict them to only consider selected groups.
 
 ```python
 res = dataflow.Dataflow.analyze(netlist)
