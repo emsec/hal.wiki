@@ -16,6 +16,7 @@ config = dataflow.Dataflow.Configuration()\   # create a default configuration o
     .with_min_group_size(4)\                  # set minimum register size to 4
     .with_register_stage_identification()\    # enable register stage identification
     .with_known_groups(some_list_of_groups)   # provide previously identified register groups
+res = dataflow.Dataflow.analyze(netlist, config)
 ```
 
 Please note that registers smaller than the minimum register size may still be output if no larger register could be reconstructed, but will have low priority during the voting that is part of the dataflow analysis. Hence, if a larger register is plausible, it will be preferred by the algorithm. Furthermore, known groups may be provided as a list of [modules](Module), a list of [groupings](Grouping), a list of lists of [gates](Gate), or a list of lists of gate IDs.
