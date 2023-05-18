@@ -4,15 +4,15 @@
   * [Starting HAL](Starting-HAL) - Overview of the startup options provided by HAL.
   * [Core](Core) - The part of HAL that provides its underlying functionality.
     * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
+      * [Data Container](Data-Container) - A general structure to hold arbitrary data.
+      * [Gate](Gate) - Represents the functional or sequential building blocks of a netlist.
+      * [Net](Net) - Serves as a connection between gates within the netlist.
+      * [Module](Module) - Represents a functional unit of gates fulfilling a dedicated purpose.
+      * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
+      * [Endpoint](Endpoint) - The point where a net connects to a gate.
     * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
-    * [Gate Type](Gate-Type) - Specifies details of the underlying type of a gate.
+      * [Gate Type](Gate-Type) - Specifies details of the underlying type of a gate.
     * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
-    * [Data Container](Data-Container) - A general structure to hold arbitrary data.
-    * [Gate](Gate) - Represents the functional or sequential building blocks of a netlist.
-    * [Net](Net) - Serves as a connection between gates within the netlist.
-    * [Module](Module) - Represents a functional unit of gates fulfilling a dedicated purpose.
-    * [Grouping](Grouping) - Provides an easy way to group gates, nets, and modules.
-    * [Endpoint](Endpoint) - The point where a net connects to a gate.
     * [Netlist Utilities](Netlist-Utilities) - A set of utility functions operating on the netlist providing diverse functionality.
   * [GUI](GUI) - An in-depth description of the HAL GUI and its functionalities.
     * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
