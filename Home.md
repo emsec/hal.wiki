@@ -1,7 +1,7 @@
 * Getting Started
   * [Introduction to HAL](Introduction-to-HAL) - The idea of HAL and an overview of its core components.
-  * [Building HAL](Building-HAL) - How to build HAL on your own machine.
-  * [Starting HAL](Starting-HAL) - Overview of the startup options provided by HAL.
+    * [Building HAL](Building-HAL) - How to build HAL on your own machine.
+    * [Starting HAL](Starting-HAL) - Overview of the startup options provided by HAL.
   * [Core](Core) - The part of HAL that provides its underlying functionality.
     * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
       * [Data Container](Data-Container) - A general structure to hold arbitrary data.
