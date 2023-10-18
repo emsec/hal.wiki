@@ -36,6 +36,13 @@ The latter command will not only install all dependencies listed in the `Brewfil
 
 You can try using HAL directly on Windows using an Ubuntu 20.04 subsystem on WSL 2. After setting up WSL 2, follow the installation instructions for Ubuntu 20.04 and 22.04 provided above.
 
+In the new WSL 2, you can make use of the new graphical features and HAL should work out of the box.
+
+For WSL 1 follow the tips below:
+
+
+### WSL1 Troubleshooting
+
 To work with the HAL GUI, you will need to set up an XServer. Install [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) and run `Xlaunch` on your Windows machine. Now go to Ubuntu 20.04 and start HAL with GUI support using the command below. Note that the command assumes the `DISPLAY` to be at located at `localhost:0`. This will need adjustment on your machine. 
 
 
