@@ -11,11 +11,11 @@ res = dataflow.Dataflow.analyze(netlist)
 You can fine-tune the algorithm by enabling/disabling register stage identification, specifying register sizes most likely to be found within the analyzed netlist (e.g., `32` for a 32-bit CPU), setting the minimum register size, or providing already identified registers. This is done using the `Dataflow.Configuration` class as follows:
 
 ```python
-config = dataflow.Dataflow.Configuration()\   # create a default configuration object
-    .with_expected_sizes([32, 64])\           # set expected register sizes to 32 and 64
-    .with_min_group_size(4)\                  # set minimum register size to 4
-    .with_register_stage_identification()\    # enable register stage identification
-    .with_known_groups(some_list_of_groups)   # provide previously identified register groups
+config = dataflow.Dataflow.Configuration()              # create a default configuration object
+config = config.with_expected_sizes([32, 64])           # set expected register sizes to 32 and 64
+config = config.with_min_group_size(4)                  # set minimum register size to 4
+config = config.with_register_stage_identification()    # enable register stage identification
+config = config.with_known_groups(some_list_of_groups)  # provide previously identified register groups
 res = dataflow.Dataflow.analyze(netlist, config)
 ```
 
