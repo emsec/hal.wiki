@@ -45,6 +45,8 @@ namespace  hal
 	};
 } // namespace hal
 ```
+Here we first include all the necessary files. Our new Plugin Class is called `BarebonePlugin` and needs to be extended from the `BasePluginInterface` class. There are a few methods every plugin needs like `get_name`. In this example we furthermore create a custom method called `barebone_test`. This function is later used to showcase the Python bindings.
+
 All methods except `barebone_test()` are necessary functions of the provided `BasePluginInterface`.
 
 The actual functionality is implemented in the `barebone.cpp` file.
@@ -86,6 +88,7 @@ namespace hal
 
 } // namespace hal
 ```
+Here we add basic functionalities to the previous declared methods. Our custom `barebone_test` method just prints `Hello World!` to the console.
 
 ## Adding python bindings
 
@@ -140,6 +143,9 @@ namespace hal
 	}
 } // namespace hal
 ```
+Here we declare the python bindings. First we create a module for our functions. Here you can a custom documentation text in the upper `#ifdef` block. Just make sure to edit the module name from `barebone` to your name.
+After that we declare all the exposed functions. Remember to change all References to your plugin class from `BarebonePlugin` to your name. With `def_property_readonly`we can create read-only properties the plugin name or version. With `def`we can create functions. Remember that these only work on instances of this class.With `def_staic`we can create static functions for our class.
+In all these cases we need to define a name under which the function is callable in python and a reference to the corresponding plugin method. We can also use unnamed lambda functions here as shown in the `barebone_test`function. Here we also call the corresponding plugin method but also execute further code. In this example we return the string `Hello World Py`. So when we call this function in python we write `Hello World!`to the console and return `Hello World Py` to the python script.
 
 ## `CMakeLists.txt`
 
@@ -162,10 +168,11 @@ if(PL_BAREBONE OR BUILD_ALL_PLUGINS)
     )
 endif()
 ```
+Here `PL_BAREBONE`is used as a flag that can later be used to specify to cmake that we want to build this plugin. Change this to something unique (it is best to follow the hal standard of `PL_<your plugin name in all capital letters>`). You should edit the variables `BAREBONE_INC`, `BAREBONE_SRC`, `BAREBONE_PYTHON_SRC` accordingly. Here we just specify all the files we like to compile for this plugin. Remember to change the plugin name from `barebone`to your name.
 
 ## We are done
 
-Now you can build HAL using `cmake .. -DBUILD_ALL_PLUGINS=1` to automatically build your newly created plugin. You can also call it using python as followed:
+Now you can build HAL using `cmake .. -DBUILD_ALL_PLUGINS=1` or better just `cmake .. -DPL_BAREBONE=1` to build your newly created plugin. You can also call it using python as followed:
 
 ```python
 from hal_plugins.barebone import BarebonePlugin
