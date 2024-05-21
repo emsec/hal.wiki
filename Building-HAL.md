@@ -1,10 +1,10 @@
-HAL officially supports (and is tested for) Ubuntu 20.04 and 22.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS as well as Windows (via WSL 2).
+HAL officially supports (and is tested for) Ubuntu 22.04 and 24.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS as well as Windows (via WSL 2).
 
 # Build Instructions
 
-## Ubuntu 20.04 and 22.04
+## Ubuntu 22.04 and 24.04
 
-If you want to build HAL on Ubuntu 20.04 or 22.04, run the following commands:
+If you want to build HAL on Ubuntu 22.04 or 24.04, run the following commands:
 
 1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
 2. `./install_dependencies.sh` to install all required dependencies
@@ -34,7 +34,7 @@ The latter command will not only install all dependencies listed in the `Brewfil
 
 ## Windows
 
-You can try using HAL directly on Windows using an Ubuntu 20.04 subsystem on WSL 2. After setting up WSL 2, follow the installation instructions for Ubuntu 20.04 and 22.04 provided above.
+You can try using HAL directly on Windows using an Ubuntu subsystem on WSL 2. After setting up WSL 2, follow the installation instructions for Ubuntu 22.04 and 24.04 provided above.
 
 In the new WSL 2, you can make use of the new graphical features and HAL should work out of the box.
 
@@ -43,7 +43,7 @@ For WSL 1 follow the tips below:
 
 ### WSL1 Troubleshooting
 
-To work with the HAL GUI, you will need to set up an XServer. Install [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) and run `Xlaunch` on your Windows machine. Now go to Ubuntu 20.04 and start HAL with GUI support using the command below. Note that the command assumes the `DISPLAY` to be at located at `localhost:0`. This will need adjustment on your machine. 
+To work with the HAL GUI, you will need to set up an XServer. Install [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) and run `Xlaunch` on your Windows machine. Now go to Ubuntu and start HAL with GUI support using the command below. Note that the command assumes the `DISPLAY` to be at located at `localhost:0`. This will need adjustment on your machine. 
 
 
 Start the XServer/Xlaunch and select `One Large Window` and set the box `Disable Access Control`. 
@@ -52,7 +52,7 @@ Start the XServer/Xlaunch and select `One Large Window` and set the box `Disable
 `export LIBGL_ALWAYS_INDIRECT=1; export DISPLAY=$(grep -m 1 nameserver /etc/resolv.conf | awk '{print $2}'):0; ./bin/hal -g`
 
 
-You might also run in some firewall issues, have a look at this [`stackoverflow discussion`](https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2). You can always install an Ubuntu 22.04 VM.
+You might also run in some firewall issues, have a look at this [`stackoverflow discussion`](https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2). You can always install an Ubuntu VM.
 
 
 # CMake Options
