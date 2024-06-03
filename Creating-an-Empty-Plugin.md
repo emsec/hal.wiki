@@ -129,4 +129,4 @@ namespace hal
 }    // namespace hal
 ```
 
-This completes our empty and so far pretty useless example plugin. Check out TODO to find out how to implement some actual functionality.
+This completes our empty and so far pretty useless example plugin. Check out [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin) to find out how to implement some actual functionality.
