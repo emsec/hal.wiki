@@ -41,6 +41,7 @@
     * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
   * [Create your own Plugins](Custom-Plugins) (TODO)
     * [Standard Plugin](Creating-a-Standard-Plugin) (outdated)
+    * [Plugin Python Bindings](Plugin-Python-Bindings) (TODO)
     * [Netlist Parser](Creating-a-Netlist-Parser) (TODO)
     * [Netlist Writer](Creating-a-Netlist-Writer) (TODO)
     * [Gate Library Parser](Creating-a-Gate-Library-Parser) (TODO)
