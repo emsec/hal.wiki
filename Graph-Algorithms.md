@@ -73,5 +73,18 @@ graph_algorithm.get_neighborhood(graph, start_gates=[g2, g9], order=5, direction
 graph_algorithm.get_neighborhood(graph, start_vertices=[3, 7], order=3, direction=graph_algorithm.NetlistGraph.Direction.OUT, min_dist=2)
 ```
 
+## Shortest Paths
+
+## Subgraph
+
+A subgraph from an existing netlist graph can be computed using `get_subgraph` and by providing a list/set of gates/vertices that make up the subgraph.
+
+```python
+sg1 = graph_algorithm.get_subgraph(graph, {3, 5, 7, 8})   # subgraph from a set of vertices
+sg2 = graph_algorithm.get_subgraph(graph, [3, 5, 7, 8])   # subgraph from a list of vertices
+sg3 = graph_algorithm.get_subgraph(graph, {g3, g4, g5})   # subgraph from a set of gates
+sg4 = graph_algorithm.get_subgraph(graph, [g3, g4, g5])   # subgraph from a list of gates
+```
+
 ## Additional Algorithms
 The `igraph` framework provides a rich set of other graph algorithms that have not yet been added to HAL. However, the `graph_algorithm` plugin can be easily extended since most of igraph's algorithms only require the graph object as input, which is already available from within the `NetlistGraph` object. Many of the other utility functions required to prepare the parameters for these not-yet-supported algorithms are also readily available.
