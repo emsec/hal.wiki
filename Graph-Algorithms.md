@@ -1,49 +1,77 @@
-The **graph algorithm** plugin provides several algorithms used in graph theory based on the igraph framework's implementation. All functions in this plugin handle the interactions with igraph, so the user does not have to deal with the internal igraph functions and structures. The netlist is internally converted to a directed igraph object, where the gates represent the nodes/vertices and the nets the edges. The plugin can be easily extended since most of the igraph framework's algorithms usually only require the graph object as input.
+The **graph algorithm** plugin provides several algorithms used in graph theory based on the igraph framework. The netlist is converted to `NetlistGraph` object that encapsulates an igraph object. The primary advantage of translating the netlist into a native graph object before executing respective algorithms is speed, as libraries such as igraph are optimized to perform such operations even on huge graphs efficiently. The gates of the netlist represent the nodes/vertices and the nets between gates are make up the edges. Vertices are represented by a range of consecutive integers starting at `0`.
 
-The graph algorithm plugin is built automatically and usually does not need any extra flags during the build process. However, to explicitly build or not build the plugin, the user can use the `-DPL_GRAPH_ALGORITHM=1` flag.
+The `graph_algorithm` plugin is built by default and can be excluded from the build process using the `-DPL_GRAPH_ALGORITHM=0` flag in the `cmake` command.
 
-# Loading the Plugin
+# Converting a Netlist to a Graph
 
-Similar to all other plugins, the graph algorithm plugin can be loaded using the following Python snippet:
-
-```python
-from hal_plugins import graph_algorithm
-
-pl_ga = hal_py.plugin_manager.get_plugin_instance("graph_algorithm")
-```
-
-
-# Executing different graph algorithms
-All available algorithms with their different input parameters can be found in the documentation ( [C++](https://emsec.github.io/hal/doc/) / [python](https://emsec.github.io/hal/pydoc/) )
-
-## Strongly Connected Components
-The following snippet identifies strongly connected components using the igraph implementation. The function returns a list of lists containing the identified components. The output can, for example, be used to generate modules or groupings:
-
+Converting a HAL netlist into a netlist graph is straight-forward using the `NetlistGraph.from_netlist` function. It will automatically translate all gates into vertices and all nets into edges and return a `NetlistGraph` object to operate on.
 
 ```python
 from hal_plugins import graph_algorithm
-graph_algorithms = hal_py.plugin_manager.get_plugin_instance("graph_algorithm")
 
-# delete all existing modules
-for m in netlist.get_modules(): netlist.delete_module(m)
-
-# get all strongly connected components
-scc = graph_algorithms.get_strongly_connected_components(netlist)
-
-# generate modules
-counter = 0
-for component in scc:
-    if len(component) < 2: continue # note that single nodes form - per definition - a strongly connected component
-    counter += 1
-    netlist.create_module("candidate " + str(counter), netlist.get_top_module(), list(component))
+graph = graph_algorithm.NetlistGraph.from_netlist(netlist)
 ```
 
-![Example Execution of the SCC Algorithm](https://github.com/emsec/hal/blob/master/wiki_images/graph_algorithms/scc.png)
+Now you can, for example, get the number of vertices and edges of the graph to check whether the translation is correct. Please note that nets with many sources or destinations will be translated into multiple edges.
 
-## Clustering algorithms
-We implemented several wrappers for a wide range of different clustering algorithms. We currently support the `louvain` method, `spinglass`, `multilevel` and `fast greedy`. See the documentation for more calls.
+```python
+num_v = graph.get_num_vertices()
+num_e = graph.get_num_edges()
+```
 
-## Implementing further algorithms
-The implementation of further algorithms based on the igraph representation is straightforward. It always follows the same pattern ([example](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/src/graph/strongly_connected_components.cpp)). The wrapper has to be implemented in C++ but can be called from python by implementing a pybind.
+## Translating Between Vertices and Gates
 
-First, the igraph object has to be created, then the call to the igraph framework is prepared, and finally, the igraph output has to mapped back to the HAL. For easy conversion between the igraph and HAL world we provide helper functions (see `get_igraph_directed` and `get_memberships_for_hal` in [plugin_graph_algorithm.h](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/include/graph_algorithm/plugin_graph_algorithm.h)). Finally, to use the function from the python shell or editor a pybind has to be added (see [python_binding.cpp](https://github.com/emsec/hal/blob/master/plugins/graph_algorithm/python/python_bindings.cpp)). 
+The plugin comes with various short-hand functions to translate between gates and vertices. To convert vertices to gates, one can use `get_gate_from_vertex` and `get_gates_from_vertices`. For the inverse translation from gates to vertices, `get_vertex_from_gate` and `get_vertices_from_gates` may be used.
+
+```python
+g = graph.get_gate_from_vertex(3)                  # get a HAL gate corresponding to the given vertex ID
+gs = graph.get_gates_from_vertices({3, 6, 9})      # get a list of HAL gates corresponding to the given vertex IDs
+v = graph.get_vertex_from_gate(g0)                 # get a vertex ID corresponding to the given HAL gate
+vs = graph.get_vertices_from_gates({g0, g1, g2})   # get a list of vertex IDs corresponding to the given HAL gates
+```
+
+## Creating User-Defined Edges
+
+The user may opt to not convert all nets of the netlist to edges, for example because they want to create edges only between flip-flops that are connected through combinational logic to create a flip-flop abstraction of the netlist. In such a case, they can create a graph containing only the gates of the netlist as vertices, but no edges in between them at all, using `NetlistGraph.from_netlist_no_edges`. Then, the user can create only the desired edges using `add_edges` by providing either pairs of vertices or gates.
+
+```python
+graph = graph_algorithm.NetlistGraph.from_netlist_no_edges(netlist)
+graph.add_edges([(1, 3), (2, 7)])       # add edges by specifying vertex pairs
+graph.add_edges([(g0, g4), (g3, g6)])   # add edges by specifying gate pairs
+```
+
+Similarly, edges can also be deleted from a graph using `delete_edges` by providing either pairs of vertices or gates.
+
+```python
+graph.delete_edges([(1, 3)])
+graph.delete_edges([(g0, g4)])
+```
+
+# Executing Graph Algorithms
+
+So far, the `graph_algorithm` plugin implements algorithms to compute:
+* (strongly) connected components
+* neighborhoods
+* shortest paths
+* subgraphs
+
+## (Strongly) Connected Component
+
+To compute connected components or strongly connected components, `get_connected_components` may be used. It takes as argument the netlist graph object and `strong=False` for (weakly) connected components and `strong=True` for strongly connected components. It returns a list of components with each component being a list of vertices.
+
+```python
+comp_w = graph_algorithm.get_connected_components(graph, strong=False)   # compute (weakly) connected components
+comp_s = graph_algorithm.get_connected_components(graph, strong=True)    # compute strongly connected components
+```
+
+## Neighborhoods
+
+The `k`-th neighborhood of a vertex are all the vertices that can be reached from that vertex in at most k steps. To compute the neighborhood of a multiple vertices at the same time, `get_neighborhood` may be used. The function takes as input the graph, a list of either start gates or vertices from which the neighborhoods shall be computed, the order of the neighborhoods to compute aka. the parameter `k`, and the direction. When choosing `graph_algorithm.NetlistGraph.Direction.IN`, the neighborhoods are explored toward the vertex inputs, for `graph_algorithm.NetlistGraph.Direction.OUT` they are explored toward the outputs of each vertex. Also, `graph_algorithm.NetlistGraph.Direction.ALL` may be specified to treat the graph as undirected. Furthermore, a `min_dist` parameter may be provided to discard all gates that can be reached with less than `min_dist` steps.
+
+```python
+graph_algorithm.get_neighborhood(graph, start_gates=[g2, g9], order=5, direction=graph_algorithm.NetlistGraph.Direction.IN)
+graph_algorithm.get_neighborhood(graph, start_vertices=[3, 7], order=3, direction=graph_algorithm.NetlistGraph.Direction.OUT, min_dist=2)
+```
+
+## Additional Algorithms
+The `igraph` framework provides a rich set of other graph algorithms that have not yet been added to HAL. However, the `graph_algorithm` plugin can be easily extended since most of igraph's algorithms only require the graph object as input, which is already available from within the `NetlistGraph` object. Many of the other utility functions required to prepare the parameters for these not-yet-supported algorithms are also readily available.
