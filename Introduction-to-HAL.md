@@ -10,7 +10,7 @@ With HAL, we want to establish a common ground for researchers and analysts alik
 - **Stability** is ensured via a rich test suite
 
 HAL is actively developed by the Embedded Security group of the [Max Planck Institute for Security and Privacy](https://www.mpi-sp.org).
-Apart from multiple research projects, it is also used in our university lecture [Introduction to Hardware Reverse Engineering](https://www.ei.ruhr-uni-bochum.de/studium/lehrveranstaltungen/832/).
+Apart from multiple research projects, it is also used in our university lecture "Introduction to Hardware Reverse Engineering".
 
 # GUI
 While the core functionality of HAL resides within the so called HAL [core](Core) and is available only via the [C++](https://emsec.github.io/hal/doc/) and [Python](https://emsec.github.io/hal/pydoc/) APIs, the [GUI](GUI) provides an easy interface for users to interact with the [netlist](Netlist). It provides a graphical representation of the netlist enabling the user to navigate through the sea-of-gates or even manipulate it during investigation. Providing a set of widgets, it gives access to all kinds of information about the netlist and its components. Additionally, it provides access to the Python API via an embedded Python editor and a respective shell.
