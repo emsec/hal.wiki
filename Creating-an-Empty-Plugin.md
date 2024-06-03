@@ -95,7 +95,7 @@ namespace hal
 }    // namespace hal
 ```
 
-To actually implement these functions, let's head over to `plugin_example.cpp`. Before we implement the functions from the header file, we need to implement the `create_plugin_instance` function defined in `include/hal_core/plugin_system/plugin_interface_base.h`. This way we ensure that our plugin can actually be instantiated at runtime using the function `plugin_manager::get_plugin_instance` (or `PluginManager.get_plugin_instance` via Python). While it may not always be necessary to get the plugin instance at runtime, our plugin should still support it. Afterwards, we simply implement the functions from the header and return the respective strings for name, version, and description as well as an empty set for dependencies since our plugins does not (yet) have any.
+To actually implement these functions, let's head over to `plugin_example.cpp`. Before we implement the functions from the header file, we need to implement the `create_plugin_instance` function defined in `include/hal_core/plugin_system/plugin_interface_base.h`. This way we ensure that our plugin can actually be instantiated at runtime using the function `plugin_manager::get_plugin_instance` (or `PluginManager.get_plugin_instance` via Python). While it may not always be necessary to get the plugin instance at runtime, our plugin should still support it to comply with the HAL plugin API. Afterwards, we simply implement the functions from the header and return the respective strings for name, version, and description as well as an empty set for dependencies since our plugins does not (yet) have any.
 
 ```
 #include "example/plugin_example.h"
