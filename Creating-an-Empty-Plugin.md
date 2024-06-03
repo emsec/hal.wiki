@@ -29,7 +29,7 @@ if(PL_EXAMPLE OR BUILD_ALL_PLUGINS)
 endif()
 ```
 
-The `ON` in the first line will enable the plugin by default. If you do not expect many users will need this plugin, set this to `OFF` so that your plugin is only build if the user explicitly asks for it to be build. See [Building HAL](Building-HAL#cmake-options) for how to enable/disable individual plugins during the build process. This helps keep the HAL build times low. The lines with `hal_add_plugin` actually register the plugin with the HAL build system, which relies on `cmake` to coordinate the build process.
+The `ON` in the first line will enable the plugin by default. If you do not expect many users will need this plugin, set this to `OFF` so that your plugin is only build if the user explicitly asks for it to be build. See [Building HAL](Building-HAL#cmake-options) for how to enable/disable individual plugins during the build process. Disabling plugins when building HAL helps keep the build times low. The lines with `hal_add_plugin` actually register the plugin with the HAL build system, which relies on `cmake` to coordinate the build process.
 
 Now that we have this figured out, let's take care of `plugin_example.h`. This file is the header that actually implements the HAL plugin API and makes sure that HAL can interact with the plugin. As a bare minimum, a name and a version must be provided for the plugin. We also strongly encourage to give a description and explicitly define dependencies on other plugins, even if none exist. The way this is done is by creating a class, e.g., `ExamplePlugin`, that inherits from `BasePluginInterface` and overwrites the respective methods as in the example below. All of this needs to be done within the `hal` namespace and should be properly documented.
 
