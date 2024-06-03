@@ -11,7 +11,7 @@ config = config.with_flip_flops()
 res = dataflow.analyze(config)
 ```
 
-You can fine-tune the algorithm by enabling/disabling register stage identification, specifying register sizes most likely to be found within the analyzed netlist (e.g., `32` for a 32-bit CPU), setting the minimum register size, or providing already identified registers. This is done using the `Dataflow.Configuration` class as follows:
+You can fine-tune the algorithm by enabling/disabling register stage identification, specifying register sizes most likely to be found within the analyzed netlist (e.g., `32` for a 32-bit CPU), setting the minimum register size, or providing already identified registers. This is done using the `dataflow.Configuration` class as follows:
 
 ```python
 config = dataflow.Configuration(netlist)                # create a default configuration object
@@ -25,7 +25,7 @@ res = dataflow.analyze(config)
 
 Please note that registers smaller than the minimum register size may still be output if no larger register could be reconstructed, but will have low priority during the voting that is part of the dataflow analysis. Hence, if a larger register is plausible, it will be preferred by the algorithm. Furthermore, known groups may be provided as a list of [modules](Module), a list of [groupings](Grouping), a list of lists of [gates](Gate), or a list of lists of gate IDs.
 
-Running dataflow analysis using `Dataflow.analyze` produces an object of class `Dataflow.Result` that enables interaction with its results. It allows access to the register groups and provides a set of utility functions to perform simple operations on the result, as shown below:
+Running dataflow analysis using `dataflow.analyze` produces an object of class `dataflow.Result` that enables interaction with its results. It allows access to the register groups and provides a set of utility functions to perform simple operations on the result, as shown below:
 
 ```python
 res = dataflow.analyze(config)
@@ -44,7 +44,7 @@ merged_group = res.merge_groups([3, 4])                 # merges the groups with
 split_groups = res.split_group(3, [gates_1, gates_2])   # splits group with ID 3 into a group containing 'gates_1' and another one containing 'gates_2'
 ```
 
-Finally, `Dataflow.Result` provides functions to write the results to a file or even merge it into the netlist. All these function take an optional argument that allows to restrict them to only consider selected groups.
+Finally, `dataflow.Result` provides functions to write the results to a file or even merge it into the netlist. All these function take an optional argument that allows to restrict them to only consider selected groups.
 
 ```python
 res = dataflow.analyze(config)
