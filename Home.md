@@ -31,19 +31,20 @@
   * [Python Thread](Python-Thread) - Running Python interpreter in background thread.
   * [Settings](Settings) - Settings for the HAL GUI.
   * [Plugin Management](Plugin-Management) - Manage plugins from GUI.
-* Plugins
-  * [Provided Plugins](Provided-Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
-    * [Gate Library Files](Gate-Library-Files) - The gate libraries supported by HAL by default.
-    * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulation framework with integrated viewer for waveform analysis.
-    * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
-    * [Dataflow Analysis](Dataflow-Analysis) - A tool used to automatically analyze the flow of data through the netlist. (WIP)
-    * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist. (WIP)
-    * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
-    * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
-  * [Create your own Plugins](Custom-Plugins) 
-    * [Creating an Empty Plugin](Creating-an-Empty-Plugin)
-    * [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin) (WIP)
-    * [Creating Python Bindings for a Plugin](Creating-Python-Bindings-for-a-Plugin) (WIP)
+* [Provided Plugins](Provided-Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
+  * [Gate Library Files](Gate-Library-Files) - The gate libraries supported by HAL by default.
+  * [Netlist Preprocessing](Netlist-Preprocessing) (WIP)
+  * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
+  * [Dataflow Analysis](Dataflow-Analysis) - A tool used to automatically analyze the flow of data through the netlist. (WIP)
+  * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist. (WIP)
+  * [Bitorder Propagation](Bitorder-Propagation) (WIP)
+  * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulation framework with integrated viewer for waveform analysis.
+  * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
+  * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
+* [Create your own Plugins](Custom-Plugins) 
+  * [Creating an Empty Plugin](Creating-an-Empty-Plugin)
+  * [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin) (WIP)
+  * [Creating Python Bindings for a Plugin](Creating-Python-Bindings-for-a-Plugin) (WIP)
   * outdated:
     * [Standard Plugin](Creating-a-Standard-Plugin) (outdated)
     * [Netlist Parser](Creating-a-Netlist-Parser) (TODO)
