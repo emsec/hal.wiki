@@ -39,10 +39,10 @@
     * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist.
     * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
     * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
-  * [Create your own Plugins](Custom-Plugins) (TODO)
+  * [Create your own Plugins](Custom-Plugins) 
     * [Creating an Empty Plugin](Creating-an-Empty-Plugin)
-    * [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin)
-    * [Creating Python Bindings for a Plugin](Creating-Python-Bindings-for-a-Plugin)
+    * [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin) (WIP)
+    * [Creating Python Bindings for a Plugin](Creating-Python-Bindings-for-a-Plugin) (WIP)
   * outdated:
     * [Standard Plugin](Creating-a-Standard-Plugin) (outdated)
     * [Netlist Parser](Creating-a-Netlist-Parser) (TODO)
