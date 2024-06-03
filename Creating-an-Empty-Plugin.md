@@ -128,3 +128,5 @@ namespace hal
     }
 }    // namespace hal
 ```
+
+This completes our empty and so far pretty useless example plugin. Check out TODO to find out how to implement some actual functionality.
