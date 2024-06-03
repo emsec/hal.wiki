@@ -37,7 +37,7 @@
     * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulation framework with integrated viewer for waveform analysis.
     * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
     * [Dataflow Analysis](Dataflow-Analysis) - A tool used to automatically analyze the flow of data through the netlist.
-    * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist.
+    * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist. (WIP)
     * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
     * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
   * [Create your own Plugins](Custom-Plugins) 
