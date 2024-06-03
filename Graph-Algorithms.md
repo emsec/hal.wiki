@@ -75,9 +75,19 @@ graph_algorithm.get_neighborhood(graph, start_vertices=[3, 7], order=3, directio
 
 ## Shortest Paths
 
+Either one or all shortest paths starting at a `from_gate` and leading to one or many `to_gates` can be computed using `get_shortest_paths` or `get_all_shortest_paths`. If multiple `to_gates` are given, one (or all) shortest path is returned for each of the `to_gates`. Instead of gates, vertices may also be provided. Furthermore, a direction must be specified similar to [Neighborhoods](Neighborhoods).
+
+```python
+# two shortest paths will be returned, one from g2 to g7 and one from g2 to g9
+graph_algorithm.get_shortest_paths(graph, g2, [g7, g9], direction=graph_algorithm.NetlistGraph.Direction.OUT)
+
+# all shortest paths from vertex 3 to 9 will be returned
+graph_algorithm.get_all_shortest_paths(graph, 3, [9], direction=graph_algorithm.NetlistGraph.Direction.OUT)
+```
+
 ## Subgraph
 
-A subgraph from an existing netlist graph can be computed using `get_subgraph` and by providing a list/set of gates/vertices that make up the subgraph.
+A subgraph from an existing netlist graph can be computed using `get_subgraph` and by providing a list/set of gates/vertices that make up the subgraph. In all cases, a new `NetlistGraph` object corresponding to the same netlist is returned.
 
 ```python
 sg1 = graph_algorithm.get_subgraph(graph, {3, 5, 7, 8})   # subgraph from a set of vertices
