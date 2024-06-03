@@ -66,23 +66,26 @@ comp_s = graph_algorithm.get_connected_components(graph, strong=True)    # compu
 
 ## Neighborhoods
 
-The `k`-th neighborhood of a vertex are all the vertices that can be reached from that vertex in at most k steps. To compute the neighborhood of a multiple vertices at the same time, `get_neighborhood` may be used. The function takes as input the graph, a list of either start gates or vertices from which the neighborhoods shall be computed, the order of the neighborhoods to compute aka. the parameter `k`, and the direction. When choosing `graph_algorithm.NetlistGraph.Direction.IN`, the neighborhoods are explored toward the vertex inputs, for `graph_algorithm.NetlistGraph.Direction.OUT` they are explored toward the outputs of each vertex. Also, `graph_algorithm.NetlistGraph.Direction.ALL` may be specified to treat the graph as undirected. Furthermore, a `min_dist` parameter may be provided to discard all gates that can be reached with less than `min_dist` steps.
+The `k`-th neighborhood of a vertex are all the vertices that can be reached from that vertex in at most k steps. To compute the neighborhood of a multiple vertices at the same time, `get_neighborhood` may be used. The function takes as input the graph, a list of either start gates or vertices from which the neighborhoods shall be computed, the order of the neighborhoods to compute aka. the parameter `k`, and the direction. When choosing `graph_algorithm.NetlistGraph.Direction.IN`, the neighborhoods are explored toward the vertex inputs, for `graph_algorithm.NetlistGraph.Direction.OUT` they are explored toward the outputs of each vertex. Also, `graph_algorithm.NetlistGraph.Direction.ALL` may be specified to treat the graph as undirected. Furthermore, a `min_dist` parameter may be provided to discard all gates that can be reached with less than `min_dist` steps. A list of neighborhoods is returned, one for each start gate or vertex. Each neighborhood consists of a list of vertices.
 
 ```python
-graph_algorithm.get_neighborhood(graph, start_gates=[g2, g9], order=5, direction=graph_algorithm.NetlistGraph.Direction.IN)
-graph_algorithm.get_neighborhood(graph, start_vertices=[3, 7], order=3, direction=graph_algorithm.NetlistGraph.Direction.OUT, min_dist=2)
+# returns neighborhoods of order 5 for g2 and g9
+neighs_1 = graph_algorithm.get_neighborhood(graph, start_gates=[g2, g9], order=5, direction=graph_algorithm.NetlistGraph.Direction.IN)
+
+# returns neighborhoods of order 3 for vertices 3 and 7 with including all vertices of a minimal distance of 2
+neighs_2 = graph_algorithm.get_neighborhood(graph, start_vertices=[3, 7], order=3, direction=graph_algorithm.NetlistGraph.Direction.OUT, min_dist=2)
 ```
 
 ## Shortest Paths
 
-Either one or all shortest paths starting at a `from_gate` and leading to one or many `to_gates` can be computed using `get_shortest_paths` or `get_all_shortest_paths`. If multiple `to_gates` are given, one (or all) shortest path is returned for each of the `to_gates`. Instead of gates, vertices may also be provided. Furthermore, a direction must be specified similar to [Neighborhoods](Neighborhoods).
+Either one or all shortest paths starting at a `from_gate` and leading to one or many `to_gates` can be computed using `get_shortest_paths` or `get_all_shortest_paths`. If multiple `to_gates` are given, one (or all) shortest path is returned for each of the `to_gates`. Instead of gates, vertices may also be provided. Furthermore, a direction must be specified similar to [Neighborhoods](Neighborhoods). A list of shortest paths is returned with each shortest path being a list of vertices.
 
 ```python
 # two shortest paths will be returned, one from g2 to g7 and one from g2 to g9
-graph_algorithm.get_shortest_paths(graph, g2, [g7, g9], direction=graph_algorithm.NetlistGraph.Direction.OUT)
+sps_1 = graph_algorithm.get_shortest_paths(graph, g2, [g7, g9], direction=graph_algorithm.NetlistGraph.Direction.OUT)
 
 # all shortest paths from vertex 3 to 9 will be returned
-graph_algorithm.get_all_shortest_paths(graph, 3, [9], direction=graph_algorithm.NetlistGraph.Direction.OUT)
+sps_2 = graph_algorithm.get_all_shortest_paths(graph, 3, [9], direction=graph_algorithm.NetlistGraph.Direction.OUT)
 ```
 
 ## Subgraph
