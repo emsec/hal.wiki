@@ -45,7 +45,7 @@ res = dataflow.analyze(config)
 
 ## Beyond Registers
 
-Ever since the publication of the original paper, DANA has been extended to operate not only on flip-flops and their control pins, but also on any user-specified gate type. The function `config.with_gate_types` can be used to provide the target gate type and with `config.with_control_pin_types` the corresponding control pins can be set. This way, DANA could for example be used to reconstruct word-level multiplexers from individual MUX gates using their select inputs.
+Ever since the publication of the original paper, DANA has been extended to operate not only on flip-flops and their control pins, but also on any user-specified gate type. The function `config.with_gate_types()` can be used to provide the target gate type and with `config.with_control_pin_types()` the corresponding control pins can be set. This way, DANA could for example be used to reconstruct word-level multiplexers from individual MUX gates using their select inputs.
 
 ```python
 config = dataflow.Configuration(netlist)
