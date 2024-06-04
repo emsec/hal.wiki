@@ -77,11 +77,11 @@ config.min_register_size = 10
 candidates = hawkeye.detect_candidates(netlist, [config], min_state_size=40)
 ```
 
-_TODO:_ how to operate on candidates (get size, input/output registers)
+Once state register candidates have been discovered, they can be passed on to HAWKEYE's round function analysis to, e.g., search for S-boxes. However, using `get_in_reg()` and `get_out_reg()`, the input and output registers associated with the register candidate can be retrieved, e.g., to create respective modules in the netlist.
 
 # Isolate Round Function
 
-_TODO:_ round candidate holds partial copy of netlist, so not the same gates in registers and state logic as in original one
+To isolate the round function for further analysis, the register candidates can be passed to `RoundCandidate.from_register_candidate()` to construct a round function candidate. This will first create a partial deep copy of the original netlist under analysis, with the copy comprising only the gates of the state input and output registers as well as the combinational logic in between. In case of a round-based implementation, the input register is often identical to the output register, which would require handling of some edge cases further down the line. Hence, while copying the partial netlist, HAWKEYE also duplicates this register and reconnects the round function logic to ensure that input and output register are distinct. 
 
 ```python
 round_candidates = list()
@@ -90,6 +90,8 @@ for c in candidates:
     rc = hawkeye.RoundCandidate.from_register_candidate(c)
     round_candidates.append(rc)
 ```
+
+While creating a round function candidate, HAWKEYE will also annotate its state input and output nets, any control nets, and other nets (e.g., plaintext and (round)key) feeding into the combinational round function logic. Please note that, while these nets can be retrieved using `get_state_inputs()`, `get_state_outputs()`, `get_control_inputs()`, and `get_other_inputs()`, they will be from the copied netlist and additional steps need to be taken to map them to the original netlist. To this end, the gate and net IDs can be used, as they should be identical to the ones used in the original netlist (with the exception of the output register in case of a round-based implementation, since it is a duplicate of the input register).
 
 # Locate and Identify S-Boxes
 
