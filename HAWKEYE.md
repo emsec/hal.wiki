@@ -10,7 +10,7 @@ For HAWKEYE to be functional, all gate types used by the netlist under analysis 
 As HAWKEYE cannot currently handle combinational gates with multiple outputs, such gates must be split into two or more separate gates beforehand. For example, Xilinx 7-series FPGAs feature `LUT6_2` gates that can implement a `LUT5` alongside a `LUT6`. Before running HAWKEYE, we need to split these LUTs up using the `split_luts` function from the `xilinx_toolbox` plugin. Furthermore, we remove fan-in endpoints from LUTs if they do not contribute to their implemented Boolean function to aid structural analysis using `remove_unused_lut_inputs` from the `netlist_preprocessing` plugin.
 
 ```python
-xilinx_toolbox.XilinxToolboxPlugin.split_luts(netlist)
+xilinx_toolbox.split_luts(netlist)
 netlist_preprocessing.NetlistPreprocessingPlugin.remove_unused_lut_inputs(netlist)
 ```
 
