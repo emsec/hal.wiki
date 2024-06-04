@@ -36,9 +36,9 @@
 * [Provided Plugins](Provided-Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
   * [Gate Library Files](Gate-Library-Files) - The gate libraries supported by HAL by default.
   * [Netlist Preprocessing](Netlist-Preprocessing) (WIP)
-  * [Graph Algorithms](Graph-Algorithms) - An interface to the [igraph](https://igraph.org) library to enable running graph algorithms on the netlist.
+  * [Graph Algorithms](Graph-Algorithms) - An interface to [igraph](https://igraph.org) that enables running graph algorithms on a netlist.
   * [Dataflow Analysis](Dataflow-Analysis) - A tool used to automatically analyze the flow of data through the netlist. (WIP)
-  * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist. (WIP)
+  * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist.
   * [Bitorder Propagation](Bitorder-Propagation) (WIP)
   * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulation framework with integrated viewer for waveform analysis.
   * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
