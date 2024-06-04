@@ -30,7 +30,7 @@ Additional preprocessing steps may be necessary depending on the netlist-under-a
 
 To identify candidates for state registers of pipelined or round-based implementations of symmetric ciphers, HAWKEYE converts the input netlist into a flip-flop graph, that is, a graph containing a vertex for every flip-flop in the netlist and an edge between two vertices only if the respective flip-flops are connected through combinational logic. This graph can be further refined by only adding edges if two connected flip-flops are of the same type or are controlled by the same input pins or nets.
 
-HAWKEYE then computes the k-th neighborhood of every flip-flop for `k=1, ..., timeout` (with `timeout` defaulting to 10) and outputs a candidate if two successive neighborhoods of the same flip-flop are of equal size, that is the i-th neighborhood has the same size as the (i+1)-th neighborhood. Together with the check whether two connected flip-flops feature the same control nets, this makes up Method 1 from the paper.
+HAWKEYE then computes the k-th neighborhood of every flip-flop for `k=1, ..., timeout` (with `timeout` defaulting to 10) and outputs a candidate if two successive neighborhoods of the same flip-flop are of equal size (and are larger than `min_register_size`), that is the i-th neighborhood has the same size as the (i+1)-th neighborhood. Together with the check whether two connected flip-flops feature the same control nets, this makes up Method 1 from the paper.
 
 ```python
 from hal_plugins import hawkeye
@@ -60,7 +60,9 @@ c_pins.control = hawkeye.DetectionConfiguration.Control.CHECK_PINS
 candidates = hawkeye.detect_candidates(netlist, [c_nets, c_pins], min_state_size=40)
 ```
 
-_TODO:_ SCC detection with type check and equivalent types on LSI10k gate lib (Method 2 from paper)
+If flip-flops are controlled synchronously, their control inputs are often moved into combinational logic, which makes it harder to differentiate between flip-flops that do not belong to the same register. In the paper, we observed this being the case for some of our ASIC benchmarks. To address this issue, HAWKEYE supports the detection of strongly connected components (SCCs) within the neighborhoods while they are computed to refine results. As the flip-flops of a round-based implementation usually form an SCC, this approach ensures that only the state flip-flops end up in the state register candidate. In the paper, this refinement is referred to as Method 2.
+
+Additionally, some gate libraries feature functionally equivalent gate types that only differ in their electrical properties. As this hampers functional analysis, HAWKEYE allows to specify such gates such that type checks on these gates allow for them to be used interchangeably.
 
 ```python
 from hal_plugins import hawkeye
