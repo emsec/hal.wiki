@@ -1,8 +1,25 @@
 HAWKEYE is a tool to automatically locate implementations of symmetric cryptographic primitives within gate-level netlists. It was developed as part of a publication titled "HAWKEYE - Recovering Symmetric Cryptography From Hardware Circuits" that will be presented at [CRYPTO'24](https://crypto.iacr.org/2024/). Currently, HAWKEYE is designed to find round-based and pipelined implementations of SPN, ARX and Feistel ciphers. It is not particularly well suited for shift-register-based ciphers and implementations protected against side-channel attacks, although it might get lucky at times.
 
-# Preprocessing the Netlist
+# Prerequisites and Preprocessing
 
-_TODO:_ run some preprocessing scripts
+For HAWKEYE to be functional, all gate types used by the netlist under analysis must be properly annotated within the gate library. In particular, each gate must feature
+* Boolean functions describing its outputs (combinational gates only)
+* one or more annotated `GateTypeProperty` for each gate type
+* a correctly assigned `PinType` for each pin, particularly those of flip-flops
+
+As HAWKEYE cannot currently handle combinational gates with multiple outputs, such gates must be split into two or more separate gates beforehand. For example, Xilinx 7-series FPGAs feature `LUT6_2` gates that can implement a `LUT5` alongside a `LUT6`. Before running HAWKEYE, we need to split these LUTs up using the `split_luts` function from the `xilinx_toolbox` plugin. Furthermore, we remove fan-in endpoints from LUTs if they do not contribute to their implemented Boolean function to aid structural analysis using `remove_unused_lut_inputs` from the `netlist_preprocessing` plugin.
+
+```python
+xilinx_toolbox.XilinxToolboxPlugin.split_luts(netlist)
+netlist_preprocessing.NetlistPreprocessingPlugin.remove_unused_lut_inputs(netlist)
+```
+
+Independent of whether an ASIC or FPGA netlist is analyzed, we recommend removing buffer gates by calling `remove_buffers` to again support structural analysis. Furthermore, some gate libraries feature flip-flops that come with two outputs, one carrying the inverted signal of the other. Here, we recommend `unify_ff_outputs`, which will reconnect the inverted flip-flop output to the non-inverted one after inserting an additional inverter gate. This way, the inversion of the output is moved into combinational logic, which allows HAWKEYE to properly deal with it.
+
+```python
+netlist_preprocessing.NetlistPreprocessingPlugin.remove_buffers(netlist)
+netlist_preprocessing.NetlistPreprocessingPlugin.unify_ff_outputs(netlist)
+```
 
 # Detecting Candidates for State Registers
 
