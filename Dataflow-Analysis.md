@@ -1,4 +1,4 @@
-The **dataflow analysis** plugin aims to recover word-level registers from the unstructured sea of gates. It identifies registers by analyzing shared control signals of flip-flops and by leveraging structural information such as register stages. For details on the methodology, see [the original paper](https://eprint.iacr.org/2020/751).
+The **dataflow analysis** (DANA) plugin aims to recover word-level registers from the unstructured sea of gates. It identifies registers by analyzing shared control signals of flip-flops and by leveraging structural information such as register stages. For details on the methodology, see [the original DANA paper](https://eprint.iacr.org/2020/751).
 
 # Executing DANA
 
