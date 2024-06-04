@@ -21,6 +21,8 @@ netlist_preprocessing.NetlistPreprocessingPlugin.remove_buffers(netlist)
 netlist_preprocessing.NetlistPreprocessingPlugin.unify_ff_outputs(netlist)
 ```
 
+Additional preprocessing steps may be necessary depending on the setlist-under-analysis. Sometimes, it may also make sense to break LUTs up into primitives combinational gates by decomposing or resynthesizing the respective LUTs. This could aid the localization of S-boxes in particular.
+
 # Detecting Candidates for State Registers
 
 To identify candidates for state registers of pipelined or round-based implementations of symmetric ciphers, HAWKEYE converts the input netlist into a flip-flop graph, that is, a graph containing a vertex for every flip-flop in the netlist and an edge between two vertices only if the respective flip-flops are connected through combinational logic.
