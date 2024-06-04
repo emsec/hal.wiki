@@ -1,5 +1,7 @@
 The **dataflow analysis** plugin aims to recover word-level registers from the unstructured sea of gates. It identifies registers by analyzing shared control signals of flip-flops and by leveraging structural information such as register stages. For details on the methodology, see [the original paper](https://eprint.iacr.org/2020/751).
 
+# Executing DANA
+
 To execute dataflow analysis in its default configuration for register recovery, run:
 
 ```python
@@ -11,19 +13,59 @@ config = config.with_flip_flops()
 res = dataflow.analyze(config)
 ```
 
-You can fine-tune the algorithm by enabling/disabling register stage identification, specifying register sizes most likely to be found within the analyzed netlist (e.g., `32` for a 32-bit CPU), setting the minimum register size, or providing already identified registers. This is done using the `dataflow.Configuration` class as follows:
+## Advanced Configuration
+
+You can fine-tune the algorithm by enabling/disabling register stage identification, specifying register sizes most likely to be found within the analyzed netlist (e.g., `32` for a 32-bit CPU), or setting the minimum register size. This is done using the `dataflow.Configuration` class as follows:
 
 ```python
-config = dataflow.Configuration(netlist)                # create a default configuration object
+config = dataflow.Configuration(netlist)
+config = config.with_flip_flops()
 config = config.with_expected_sizes([32, 64])           # set expected register sizes to 32 and 64
 config = config.with_min_group_size(4)                  # set minimum register size to 4
 config = config.with_register_stage_identification()    # enable register stage identification
-config = config.with_known_groups(some_list_of_groups)  # provide previously identified register groups
 
 res = dataflow.analyze(config)
 ```
 
-Please note that registers smaller than the minimum register size may still be output if no larger register could be reconstructed, but will have low priority during the voting that is part of the dataflow analysis. Hence, if a larger register is plausible, it will be preferred by the algorithm. Furthermore, known groups may be provided as a list of [modules](Module), a list of [groupings](Grouping), a list of lists of [gates](Gate), or a list of lists of gate IDs.
+Please note that registers smaller than the minimum register size may still be output if no larger register could be reconstructed, but will have low priority during the voting that is part of the dataflow analysis. Hence, if a larger register is plausible, it will be preferred by the algorithm. 
+
+## Known Groups and Structures
+
+To further refine analysis and benefit from potential previous analyses performed on the netlist, both already identified registers and also other word-level structures or gates may be provided to DANA. Previous analysis steps may have already identified, e.g., shift registers, that can now be fed to DANA using `config.with_known_groups`. If word-level structures such as adders or counters have been identified in combinational logic before, those can be provided to DANA using `config.with_known_structures`. Both known groups and structures may be provided to DANA in many different forms. Please refer to the official API documentation for details.
+
+```python
+config = dataflow.Configuration(netlist)
+config = config.with_flip_flops()
+...
+config = config.with_known_groups(some_list_of_groups)          # provide previously identified register groups
+config = config.with_known_structures(some_list_of_structures)  # provide other non-flip-flop word-level structures
+
+res = dataflow.analyze(config)
+```
+
+## Beyond Registers
+
+Ever since the publication of the original paper, DANA has been extended to operate not only on flip-flops and their control pins, but also on any user-specified gate type. The function `config.with_gate_types` can be used to provide the target gate type and with `config.with_control_pin_types` the corresponding control pins can be set. This way, DANA could for example be used to reconstruct word-level multiplexers from individual MUX gates using their select inputs.
+
+```python
+config = dataflow.Configuration(netlist)
+...
+config.with_gate_types({hal_py.GateTypeProperty.c_mux})
+config.with_control_pin_types({hal_py.PinType.select})
+
+res = dataflow.analyze(config)
+``
+
+Please note that the function `config.with_flip_flops()` is nothing but a short-hand for
+
+```python
+config.with_gate_types({hal_py.GateTypeProperty.ff})
+config.with_control_pin_types({hal_py.PinType.clock, hal_py.PinType.enable, hal_py.PinType.set, hal_py.PinType.reset})
+```
+
+and will overwrite any previous assignment of gate types or pin types.
+
+# Working With the Result
 
 Running dataflow analysis using `dataflow.analyze` produces an object of class `dataflow.Result` that enables interaction with its results. It allows access to the register groups and provides a set of utility functions to perform simple operations on the result, as shown below:
 
