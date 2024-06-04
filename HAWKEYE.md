@@ -95,6 +95,10 @@ While creating a round function candidate, HAWKEYE will also annotate its state 
 
 # Locate and Identify S-Boxes
 
+Once the combinational logic of the round function has been isolated and its inputs have been annotated, HAWKEYE can be tasked to search for known S-boxes within the round function candidate. To this end, it first needs to load or create a database of known S-boxes. This database comprises linear representatives of many S-boxes of up to 8 bits, against which HAWKEYE will later match S-box candidates extracted from logic (under affine equivalence).
+
+After the database has been set up, HAWKEYE can search for S-boxes using structural analysis using `locate_sboxes()`. This will ideally produce one or more S-box candidates that comprise of input flip-flops and some combinational logic and come with annotated input and output gates. Next, `identify_sbox()` can be called on each of these candidates to attempt to identify them using functional analysis.
+
 ```python
 sbox_db = hawkeye.SBoxDatabase.from_file(PATH_TO_SBOX_DB)
 
