@@ -2,10 +2,12 @@ HAL has been used in the context of numerous academic publications so far, some 
 
 * Gregor Leander et al. "HAWKEYE - Recovering Symmetric Cryptography From Hardware Circuits." *IACR Annual International Cryptology Conference (Crypto)*, 2024
 * Simon Klix et al. "[Stealing Maggie's Secrets - On the Challenges of IP Theft Through FPGA Reverse Engineering](https://arxiv.org/pdf/2312.06195)." arXiv, 2023
+* Susanne Engels et al. "A critical view on the real-world security of logic locking." *Journal of Cryptographic Engineering (JCEN)*, 2022 
 * Nils Albartus et al. "[DANA Universal Dataflow Analysis for Gate-Level Netlist Reverse Engineering](https://eprint.iacr.org/2020/751.pdf)." *IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES)*, 2020
 * Sebastian Wallat et al. *"[Highway to HAL: Open-Sourcing the First Extendable Gate-Level Netlist Reverse Engineering Framework](https://arxiv.org/pdf/1910.00350)."* *ACM International Conference on Computing Frontiers (CF)*, 2019
-* Susanne Engels et al. "A critical view on the real-world security of logic locking." *Journal of Cryptographic Engineering (JCEN)*, 2022 
-* Carina Wiesen et al. *"Teaching Hardware Reverse Engineering: Educational Guidelines and Practical Insights"*
+* Carina Wiesen et al. "[Teaching Hardware Reverse Engineering: Educational Guidelines and Practical Insights](https://arxiv.org/pdf/1910.00312)." *IEEE International Conference on Teaching, Assessment, and Learning for Engineering (TALE)*, 2018
+
+
 * Carina Wiesen et al. *"The Anatomy of Hardware Reverse Engineering: An Exploration of Human Factors During Problem Solving"*
 * Carina Wiesen et al. *"Towards Cognitive Obfuscation Impeding Hardware Reverse Engineering Based on Psychological Insights"*
 * Carina Wiesen et al. *"Promoting the Acquisition of Hardware Reverse Engineering Skills"*
