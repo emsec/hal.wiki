@@ -2,12 +2,12 @@ HAWKEYE is a tool to automatically locate implementations of symmetric cryptogra
 
 # Prerequisites and Preprocessing
 
-For HAWKEYE to be functional, all gate types used by the netlist under analysis must be properly annotated within the gate library. In particular, each gate must feature
+For HAWKEYE to be effective, all gate types used by the netlist under analysis must be properly annotated within the gate library. In particular, each gate must feature
 * Boolean functions describing its outputs (combinational gates only)
-* one or more annotated `GateTypeProperty` for each gate type
+* one or more annotated `GateTypeProperty` tags for each gate type
 * a correctly assigned `PinType` for each pin, particularly those of flip-flops
 
-As HAWKEYE cannot currently handle combinational gates with multiple outputs, such gates must be split into two or more separate gates beforehand. For example, Xilinx 7-series FPGAs feature `LUT6_2` gates that can implement a `LUT5` alongside a `LUT6`. Before running HAWKEYE, we need to split these LUTs up using the `split_luts` function from the `xilinx_toolbox` plugin. Furthermore, we remove fan-in endpoints from LUTs if they do not contribute to their implemented Boolean function to aid structural analysis using `remove_unused_lut_inputs` from the `netlist_preprocessing` plugin.
+As HAWKEYE cannot currently handle combinational gates with multiple outputs, such gates must be split into two or more separate logic gates before analysis takes place. For example, Xilinx 7-series FPGAs feature `LUT6_2` gates that can implement a `LUT5` alongside a `LUT6`. Before running HAWKEYE, we need to split these LUTs up using the `split_luts` function from the `xilinx_toolbox` plugin. Furthermore, we remove fan-in endpoints from LUTs if they do not contribute to their implemented Boolean function to aid structural analysis using `remove_unused_lut_inputs` from the `netlist_preprocessing` plugin.
 
 ```python
 from hal_plugins import xilinx_toolbox
@@ -17,20 +17,20 @@ xilinx_toolbox.split_luts(netlist)
 netlist_preprocessing.NetlistPreprocessingPlugin.remove_unused_lut_inputs(netlist)
 ```
 
-Independent of whether an ASIC or FPGA netlist is analyzed, we recommend removing buffer gates by calling `remove_buffers` to again support structural analysis. Furthermore, some gate libraries feature flip-flops that come with two outputs, one carrying the inverted signal of the other. Here, we recommend `unify_ff_outputs`, which will reconnect the inverted flip-flop output to the non-inverted one after inserting an additional inverter gate. This way, the inversion of the output is moved into combinational logic, which allows HAWKEYE to properly deal with it.
+Independent of whether an ASIC or FPGA netlist is analyzed, we recommend removing buffer gates by calling `remove_buffers` to again support structural analysis. Furthermore, some gate libraries feature flip-flops that come with two outputs, one carrying the inverted signal of the other. Here, we recommend using `unify_ff_outputs`, which will reconnect the inverted flip-flop output to the non-inverted one after inserting an additional inverter gate. This way, the inversion of the output is moved into combinational logic, which allows HAWKEYE to properly deal with it.
 
 ```python
 netlist_preprocessing.NetlistPreprocessingPlugin.remove_buffers(netlist)
 netlist_preprocessing.NetlistPreprocessingPlugin.unify_ff_outputs(netlist)
 ```
 
-Additional preprocessing steps may be necessary depending on the setlist-under-analysis. Sometimes, it may also make sense to break LUTs up into primitives combinational gates by decomposing or resynthesizing the respective LUTs. This could aid the localization of S-boxes in particular.
+Additional preprocessing steps may be necessary depending on the netlist-under-analysis. Sometimes, it may also make sense to break LUTs up into primitives combinational gates by decomposing or resynthesizing the respective LUTs. This could aid the localization of S-boxes in particular.
 
 # Detecting Candidates for State Registers
 
-To identify candidates for state registers of pipelined or round-based implementations of symmetric ciphers, HAWKEYE converts the input netlist into a flip-flop graph, that is, a graph containing a vertex for every flip-flop in the netlist and an edge between two vertices only if the respective flip-flops are connected through combinational logic.
+To identify candidates for state registers of pipelined or round-based implementations of symmetric ciphers, HAWKEYE converts the input netlist into a flip-flop graph, that is, a graph containing a vertex for every flip-flop in the netlist and an edge between two vertices only if the respective flip-flops are connected through combinational logic. This graph can be further refined by only adding edges if two connected flip-flops are of the same type or are controlled by the same input pins or nets.
 
-_TODO:_ method 1 from paper
+HAWKEYE then computes the k-th neighborhood of every flip-flop for `k=1, ..., timeout` (with `timeout` defaulting to 10) and outputs a candidate if two successive neighborhoods of the same flip-flop are of equal size, that is the i-th neighborhood has the same size as the (i+1)-th neighborhood. Together with the check whether two connected flip-flops feature the same control nets, this makes up Method 1 from the paper.
 
 ```python
 from hal_plugins import hawkeye
@@ -44,7 +44,7 @@ c_nets.min_register_size = 10
 candidates = hawkeye.detect_candidates(netlist, [c_nets], min_state_size=40)
 ```
 
-Sometimes it helps to relax the control configuration to `Control.CHECK_PINS` instead of `Control.CHECK_NETS`, which will just check whether the same pins of flip-flops are used, but they no longer have to be connected to the same control nets. This can also be done in combination with `Control.CHECK_NETS`:
+Sometimes it helps to relax the control configuration to `Control.CHECK_PINS` instead of `Control.CHECK_NETS`, which will just check whether the same pins of flip-flops are used, but they no longer have to be connected to the same control nets. This can also be done in combination with `Control.CHECK_NETS`.
 
 ```python
 from hal_plugins import hawkeye
