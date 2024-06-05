@@ -1,6 +1,6 @@
 HAL has been used in the context of numerous academic publications so far, some of them even made it into plugins that are now part of this repository. A non-exhaustive list of publications includes:
 
-* Gregor Leander et al. "HAWKEYE - Recovering Symmetric Cryptography From Hardware Circuits." *IACR Annual International Cryptology Conference (Crypto)*, 2024
+* Gregor Leander et al. "[HAWKEYE - Recovering Symmetric Cryptography From Hardware Circuits](https://eprint.iacr.org/2024/860.pdf)." *IACR Annual International Cryptology Conference (Crypto)*, 2024
 * Leonid Azriel et al. "[Towards Open Scan for the Open-source Hardware](https://eprint.iacr.org/2023/1178.pdf).", Cryptology ePrint Archive, 2023
 * Simon Klix et al. "[Stealing Maggie's Secrets - On the Challenges of IP Theft Through FPGA Reverse Engineering](https://arxiv.org/pdf/2312.06195)." *arXiv*, 2023
 * Sundarakumar Muthukumaran et al. "Reverse Engineering of RTL Controllers from Look-Up Table Netlists", *IEEE Computer Society Annual Symposium on VLSI (ISVLSI)*, 2023
