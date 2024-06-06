@@ -19,7 +19,7 @@ You can also include the original [publication](http://eprint.iacr.org/2017/783)
 
 To get an overview on the challenges we set out to solve with HAL, feel free to watch our [talk](https://media.ccc.de/v/36c3-10879-hal_-_the_open-source_hardware_analyzer) at 36C3.
 
-# Publications Using HAL
+# List of Publications Using HAL
 
 HAL has been used in the context of numerous academic publications so far, some of them even made it into plugins that are now part of this repository. A non-exhaustive list of publications is provided below, please feel free to make us aware of any publication we might have missed.
 
