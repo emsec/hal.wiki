@@ -30,6 +30,7 @@ HAL has been used in the context of numerous academic publications so far, some 
 * Ram Venkat Narayanan et al. "[Reverse Engineering Word-Level Models from Look-Up Table Netlists](https://arxiv.org/pdf/2303.02762)", *IEEE International Symposium on Quality Electronic Design (ISQED)*, 2023
 * Aparajithan Nathamuni-Venkatesan et al. "[Word-Level Structure Identification In FPGA Designs Using Cell Proximity Information](https://arxiv.org/pdf/2303.07405).", *IEEE International Conference on VLSI Design and International Conference on Embedded Systems (VLSID)*, 2023
 * Carina Wiesen et al. "The Anatomy of Hardware Reverse Engineering: An Exploration of Human Factors During Problem Solving." *ACM Transactions on Computer-Human Interaction*, 2023
+* Giorgi Basiashvili et al. "[Obfuscating the Hierarchy of a Digital IP](https://arxiv.org/pdf/2205.09892)." *International Conference on Embedded Computer Systems*, 2022
 * Susanne Engels et al. "A critical view on the real-world security of logic locking." *Journal of Cryptographic Engineering (JCEN)*, 2022 
 * Florian Stolz et al. "[LifeLine for FPGA Protection: Obfuscated Cryptography for Real-World Security](https://eprint.iacr.org/2021/1277.pdf)." *IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES)*, 2021
 * Nils Albartus et al. "[DANA Universal Dataflow Analysis for Gate-Level Netlist Reverse Engineering](https://eprint.iacr.org/2020/751.pdf)." *IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES)*, 2020
