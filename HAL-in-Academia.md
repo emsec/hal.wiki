@@ -16,7 +16,6 @@ If you use HAL in an academic context, please cite the framework using the refer
 ```
 
 You can also include the original [publication](http://eprint.iacr.org/2017/783), for example by using its [DBLP reference](https://dblp.org/rec/journals/tdsc/FyrbiakWSHHWWTP19.html). However, HAL has massively progressed in recent years and has barely anything to do with the prototype described in this original work. 
-```
 
 To get an overview on the challenges we set out to solve with HAL, feel free to watch our [talk](https://media.ccc.de/v/36c3-10879-hal_-_the_open-source_hardware_analyzer) at 36C3.
 
