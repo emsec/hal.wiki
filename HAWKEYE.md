@@ -113,3 +113,15 @@ for rc in round_candidates:
 
     print(sbox_name)
 ```
+
+# Creating and Editing an S-Box Database
+You can also create your own S-box database, e.g., by first creating an empty database and then filling it up with known S-boxes (up to 8 bits). For PRESENT, this could look like shown in the Python code below. Note that you can also save your database to a JSON file and load it just as shown before.
+
+```python
+sbox_db = hawkeye.SBoxDatabase()
+
+present_sbox = [0xC,0x5,0x6,0xB,0x9,0x0,0xA,0xD,0x3,0xE,0xF,0x8,0x4,0x7,0x1,0x2]
+
+sbox_db.add("PRESENT", present_sbox)
+sbox_db.store(PATH_TO_SBOX_DB)
+```
