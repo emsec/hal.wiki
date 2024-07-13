@@ -40,6 +40,7 @@
   * [Dataflow Analysis](Dataflow-Analysis) - DANA tool to automatically analyze the flow of data through the netlist.
   * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist.
   * [Bitorder Propagation](Bitorder-Propagation) (WIP)
+  * [Logic Evaluator](Logic-Evaluator) - A tool to evaluate the behavior of (sub-)networks comprising only combinatorical logic.
   * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulation framework with integrated viewer for waveform analysis.
   * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
   * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
