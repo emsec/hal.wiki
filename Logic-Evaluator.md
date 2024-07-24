@@ -18,8 +18,8 @@ It is safe to run multiple Logic Evaluators at the same time.
 * By default all input signals are set to zero indicated by blue checkbox. Click a box to toggle the input.
 * Input groups have an additional spinbox. Enter a hex value into the spinbox or use small buttons to increase or decrease the value.
 * Menu Options
-* * A checkbox controls whether evaluation is done by compiled bitcode or by running `BooleanLogic::eval()` for each output pin (see below).
-* * A checkbox controls whether the results of the evaluation are indicated by grouping colors in the graphical netlist view.
+  * A checkbox controls whether evaluation is done by compiled bitcode or by running `BooleanLogic::eval()` for each output pin (see below).
+  * A checkbox controls whether the results of the evaluation are indicated by grouping colors in the graphical netlist view.
 * Menu Relaunch launches a tree view to select gates for another evaluator widget to be launched. 
 
 # Compiled vs Evaluated
