@@ -17,10 +17,19 @@ It is safe to run multiple Logic Evaluators at the same time.
 # Logic Evaluator Controls
 * By default all input signals are set to zero indicated by blue checkbox. Click a box to toggle the input.
 * Input groups have an additional spinbox. Enter a hex value into the spinbox or use small buttons to increase or decrease the value.
-* Menu Options
+* Menu Entry 'Options'
   * A checkbox controls whether evaluation is done by compiled bitcode or by running `BooleanLogic::eval()` for each output pin (see below).
   * A checkbox controls whether the results of the evaluation are indicated by grouping colors in the graphical netlist view.
-* Menu Relaunch launches a tree view to select gates for another evaluator widget to be launched. 
+* Menu Entry 'Relaunch' launches a tree view to select gates for another logic evaluator.
+* Menu Entry 'Truth Table' launches a truth table to evaluate all possible input combinations. 
+
+# Relaunch
+The 'Relaunch' allows to select a new set of gates to launch another logic evaluator. The tree view shows all gates of the netlist as they are organized in modules. However, only eligible gates have a checkbox in front of them. The user can also toggle the checkbox in front of a module to select or deselect all gates from this module.
+
+Underneath the tree view the standard HAL Searchbar widget can be used to filter gates shown in tree view. Gates might still be selected even when not shown because of filter setting. If only gates passing the filter should be part of the evaluation it is recommended to clear the selection first by removing the check marker in front of the top_module.
+
+# Truth Table
+The 'Truth Table' lists the output signals for all possible input combinations. The table values be visualized by digits (0/1), letters (L/H), or color (blue/red). It is possible to sort the table by either clicking on a signal or defining up to 5 signals as sort keys. Double click on a column header (single combination) closes the truth table and puts this combination into the logic evaluator.
 
 # Compiled vs Evaluated
 At this point of time we have no experience concerning the performance when evaluating large netlists. When run in compiled mode the tool will try to create a sequential Ansi-C code, compile this code and load the bitcode as a temporary shared library. The tool will be set into pure evaluation mode where all output pins gets evaluated using the HAL function `BooleanLogic::eval()` if
