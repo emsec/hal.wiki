@@ -92,5 +92,5 @@ Finally, `dataflow.Result` provides functions to write the results to a file or 
 res = dataflow.analyze(config)
 res.write_txt("some/file/path/result.txt")             # writes a textual representation of the result to the specified file
 res.write_dot("some/file/path/graph.dot", {4, 5, 6})   # writes a .dot file describing the dataflow graph, but only includes register groups with IDs 4, 5, and 6 
-res.create_modules({4, 5, 6})                          # creates modules for the register groups with ID 4, 5, and 6 within the netlist
+res.create_modules(group_ids={4, 5, 6})                          # creates modules for the register groups with ID 4, 5, and 6 within the netlist
 ```
