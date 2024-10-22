@@ -20,9 +20,9 @@ You can fine-tune the algorithm by enabling/disabling register stage identificat
 ```python
 config = dataflow.Configuration(netlist)
 config = config.with_flip_flops()
-config = config.with_expected_sizes([32, 64])           # set expected register sizes to 32 and 64
-config = config.with_min_group_size(4)                  # set minimum register size to 4
-config = config.with_stage_identification()    # enable register stage identification
+config = config.with_expected_sizes([32, 64])   # set expected register sizes to 32 and 64
+config = config.with_min_group_size(4)          # set minimum register size to 4
+config = config.with_stage_identification()     # enable register stage identification
 
 res = dataflow.analyze(config)
 ```
