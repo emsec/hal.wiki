@@ -17,10 +17,10 @@ While for most gates the Boolean functions are actually associated with their [g
 The reverse engineer may also create new Boolean functions by constructing them from a string as follows:
 
 ```python
-func = hal_py.BooleanFunction.from_string("(A & B) + C").  # constructs a Boolean function object from string
+func = hal_py.BooleanFunction.from_string("(A&B)+C").  # constructs a Boolean function object from string
 ```
 
-In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets (`"("`, `")"`) when being parsed from a string.
+In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets (`"("`, `")"`) when being parsed from a string. Since `" "` is generally interpreted as AND, be careful with spaces in your equation!
 
 The string representation of a Boolean function is available via the `str` function. To print a Boolean function, it suffices to call `print` on the function itself.
 
