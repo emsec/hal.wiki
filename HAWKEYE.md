@@ -14,14 +14,14 @@ from hal_plugins import xilinx_toolbox
 from hal_plugins import netlist_preprocessing
 
 xilinx_toolbox.split_luts(netlist)
-netlist_preprocessing.NetlistPreprocessingPlugin.remove_unused_lut_inputs(netlist)
+netlist_preprocessing.remove_unused_lut_inputs(netlist)
 ```
 
 Independent of whether an ASIC or FPGA netlist is analyzed, we recommend removing buffer gates by calling `remove_buffers` to again support structural analysis. Furthermore, some gate libraries feature flip-flops that come with two outputs, one carrying the inverted signal of the other. Here, we recommend using `unify_ff_outputs`, which will reconnect the inverted flip-flop output to the non-inverted one after inserting an additional inverter gate. This way, the inversion of the output is moved into combinational logic, which allows HAWKEYE to properly deal with it.
 
 ```python
-netlist_preprocessing.NetlistPreprocessingPlugin.remove_buffers(netlist)
-netlist_preprocessing.NetlistPreprocessingPlugin.unify_ff_outputs(netlist)
+netlist_preprocessing.remove_buffers(netlist)
+netlist_preprocessing.unify_ff_outputs(netlist)
 ```
 
 Additional preprocessing steps may be necessary depending on the netlist-under-analysis. Sometimes, it may also make sense to break LUTs up into primitives combinational gates by decomposing or resynthesizing the respective LUTs. This could aid the localization of S-boxes in particular.
