@@ -54,7 +54,7 @@ config.with_gate_types({hal_py.GateTypeProperty.c_mux})
 config.with_control_pin_types({hal_py.PinType.select})
 
 res = dataflow.analyze(config)
-``
+```
 
 Please note that the function `config.with_flip_flops()` is nothing but a short-hand for
 
