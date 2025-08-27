@@ -2,7 +2,7 @@ Once [built](Building-HAL), HAL can be started either in [GUI](GUI) mode or as a
 HAL provides a number of command line parameters to configure the startup options.
 
 # Starting HAL in GUI Mode
-To start the HAL GUI, navigate to the executable (usually located in `build/bin`), type `./hal -g` into the command line, and press <kbd>ENTER</kbd>. Most other command line options will be ignored when starting the GUI, since their functionality is provided by the GUI instead.
+To start the HAL GUI, navigate to the executable (usually located in `build/bin`), type `./hal -g` into the command line, and press <kbd>ENTER</kbd>. Most other command line options will be ignored when starting the GUI, since their functionality is provided by the GUI instead. You can now refer to "[Using HAL](Using-HAL)" for an introduction to using HAL in GUI mode.
 
 # Starting HAL in Command Line Mode
 Running HAL solely using its command line interfaces may be useful when executing dedicated plugins that analyze the netlist without requiring user interaction. This way, such plugins can easily be run on a server or cluster that does not provide a GUI. The most important command line options are listed below. Additional options may be provided by HAL plugins and will be listed when calling `hal -h`.
