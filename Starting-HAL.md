@@ -1,6 +1,10 @@
-Once [built](Building-HAL), HAL can be used either as a pure command line tool or in combination with a [GUI](GUI). Hence, it provides a number of command line parameters to configure the startup options.
+Once [built](Building-HAL), HAL can be started either in [GUI](GUI) mode or as a pure command line tool. At the beginning, we recommend using the HAL GUI to get a better feeling for the tool. Using HAL as a command line application may become relevant for performance-critical applications, as the GUI may incur significant overhead.
+HAL provides a number of command line parameters to configure the startup options.
 
-# Using the Command Line
+# Starting HAL in GUI Mode
+To start the HAL GUI, navigate to the executable (usually located in `build/bin`), type `./hal -g` into the command line, and press <kbd>ENTER</kbd>. Most other command line options will be ignored when starting the GUI, since their functionality is provided by the GUI instead.
+
+# Starting HAL in Command Line Mode
 Running HAL solely using its command line interfaces may be useful when executing dedicated plugins that analyze the netlist without requiring user interaction. This way, such plugins can easily be run on a server or cluster that does not provide a GUI. The most important command line options are listed below. Additional options may be provided by HAL plugins and will be listed when calling `hal -h`.
 * `-h`, `--help` displays information regarding the usage of HAL.
 * `-v`, `--version` displays the current version of HAL.
@@ -10,6 +14,3 @@ Running HAL solely using its command line interfaces may be useful when executin
 * `-p`, `--project-dir` provide the path to the project that should be loaded.
 * `-gl`, `--gate-library` specify the gate library that should be used to instantiate the netlist.
 * `-e`, `--empty-project` create an empty project using the specified gate library.
- 
-# Using the GUI
-To start the HAL GUI, navigate to the executable (usually located in `build/bin`), type `./hal -g` into the command line, and press <kbd>ENTER</kbd>. Most other command line options such as `-i` specifying the input file and `-gl` specifying the gate library will be ignored when starting the GUI, since their functionality is provided by the GUI instead.
