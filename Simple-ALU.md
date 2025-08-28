@@ -1,4 +1,4 @@
-The _Simple ALU_ example project provides a gentle introduction to working on Boolean functions and using SMT solving in HAL Python scripts. 
+The _Simple ALU_ [example project](Example-Projects) provides a gentle introduction to working on Boolean functions and using SMT solving in HAL Python scripts. 
 The netlist comprises 45 combinational FPGA gates such as buffers, LUTs, and carry gates.
 It comes with one module, the `top_module`, which contains the entire ALU circuit.
 The inputs and outputs of the module have already been annotated, ordered, and grouped into [module pin groups](Module#managing-pins).
