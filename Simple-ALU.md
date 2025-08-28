@@ -8,13 +8,6 @@ The goal of this script is to check whether the given ALU behaves like an adder 
 A strict precondition for this kind of check is that the input and output pins of the module under analysis are correctly ordered from LSB to MSB.
 While this is already the case in this example project, in reality, such bit-order information would need to be deduced from surrounding circuitry, e.g., from carry chains or shift registers.
 
-
-# Preliminaries
-
-
-
-
-
 # Preparing Boolean Functions
 We now walk you through the `smt.py` Python script piece by piece.
 First, we reconstruct the Boolean function actually implemented by the ALU.
@@ -27,17 +20,22 @@ We begin by reconstructing the 8-bit Boolean function that is implemented by the
 To this end, we first collect 8 single-bit Boolean functions in a list, one for each of the 8 output pins of the pin group `Z`.
 In order to achieve this, we retrieve the pin group object belonging to pin group `Z` and store it in variable `grp_z`.
 Then, we iterate over all eight pins of that group.
-For each pin, we call `get_subgraph_function` once, providing it with the output net corresponding to the current pin of `Z` and the gates of the netlist every time.
+
+For each pin, we call `get_subgraph_function()` once, providing it with the output net corresponding to the current pin of `Z` and the gates of the netlist every time.
 This function automatically reconstructs the Boolean function that determines the behavior of the given net.
 Internally, this function recursively explores the net's source gates until it either hits non-combinational gates (such as flip-flops) or gates that are not part of the set of gates provided to the function.
 The function then merges the Boolean functions of all combinational gates it comes across into one big Boolean function.
 This new function will have variables named `net_[ID]` with `[ID]` being the unique net ID of the respective [net](Net).
+Once we have collected all eight Boolean functions, one for each `Z` output pin of the ALU, we combine them into one 8-bit Boolean function by calling `get_boolean_function_from()`.
 
 ```python
+top_mod = netlist.get_top_module()
+nl_dec = hal_py.SubgraphNetlistDecorator(netlist)
+
 output_functions = list()
-grp_z = netlist.get_top_module().get_pin_group_by_name("Z")
+grp_z = top_mod.get_pin_group_by_name("Z")
 for pin in grp_z.get_pins():
-    output_functions.append(hal_py.NetlistUtils.get_subgraph_function(pin.get_net(), netlist.get_gates()))
+    output_functions.append(nl_dec.get_subgraph_function(top_mod.get_gates(), pin.get_net()))
 
 alu_func = hal_py.BooleanFunctionDecorator.get_boolean_function_from(output_functions)
 ```
