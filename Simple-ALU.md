@@ -81,11 +81,20 @@ Hence, we must always query the SMT solver with `alu_func != adder_func` and che
 This way, the SMT solver will try to find a set of inputs for which `alu_func ` behaves different than `adder_func`. 
 If it cannot find such a set of input, the Boolean functions are guaranteed to be equal (unless a timeout occurred).
 
+Therefore, we create an SMT constraint that checks whether `alu_func` and `adder_func` are not equal.
+Please note that the `1` passed as the last parameter to both `Eq` and `Not` specifies the output size of the respective function.
+Despite `Eq` taking two 8-bit functions a inputs, it produces only a single output bit.
 
 ```python
 adder_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Not(hal_py.BooleanFunction.Eq(adder_func, alu_func, 1), 1))
 ```
 
+Our ALU behaves differently depending on the applied `opcode`.
+Only for a single opcode, it will behave like an adder.
+This opcode that we are looking for is actually `00`.
+For this reason, we construct a second constraint that fixes the opcode to a constant `00`.
+To this end, we again create a Boolean variable for the input pin group `opcode` again and then construct a constraint using `Eq` and a constant value of `00`.
+Again, `var_op` and `hal_py.BooleanFunction.Const(0, 2)` are two bits wide, but `Eq` produces only a single-bit output.
 
 ```python
 grp_op = netlist.get_top_module().get_pin_group_by_name("op")
