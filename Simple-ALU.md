@@ -26,7 +26,7 @@ This function automatically reconstructs the Boolean function that determines th
 Internally, this function recursively explores the net's source gates until it either hits non-combinational gates (such as flip-flops) or gates that are not part of the set of gates provided to the function.
 The function then merges the Boolean functions of all combinational gates it comes across into one big Boolean function.
 This new function will have variables named `net_[ID]` with `[ID]` being the unique net ID of the respective [net](Net).
-Once we have collected all eight Boolean functions, one for each `Z` output pin of the ALU, we combine them into one 8-bit Boolean function by calling `get_boolean_function_from()`.
+Once we have collected all eight Boolean functions, one for each `Z` output pin of the ALU, we combine them into one 8-bit Boolean function called `alu_func` by calling `get_boolean_function_from()`. You can call `print(alu_func)` to take a look at the composed function, but you will not be able to make sense of it at this point.
 
 ```python
 top_mod = netlist.get_top_module()
@@ -38,23 +38,32 @@ for pin in grp_z.get_pins():
     output_functions.append(nl_dec.get_subgraph_function(top_mod.get_gates(), pin.get_net()))
 
 alu_func = hal_py.BooleanFunctionDecorator.get_boolean_function_from(output_functions)
+
+print(alu_func)
 ```
 
 ## Compose Adder Function
-For this check to be successful, both the Boolean function implemented by the ALU circuit and the Boolean function representing the model of the adder need to operate on the same Boolean variables.
-When operating on the combined Boolean function of a sub circuit of multiple interconnected gates, HAL always uses `net_[ID]` as Boolean variable names for the inputs of the subcircuit that the combined Boolean function belongs to. 
-Here, `[ID]` is replaced with the unique net ID of the respective input [net](Net).
-
-
+For the final SMT check to be successful, both the `alu_func` implemented by the ALU and the Boolean function representing the model of the adder (`adder_func`) need to operate on the same variables.
+As discussed before, and as you can see when printing the `alu_func`, HAL uses `net_[ID]` as Boolean variable names for the inputs of the subcircuit that a combined Boolean function belongs to. 
+Hence, we must first construct two 8-bit variables representing inputs `A` and `B` that correspond to actual nets in the netlist. To this end, HAL provides short-hand functions as part of the `BooleanFunctionDecorator`.
+By calling `get_boolean_function_from` on a pin group, this function will automatically deduce the required variables from the nets passing through that pin group and concatenate them into one single 8-bit Boolean function. 
+Call `print(var_a)` to take a look at one of the respective variables.
+Please note that `++` represents a concatenation operation.
+Having constructed 8-bit variables `var_a` and `var_b` this way, we can now simply define an 8-bit addition with inputs `A` and `B`.
+Call `print(adder_func)` to inspect the resulting function, it should be easier to understand than `alu_func`.
 
 ```python
 grp_a = top_mod.get_pin_group_by_name("A")
 var_a = hal_py.BooleanFunctionDecorator.get_boolean_function_from(grp_a)
 
+print(var_a)
+
 grp_b = top_mod.get_pin_group_by_name("B")
 var_b = hal_py.BooleanFunctionDecorator.get_boolean_function_from(grp_b)
 
 adder_func = hal_py.BooleanFunction.Add(var_a, var_b, 8)
+
+print(adder_func)
 ```
 
 ## Create Constraints
