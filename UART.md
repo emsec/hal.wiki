@@ -1,0 +1,1 @@
+UART core that receives 64 bit and then transmits the exact same 64 bit. The circuit operates at 100 MHz, the baud rate is set to 9600, and a stop bit is used. In total the netlist has 407 gates and 412 nets.
