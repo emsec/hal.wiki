@@ -103,6 +103,14 @@ op_code_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Eq(var_op, hal_py.Bo
 ```
 
 ## Querry the SMT Solver
+Finally, we need to query the SMT solver to on both constraint such that it checks for equivalence of `alu_func` and `adder_func` when the `opcode` is fixed to `00`.
+To this end, we first create a solver and pass it the two constraints.
+When querying the solver, we also specify the SMT engine (`z3` in this case, but others are also supported) and define a timeout. 
+Currently, only local solving is supported, but SMT requests may in the future also be send to a more powerful backend server.
+You can print the result of the SMT query by calling `print(res.type)`.
+It should be `Unsat`.
+Try changing the opcode and observe how the SMT solver result changes.
+
 ```python
 solver = hal_py.SMT.Solver([adder_cstr, op_code_cstr])
 res = solver.query(hal_py.SMT.QueryConfig().with_solver(hal_py.SMT.SolverType.Z3).with_local_solver().with_timeout(1000))
