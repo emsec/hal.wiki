@@ -45,7 +45,10 @@ print(alu_func)
 ## Compose Adder Function
 For the final SMT check to be successful, both the `alu_func` implemented by the ALU and the Boolean function representing the model of the adder (`adder_func`) need to operate on the same variables.
 As discussed before, and as you can see when printing the `alu_func`, HAL uses `net_[ID]` as Boolean variable names for the inputs of the subcircuit that a combined Boolean function belongs to. 
-Hence, we must first construct two 8-bit variables representing inputs `A` and `B` that correspond to actual nets in the netlist. To this end, HAL provides short-hand functions as part of the `BooleanFunctionDecorator`.
+Hence, we must first construct two 8-bit variables representing inputs `A` and `B` that use the same 1-bit variables as a foundation.
+Hence, these 8-bit variables must actually correspond to eight nets in the netlist each. 
+
+To this end, HAL provides short-hand functions as part of the `BooleanFunctionDecorator`.
 By calling `get_boolean_function_from` on a pin group, this function will automatically deduce the required variables from the nets passing through that pin group and concatenate them into one single 8-bit Boolean function. 
 Call `print(var_a)` to take a look at one of the respective variables.
 Please note that `++` represents a concatenation operation.
