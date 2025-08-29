@@ -48,10 +48,10 @@ Here, `[ID]` is replaced with the unique net ID of the respective input [net](Ne
 
 
 ```python
-grp_a = netlist.get_top_module().get_pin_group_by_name("A")
+grp_a = top_mod.get_pin_group_by_name("A")
 var_a = hal_py.BooleanFunctionDecorator.get_boolean_function_from(grp_a)
 
-grp_b = netlist.get_top_module().get_pin_group_by_name("B")
+grp_b = top_mod.get_pin_group_by_name("B")
 var_b = hal_py.BooleanFunctionDecorator.get_boolean_function_from(grp_b)
 
 adder_func = hal_py.BooleanFunction.Add(var_a, var_b, 8)
