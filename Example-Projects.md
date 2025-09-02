@@ -6,3 +6,4 @@ Each project is provided as a zipped HAL project file, which can be [imported](U
 * [Toy Cipher](Toy-Cipher) - (WIP) A small (insecure) cipher implementation that gets you started with dataflow analysis and netlist simulation.
 * [Simple ALU](Simple-ALU) - An extremely simple 8-bit ALU implementation with 2-bit opcode that gets you started with Boolean function analysis and SMT solving.
 * [UART](UART) - WIP
+* [Crypto Trojan](Crypto-Trojan) - WIP
