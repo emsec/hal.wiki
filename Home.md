@@ -1,9 +1,9 @@
 * [Introduction to HAL](Introduction-to-HAL) - The idea of HAL and an overview of its core components.
   * [Building HAL](Building-HAL) - How to build HAL on your own machine.
   * [Starting HAL](Starting-HAL) - How to start HAL with or without its GUI.
-  * [Using HAL](Using-HAL) (WIP)
+  * [Using HAL](Using-HAL) - First steps in HAL.
   * [Example Projects](Example-Projects) - A description of the example projects shipped with HAL.
-  * [HAL in Academia](HAL-in-Academia) - Applications of HAL in Academia.
+  * [HAL in Academia](HAL-in-Academia) - Applications of HAL in academia.
 * [Core](Core) - The part of HAL that provides its underlying functionality.
   * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
     * [Data Container](Data-Container) - A general structure to hold arbitrary data.
