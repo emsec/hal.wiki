@@ -102,7 +102,7 @@ var_op = hal_py.BooleanFunctionDecorator.get_boolean_function_from(grp_op)
 op_code_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Eq(var_op, hal_py.BooleanFunction.Const(0, 2), 1))
 ```
 
-## Querry the SMT Solver
+## Query the SMT Solver
 Finally, we need to query the SMT solver to on both constraint such that it checks for equivalence of `alu_func` and `adder_func` when the `opcode` is fixed to `00`.
 To this end, we first create a solver and pass it the two constraints.
 When querying the solver, we also specify the SMT engine (`z3` in this case, but others are also supported) and define a timeout. 
