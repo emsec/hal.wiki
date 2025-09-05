@@ -12,15 +12,4 @@ There are two ways to invoke the dataflow analysis:
 
 **Script**: Run the python script find_128bit_aes_register.py
 
-  
- and demonstrates the tools HAL provides to identify the trojan and to learn how it gets activated.
-
-a simplified example gentle introduction to working on [Boolean functions](Boolean-Function) and using SMT solving in HAL Python scripts. 
-The netlist comprises 45 combinational FPGA gates such as buffers, LUTs, and carry gates.
-It comes with one module, the `top_module`, which contains the entire ALU circuit.
-The inputs and outputs of the module have already been annotated, ordered, and grouped into [module pin groups](Module#managing-pins).
-
-When opening the project, you should find the `smt.py` script already open in the Python editor.
-The goal of this script is to check whether the given ALU behaves like an adder under certain conditions.
-A strict precondition for this kind of check is that the input and output pins of the module under analysis are correctly ordered from LSB to MSB.
-While this is already the case in this example project, in reality, such bit-order information would need to be deduced from surrounding circuitry, e.g., from carry chains or shift registers.
+ 
