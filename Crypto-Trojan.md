@@ -19,6 +19,6 @@ The `graph.dot` file is a textual representation of the generated graph and must
 
  `dot -Tpng -ograph.png graph.dot`
 
-Studying how the 128bit registers are connected reveals immediately their function in the AES encryption circuit. Remember that there exists a round key which is only dependent on the key input register. The actual encoding is done round by round (register pointing to itself) based on data from plain text register and round key register. Then there is finally the ciphertext output register which does not have any successors.
+Studying how the 128bit registers are connected reveals immediately their function in the AES encryption circuit. Remember that there exists a round key in the AES encryption scheme which is only dependent on the key input register. The actual encoding is done round by round (register pointing to itself) based on data from plain text register and round key register. Then there is finally the ciphertext output register which does not have any successors.
 
-Since the key is the secret which must not be leaked we are alerted spotting a direct connection from key input register to ciphertext output register within the graph. Further analysis steps are necessary to isolate that connection and to understand how leaking the key gets triggered.
+Since the key is the secret which must not be leaked we are alerted spotting a direct connection from key input register to ciphertext output register within the graph. Further analysis steps are necessary to isolate that connection and to understand how the leaking of the key gets triggered.
