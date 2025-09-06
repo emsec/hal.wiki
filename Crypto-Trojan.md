@@ -4,7 +4,7 @@ The _Crypto Trojan_ [example project](Example-Projects) provides an AES128 encry
 
 When opening the project be warned that rendering the entire netlist (e.g. by double click on the top module) will take a long time. It might be interesting though to have a look at the overwhelming number of gates but it doesn't reveal the functionality of the circuit nor whether something is wrong with it.
 
-The first tool that is needed is the `dataflow`. Please go to the plugin manager (main menu > Utilities) page an make sure dataflow was activated. If not enable it and restart HAL.
+The first tool that is needed is the `dataflow` plugin. Please go to the plugin manager (main menu > Utilities) page and verify that the `dataflow` plugin has been activated. If not enable it and restart HAL.
 
 <img width="941" height="399" alt="dataflow_gui" src="https://github.com/user-attachments/assets/18bb0a8c-ef56-4c99-8ddb-cadc9352ab0f" />
 
