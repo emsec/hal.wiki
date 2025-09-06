@@ -7,4 +7,4 @@ Below, we link to a tutorial description for each of the example projects.
 * [Toy Cipher](Toy-Cipher) - (WIP) A small (insecure) cipher implementation that gets you started with dataflow analysis and netlist simulation.
 * [Simple ALU](Simple-ALU) - An extremely simple 8-bit ALU implementation with 2-bit opcode that gets you started with Boolean function analysis and SMT solving.
 * [UART](UART) - WIP
-* [Crypto Trojan](Crypto-Trojan) - WIP
+* [Crypto Trojan](Crypto-Trojan) - (WIP) A case study how to isolate a hardware trojan within an AES encryption netlist.
