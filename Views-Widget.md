@@ -1,5 +1,7 @@
 The **Views Widget** provides an overview of all existing [views](https://github.com/emsec/hal/wiki/View). From within the widget, new views can be created and old ones can be (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted.
 
+The views can be organized as tree which provides some structure if there is a great number of views to be managed. To do so directory entries can be created. Directory entries can be nested at any level.
+
 ![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget.png)
 
 # Widget Components
@@ -10,7 +12,7 @@ The table is the center part of the views widget and provides an overview of all
 
 ## Toolbar
 
-The toolbar on the top of the widget facilitates the actions [Create New View (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Open View (2)](https://github.com/emsec/hal/wiki/Views-Widget#open-view), [Duplicate View (3)](https://github.com/emsec/hal/wiki/Views-Widget#duplicate-view), [Rename View (4)](https://github.com/emsec/hal/wiki/Views-Widget#rename-view), [Delete View (5)](https://github.com/emsec/hal/wiki/Views-Widget#delete-view) and [Search View (6)](https://github.com/emsec/hal/wiki/Views-Widget#search-view) which are described in more detail below. When clicking on one of the buttons, the respective action is applied to the view currently selected within the table.
+The toolbar on the top of the widget facilitates the actions [Create New Directory (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-directory), [Create New View (2)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Open View (3)](https://github.com/emsec/hal/wiki/Views-Widget#open-view), [Duplicate View (4)](https://github.com/emsec/hal/wiki/Views-Widget#duplicate-view), [Rename View (5)](https://github.com/emsec/hal/wiki/Views-Widget#rename-view), [Delete View (6)](https://github.com/emsec/hal/wiki/Views-Widget#delete-view) and [Search View (7)](https://github.com/emsec/hal/wiki/Views-Widget#search-view) which are described in more detail below. When clicking on one of the buttons, the respective action is applied to the view currently selected within the table.
 
 ![View Manager Toolbar Actions](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget_toolbar.png)
 
@@ -23,6 +25,10 @@ Right clicking a view in the table opens the context menu. As does the toolbar, 
 # Available Actions
 
 Overall, the view manager widget provides access to all the actions listed below. Some of them are available through the toolbar or the context menu, while others can only be accessed by operating on the table itself.
+
+## Create New Directory
+Creates a directory entry to organize views in a tree structure. The created directory is the default location when creating new views.
+Directories can be nested to any level.
 
 ## Create New View
 
