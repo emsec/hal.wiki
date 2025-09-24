@@ -23,7 +23,7 @@ The toolbar on the top of the widget facilitates the actions [Create New Directo
 
 ## Context Menu
 
-Toolbar options 1 through 6 are also available by context menu when right clicking on a view item (see screenshot). For a directory the actions [Create New View (2)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Create New Directory (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-directory), [Rename Item (5)](https://github.com/emsec/hal/wiki/Views-Widget#rename-item), and [Delete Item (6)] can be triggered from context menu.
+Toolbar options 1 through 6 are also available by context menu when right clicking on a view item (see screenshot). For a directory the actions [Create New View (2)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Create New Directory (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-directory), [Rename Item (5)](https://github.com/emsec/hal/wiki/Views-Widget#rename-item), and [Delete Item (6)](https://github.com/emsec/hal/wiki/Views-Widget#delete-item) can be triggered from context menu.
 
 ![View Manager Context Menu Actions](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget_context_menu.png)
 
