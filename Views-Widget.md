@@ -1,24 +1,29 @@
-The **Views Widget** provides an overview of all existing [views](https://github.com/emsec/hal/wiki/View). From within the widget, new views can be created and old ones can be (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted.
-
-The views can be organized as tree which provides some structure if there is a great number of views to be managed. To do so directory entries can be created. Directory entries can be nested at any level.
+The **Views Widget** provides an overview of all existing [views](https://github.com/emsec/hal/wiki/View) in a tree like manner. From within the widget, new views can be created and old ones can be (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted. Directories can be created to provide a structure, especially if there is a large number of views to be managed.
 
 ![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget.png)
 
 # Widget Components
-The widget itself comprises three components: a table listing all existing view including a timestamp of their creation, a toolbar at its top, and a context menu that is shown whenever right-clicking one of the view in the table.
+There are three widget components to be discussed in detail: The tree of views in the center, the toolbar at the top and the context menu when right clicking a tree item.
 
-## Table
-The table is the center part of the views widget and provides an overview of all existing views as well as their time of creation. The table can be sorted by name as well as creation date and may also be searched using the dedicated search capabilities.
+## Tree of views
+There are two types of items in the tree: views and directories. Views correspond to existing graph views which are either stacked as tabs in the Graph-Views widget or stored invisible in the background. Thus a view can kept to be reopened at any time without waiting for time consuming rendering. For each view an icon, its name, ID, and creation time is shown. Each column of the tree has an interactive header allowing to have the tree branches sort in ascending or descending order.
+
+The tree structure is provided by directories which can be nested at any level. The use of directories helps to have a large number of views organized. It is also helpful when dealing with views which are only used temporarily since a directory with all its content can be deleted at once. When deleting a non-empty directory a warning message will pop up that this action cannot be undone.
+
+There a three types of icons:
+* Directory icons for directories
+* Module icons for views that are linked to a module. The view name gets generated from module name and module ID (not to be confused with the view ID). If new gates are added to the module they will be added to the view as well. When the module gets deleted the view will be disposed as well.
+* View icons for all views that are not linked to a module. This icon is also been used in the case that the user "breaks" the link between view and module, e.g. by adding gates to the view which are not part of the module.
 
 ## Toolbar
 
-The toolbar on the top of the widget facilitates the actions [Create New Directory (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-directory), [Create New View (2)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Open View (3)](https://github.com/emsec/hal/wiki/Views-Widget#open-view), [Duplicate View (4)](https://github.com/emsec/hal/wiki/Views-Widget#duplicate-view), [Rename View (5)](https://github.com/emsec/hal/wiki/Views-Widget#rename-view), [Delete View (6)](https://github.com/emsec/hal/wiki/Views-Widget#delete-view) and [Search View (7)](https://github.com/emsec/hal/wiki/Views-Widget#search-view) which are described in more detail below. When clicking on one of the buttons, the respective action is applied to the view currently selected within the table.
+The toolbar on the top of the widget facilitates the actions [Create New Directory (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-directory), [Create New View (2)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Open View (3)](https://github.com/emsec/hal/wiki/Views-Widget#open-view), [Duplicate View (4)](https://github.com/emsec/hal/wiki/Views-Widget#duplicate-view), [Rename Item (5)](https://github.com/emsec/hal/wiki/Views-Widget#rename-item), [Delete Item (6)](https://github.com/emsec/hal/wiki/Views-Widget#delete-item) and [Search View (7)](https://github.com/emsec/hal/wiki/Views-Widget#search-view) which are described in more detail below. When clicking on one of the buttons, the respective action is applied to the view currently selected within the table.
 
 ![View Manager Toolbar Actions](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget_toolbar.png)
 
 ## Context Menu
 
-Right clicking a view in the table opens the context menu. As does the toolbar, it provides access to the actions [Create New View (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Open View (2)](https://github.com/emsec/hal/wiki/Views-Widget#open-view), [Duplicate View (3)](https://github.com/emsec/hal/wiki/Views-Widget#duplicate-view), [Rename View (4)](https://github.com/emsec/hal/wiki/Views-Widget#rename-view) and [Delete View (5)](https://github.com/emsec/hal/wiki/Views-Widget#delete-view).
+Toolbar options 1 through 6 are also available by context menu when right clicking on a view item (see screenshot). For a directory the actions [Create New View (2)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Create New Directory (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-directory), [Rename Item (5)](https://github.com/emsec/hal/wiki/Views-Widget#rename-item), and [Delete Item (6)] can be triggered from context menu.
 
 ![View Manager Context Menu Actions](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget_context_menu.png)
 
@@ -42,13 +47,13 @@ Opens the selected view in the graph view. If a tab showing that view is already
 
 Duplicates the currently selected view. The new view added to the table and a tab showing that view is opened in the graph view.
 
-## Rename View
+## Rename Item
 
-Opens a prompt to change the name of the currently selected view. Views must have unique names, hence the user is responsible for choosing a name accordingly.
+Opens a prompt to change the name of the currently selected item (directory or view). Names must be unique, hence the user is responsible for choosing a name accordingly.
 
-## Delete View
+## Delete Item
 
-Deletes the selected view both from the table and the Graph View. It cannot be restored afterwards.
+Deletes the selected item (directory or view). If a view gets deleted it will also be removed from the Graph View. While views and empty directories deleted accidentally can be restored by undo button the deletion of a directory containing views cannot be undone.
 
 ## Search View
 
