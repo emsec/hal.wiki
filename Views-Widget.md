@@ -57,8 +57,10 @@ Deletes the selected item (directory or view). If a view gets deleted it will al
 
 ## Search View
 
-To find a specific view, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only views matching the text in the search bar are shown in the table. The views can be filtered by either their name or timestamp. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+To find a specific view, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only views matching the text in the search bar are shown in the table. The views can be filtered by name, ID, or timestamp. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
 
 ## Sort Views
 
-By default, the views are ordered by time of creation. Views created earlier are shown at the the top of the table. The order can be reversed by left clicking the _Timestamp_ header. Left clicking the _View Name_ header sorts the views alphabetically by their name.
+By default, the views are filled in the tree by time of creation. Views created earlier are shown at the the top of the table. The order of Items in the table can be changed by drag'n drop. Most user interfaces indicate which drop is allowed (green +) and which drop is refused (red circle, e.g. you cannot drop a view on a view). Blame your operating system or window manager if this indicator is missing.
+
+The views in the directory branches can also be sorted by any column in ascending or descending order. To do so left click the appropriate header entry. A 'v' or '^' sign following the header label will indicate that sorting has been activated for this column. Note that Qt5 tree view interface does not offer a simple way to go back to the unsorted tree where you can directly influence the sort order by drag'n drop. Once we migrate to Qt6 this option will be available as well.
