@@ -58,4 +58,4 @@ func_1 = func_1.substitute("B", func_2)                # substitute "B" of func_
 print(func_1)                                          # prints "A + (C & B)"
 ```
 
-**Note**: For more information on how to combine multiple gates and generate a Boolean Function depending on multiple gates and inputs, have a look at the [netlist utilities class](https://github.com/emsec/hal/wiki/Netlist-Utilities)
+**Note**: For more information on how to combine multiple gates and generate a Boolean Function depending on multiple gates and inputs, have a look at the [Subgraph Netlist Decorator](https://github.com/emsec/hal/wiki/Decorators#subgraph-netlist-decorator)
