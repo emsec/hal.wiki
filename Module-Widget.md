@@ -5,9 +5,9 @@ The **Module Widget** illustrates the netlist's module hierarchy as a tree. The 
 # Toolbar
 
 The toolbar comprises the actions
-* [Toggle net visibility (1)](https://github.com/emsec/hal/wiki/Module-Widget#toggle-net-visibility)
-* [Toggle gate visibility (2)](https://github.com/emsec/hal/wiki/Module-Widget#toggle-gate-visibility)
-* [Rename (3)](https://github.com/emsec/hal/wiki/Module-Widget#rename)
+* [Toggle net visibility (1)](https://github.com/emsec/hal/wiki/Module-Widget#1-toggle-net-visibility)
+* [Toggle gate visibility (2)](https://github.com/emsec/hal/wiki/Module-Widget#2-toggle-gate-visibility)
+* [Rename (3)](https://github.com/emsec/hal/wiki/Module-Widget#3-rename)
 * [Delete module (6)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module)
 * [Search (7)](https://github.com/emsec/hal/wiki/Module-Widget#search-module)
 * [Toggle expand all/collapse all (8)](https://github.com/emsec/hal/wiki/Module-Widget#expand-collapse)
