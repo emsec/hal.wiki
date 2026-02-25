@@ -5,8 +5,8 @@ The **Module Widget** illustrates the netlist's module hierarchy as a tree. The 
 # Toolbar
 
 The toolbar comprises the actions
-* [Toggle net visibility (1)](https://github.com/emsec/hal/wiki/Module-Widget#net-visibility)
-* [Toggle gate visibility (2)](https://github.com/emsec/hal/wiki/Module-Widget#gate-visibility)
+* [Toggle net visibility (1)](https://github.com/emsec/hal/wiki/Module-Widget#toggle-net-visibility)
+* [Toggle gate visibility (2)](https://github.com/emsec/hal/wiki/Module-Widget#toggle-gate-visibility)
 * [Rename (3)](https://github.com/emsec/hal/wiki/Module-Widget#rename)
 * [Delete module (6)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module)
 * [Search (7)](https://github.com/emsec/hal/wiki/Module-Widget#search-module)
@@ -24,13 +24,25 @@ The context menu shown here gets triggered when a module is selected. The struct
 * [Change -> Module color (5)](https://github.com/emsec/hal/wiki/Module-Widget#change-module-color)
 * [Add child Module (10)](https://github.com/emsec/hal/wiki/Module-Widget#add-child-module)
 * [To selection ... (11)](https://github.com/emsec/hal/wiki/Module-Widget#to-selection)
-* [Move to Module (12)](https://github.com/emsec/hal/wiki/Module-Widget#move-to-module), ,
+* [Move to Module (12)](https://github.com/emsec/hal/wiki/Module-Widget#move-to-module)
 * [To grouping ... (13)](https://github.com/emsec/hal/wiki/Module-Widget#to-grouping)
 * [Focus module in Graph View (14)](https://github.com/emsec/hal/wiki/Module-Widget#focus-in-view)
 * [Isolate module in new view (15)](https://github.com/emsec/hal/wiki/Module-Widget#isolate-in-view)
 * [Delete Module (6)](https://github.com/emsec/hal/wiki/Module-Widget#delete-module)
 
 ![Module Widget Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget_contextmenu.png)
+
+## 1. Toggle Net Visibility
+
+By using this toggle button the user decides whether nets belonging to modules are shown within the hierarchic tree or whether nets are omitted.
+
+## 2. Toggle Gate Visibility
+
+By using this toggle button the user decides whether gates are shown within the hierarchic tree or whether gates are omitted. In HAL every gate is assigned to a module.
+
+## 3. Rename
+
+Opens an input dialog and changes the name of the (module / gate / net) item to the given input.
 
 ## Search Module
 
@@ -52,9 +64,6 @@ Adds the current [selection](Selection) to the module selected in the tree.
 
 Adds a new module to the selected module as a child.
 
-## Rename
-
-Opens an input dialog and changes the name of the (module / gate / net) item to the given input.
 
 ## Change Module Type
 
