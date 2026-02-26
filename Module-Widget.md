@@ -86,7 +86,7 @@ The options are either to add the selected (module / gate / net) item to a new g
 
 ## 14. Focus in View
 
-Focus on selected item if the current view contains (module / gate / net) item.
+Focus on selected item in the [Graph View](Graph-View) if the current view contains (module / gate / net) item.
 
 ## 15. Isolate in View
 
