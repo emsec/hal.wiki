@@ -1,4 +1,4 @@
-The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
+The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). The purpose of groupings is to provide the option to group any number of modules, gates, and nets and highlight them with the grouping color. From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
 
 ![Groupings Widget](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_widget.png)
 
@@ -13,13 +13,26 @@ The table is the center part of the **Grouping Widget** and provides an overview
 
 ## Toolbar
 
-The toolbar on the top of the widget allows the actions [Create New Grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#create-new-grouping), [Toolbox (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#toolbox), [Rename Grouping (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#rename-grouping), [Change Grouping Color (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#change-grouping-color), [Add Grouping to Selection (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#add-grouping-to-selection), [Delete Grouping (6)](https://github.com/emsec/hal/wiki/Groupings-Widget#delete-grouping)  and [Search Grouping (7)](https://github.com/emsec/hal/wiki/Groupings-Widget#search-grouping) described in more detail below.
+The toolbar comprises the actions
+* [Create new grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#1-create-new-grouping)
+* [Rename grouping (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#2-rename-grouping)
+* [Change grouping Color (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#3-change-grouping-color)
+* [Add grouping to selection (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#4-add-grouping-to-selection)
+* [Delete grouping (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#5-delete-grouping)
+* [Search grouping (6)](https://github.com/emsec/hal/wiki/Groupings-Widget#6-search-grouping)
+* [Show grouping content (7)](https://github.com/emsec/hal/wiki/Groupings-Widget#7-show-grouping-content)
 
 ![Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_toolbar.png)
 
 ## Context Menu
 
-Right clicking a grouping in the table opens the context menu. It allows the actions [Create New Grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#create-new-grouping), [Rename Grouping (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#rename-grouping), [Change Grouping Color (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#change-grouping-color), [Add Grouping to Selection (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#add-grouping-to-selection) and [Delete Grouping (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#delete-grouping).
+Right clicking a grouping in the table opens the context menu. Context menu entries are
+* [Create new grouping (1)](https://github.com/emsec/hal/wiki/Groupings-Widget#1-create-new-grouping)
+* [Rename grouping (2)](https://github.com/emsec/hal/wiki/Groupings-Widget#2-rename-grouping)
+* [Select color for grouping (3)](https://github.com/emsec/hal/wiki/Groupings-Widget#3-change-grouping-color)
+* [Add grouping to selection (4)](https://github.com/emsec/hal/wiki/Groupings-Widget#4-add-grouping-to-selection)
+* [Delete grouping (5)](https://github.com/emsec/hal/wiki/Groupings-Widget#5-delete-grouping).
+* [Show content (7)](https://github.com/emsec/hal/wiki/Groupings-Widget#7-show-grouping-content)
 
 ![Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_context_menu.png)
 
@@ -27,41 +40,33 @@ Right clicking a grouping in the table opens the context menu. It allows the act
 
 Overall, the **Groupings Widget** provides access to all the actions listed below. Some of them are available through the toolbar or the context menu, while others can only be accessed by operating on the table itself.
 
-## Create New Grouping
+## 1. Create New Grouping
 
 Creates a new, empty Grouping.
 
-## Toolbox
-
-Opens a context menu with the actions _Predecessor tree to new grouping_, _Successor tree to new grouping_, _Groupings by predecessor distance_ and _Groupings by successor distance_, which are described below. These actions are applied to a selected element in **Graph View**. The toolbox button is only available when the selection consists of a single element.
-
-### Predecessor/successor tree to new grouping
-
-Creates a new grouping and assigns all predecessors/successors to the grouping.
-
-### Groupings by predecessor/successor distance
-
-Creates a new grouping for each distance and assigns the predecessors/successors to the corresponding grouping. Each grouping represents the distance between the selected element and its predecessors/successors.
-
-## Rename Grouping
+## 2. Rename Grouping
 
 Opens a prompt to change the name of the selected grouping. The new name must be unique. This action can also be triggered by double clicking the name of a grouping in the table.
 
-## Change Grouping Color
+## 3. Change Grouping Color
 
 Opens a color picker dialog to change the color of the selected grouping. The table and the Graph View are updated with the newly chosen color. This action can also be triggered by double clicking the color of a grouping in the table.
 
-## Add Grouping to Selection
+## 4. Add Grouping to Selection
 
 Adds all [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.com/emsec/hal/wiki/Net) and [modules](https://github.com/emsec/hal/wiki/Module) associated with the selected grouping to the current [selection](https://github.com/emsec/hal/wiki/Selection).
 
-## Delete Grouping
+## 5. Delete Grouping
 
 Deletes the selected grouping. Gates, nets and modules associated with this grouping are not deleted.
 
-## Search Grouping
+## 6. Search Grouping
 
 To find a specific grouping, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only groupings matching the text in the search bar are shown in the table. The groupings can be filtered by their name. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+
+## 7. Show Grouping Content
+
+Opens a popup to display the content of the grouping arranged as tree as in [module widget](https://github.com/emsec/hal/wiki/module-widget). For details concerning the context menu of this tree please refer to the linked page.
 
 ## Sort Groupings
 
