@@ -64,7 +64,7 @@ To find a specific module, a filter can be applied to the tree. Pressing the sho
 
 When using this toggle button the tree gets either expanded so that all (module / gate / net) items become visible or collapsed to the top module.
 
-## 9. To Clipboard ...
+## 9. To Clipboard
 
 The user can select to copy either the items name, id, or type (if applicable) to the clipboard. He can also copy an expression in Python code to access that item to clipboard.
 
@@ -72,15 +72,15 @@ The user can select to copy either the items name, id, or type (if applicable) t
 
 Opens an input dialog and creates a new empty module with the chosen name as the child of the selected module.
 
-## 11. To Selection ...
+## 11. To Selection
 
 The user can decide to add the current (module / gate / net) item to an existing selection (if any) or to replace the current selection with the chosen item.
 
-## 12. Move to Module ...
+## 12. Move to Module
 
 Opens a module selection dialog and moves the selected (module / gate / net) item as child to the chosen module.
 
-## 13. To Grouping ...
+## 13. To Grouping
 
 The options are either to add the selected (module / gate / net) item to a new grouping - thus removing the previous assignment if any - or to remove any grouping assignments. When adding a grouping selection dialog opens and lets the user chose an existing group or create a new one.
 
