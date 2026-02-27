@@ -3,7 +3,7 @@ The **Selection Details Widget** presents details on each of the [gates](Gate), 
 ![Selection Details Widget](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
 
 # Widget Components
-The **Selection Details Widget** mainly consists of two large sections: a hierarchical list of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by highlighting an element in the list. Additionally, the widget comes with a [toolbar](https://github.com/emsec/hal/wiki/Selection-Details-Widget#toolbar) and offers a right-click context menu that is heavily dependent on its context.
+The **Selection Details Widget** mainly consists of two large sections: a hierarchical list of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by highlighting an element in the list. This information is organized as tabbed view with different tabs for module, gate, and net items. Additionally, the widget comes with a [toolbar](https://github.com/emsec/hal/wiki/Selection-Details-Widget#toolbar) and offers a right-click context menu that is structured exactly in the same way as the context menu in the [module-widget](https://github.com/emsec/hal/wiki/module-widget).
 
 ## Hierarchical List
 
