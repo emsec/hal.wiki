@@ -1,56 +1,92 @@
-The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical list](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-list) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
+The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical tree](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-tree) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
 
 ![Selection Details Widget](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
 
 # Widget Components
-The **Selection Details Widget** mainly consists of two large sections: a hierarchical list of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by highlighting an element in the list. This information is organized as tabbed view with different tabs for module, gate, and net items. Additionally, the widget comes with a [toolbar](https://github.com/emsec/hal/wiki/Selection-Details-Widget#toolbar) and offers a right-click context menu that is structured exactly in the same way as the context menu in the [module-widget](https://github.com/emsec/hal/wiki/module-widget).
+The **Selection Details Widget** mainly consists of two large sections: a hierarchical tree of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by navigating to an element in the tree. The detailed information is organized as tabbed view with and has common tabs as well as special tabs for module, gate, and net items. Additionally, the widget comes with a [toolbar](https://github.com/emsec/hal/wiki/Selection-Details-Widget#toolbar) and offers a right-click context menu.
 
-## Hierarchical List
+## Hierarchical tree
 
-The hierarchical list on the left hand side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the list displays the elements ID and type if existing. Modules can be expanded by clicking the arrow next to the module icon to further inspect the element assigned to that module.
+The hierarchical tree on the left hand side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the tree displays the elements ID and type if existing. Modules can be expanded by clicking the arrow next to the module icon to further inspect the element assigned to that module.
 
-Highlighting an element in the list updates the right hand side of the **Selection Details Widget** to offer detailed information about that element. It also gets highlighted in cyan in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View).
+Selecting or navigating to an element in the tree updates the right hand side of the **Selection Details Widget** to show [element details](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) for the current element. It also gets highlighted in cyan in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View).
 
-The icon showing a magnifying glass in the toolbar enables interactively filtering the displayed list by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+The context menu from the hierarchical tree in selection details is the same as the context menu in [module widget](https://github.com/emsec/hal/wiki/module-widget), please refer to that page for details.
+
+## Toolbar
+The toolbar comprises the actions
+* [Assign to grouping (1)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#1-assign-to-grouping)
+* [Move to module (2)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#2-move-to-module)
+* [Search in tree (3)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#3-search-in-tree)
+
+![Selection Details Widget Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/details_widget_toolbar.png)
+
+### 1. Assign to Grouping
+Opens a dialog to select an existing grouping or create a new one. The entire selection gets assigned to that grouping. In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one.
+
+### 2. Move to Module
+Opens a dialog to select an existing module or create a new one. The entire selection gets moved to that module if the operation is logically permitted, e.g. a parent module must not be moved to its child.
+
+### 3. Search in Tree
+
+The icon showing a magnifying glass in the toolbar enables interactively filtering the displayed tree by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
 
 ## Element Details
-The exact details shown for each netlist component depend strongly on their type. In general, these information comprise at least the name and ID of the component as well as the [data](Data-Container) associated with it. Additional information about the content are provided below for each type of component.
+The details shown for the current tree elements are organized as tabbed view. Some tabs are always present:
+* [General (4)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#4-general) showing general information like name and ID.
+* [Groupings (5)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#5-general) showing the grouping an item is assigned to.
+* [Data (11)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#11-data) showing data container associated to item.
+Other tabs are specific for modules, gates, and nets.
+
+### Module Details
+Specific tabs for modules are:
+* [Pins (6)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#6-pins) showing the module pins and pin groups.
+* [Elements (7)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#7-elements) showing the content of a module.
+* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments anotated for a module.
+
+![Module Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/module_details.png)
 
 ### Gate Details
-
-The details for a gate start with a *gate information* section that comprises basic information on the selected gate. Its name and type are shown within that section. Additionally, its ID, assigned grouping, and parent module are shown and can be retrieved as plaintext or Python code using the context menu as well.
-
-Next, the input and output pins of the gate are listed each within their own section in combination with the respective nets connected to them. The net and the source / destination gates may be extracted as Python code for each of the pins using the context menu. Further, the user may jump right to the source / destination gate by double-clicking on the net or selecting the respective option in the context menu.
-
-Furthermore, all data that is associated with the gate is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
-
-Finally, all boolean functions associated with the gate are shown in the *boolean function* section.
+Specific tabs for gates are:
+* [Pins (6)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#6-pins) showing the gate pins and pin groups.
+* [Flip-Flop (8)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#8-flip-flop) showing FF parameter only if the gate is a flip-flop.
+* [Boolean Functions (9)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#9-boolean-functions) showing the boolean functions for the gate.
+* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments anotated for a gate.
 
 ![Gate Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/gate_details.png)
 
 ### Net Details
-
-The details for a net start with a *net information* section that comprises basic information on the selected net. Its name and type are shown within that section. Additionally, its ID and assigned grouping are shown and can be retrieved as plaintext or Python code using the context menu as well. The name may be changed using the right-click context menu while hovering over the name entry.
-
-Next, the source and destination pins of the net are listed each within their own section in combination with the respective source / destination gates. The source / destination gates may be extracted as Python code for each of the pins using the context menu. Further, the user may jump right to the source / destination gate by double-clicking on the gate or selecting the respective option in the context menu.
+Specific tab for net is:
+* [Src/Dst (10)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#10-src-dst)
 
 Finally, all data that is associated with the net is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
 
 ![Net Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/net_details.png)
 
-### Module Details
-The details for a module start with a *module information* section that comprises basic information on the selected module. Its name and type are shown within that section and may be changed using the right-click context menu while hovering over the respective entry. Additionally, its ID, assigned grouping, and parent module are shown and can be retrieved as plaintext or Python code using the context menu as well. This information section also comes with the total number of gates, nets, and submodules contained within the module.
+## 4. General
+The general information tab comprises always name, ID and parent module. For modules and gates the type is shown as well. Additionally item specific statistical information is displayed in this tab like number of sources and destinations for nets and number of gates and pins for modules. For modules it is also stated whether it is the top module or not. The value from any field can be copied to clipboard by context menu, either as plaintext value or as python code which would retrieve that information at runtime.
 
-Next, the input and output ports of the module are listed each within their own section in combination with the respective nets that cross the module boundaries through those ports. The net and the source / destinations gates may be extracted as Python code for each of the ports using the context menu. Right clicking the input or output ports offers a context menu that allows to change the name of the clicked port. Further, the user may jump right to the source / destination gate by double-clicking on the net or selecting the respective option in the context menu.
+## 5. Groupings
+This tab shows the grouping an item is assigned to or an empty list if the item is not assigned to any grouping. A context menu in this tab allows the user to change group properties like name or color or to remove the item from the grouping.
 
-Finally, all data that is associated with the module is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
+## 6. Pins
+This tab lists the input and output pins of a module or gate as a tree where each pin must be member of a pin group. While gate pins are defined in the gate library and cannot be modified for a gate instance the user can interactivly rearrange module pins by drag'n drop. A module pin group can also be deleted by context menu in which case each pin gets reassigned to a group of its own.
 
-![Module Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/module_details.png)
+## 7. Elements
+This tab lists the content of a module as hierarchical tree in the same way as in [module widget](https://github.com/emsec/hal/wiki/module-widget). Please refer to that page for details like context menu.
 
-## Toolbar
-The toolbar allows several operations on the current selection. The entire selection may be assigned to an already existing or a new grouping (1) or module (2). In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one. When creating a module, technically only gates and other modules are assigned to the module and may be removed from other modules in the process. The user is responsible for the sensibility of the assignment. The icon showing a magnifying glass enables interactively filtering the displayed list by name, ID, or type (3). Note that this does not affect the selection and may solely be used to find a desired element within the selection.
+## 8. Flip-Flop
+This tab is only shown for flip-flop gates. It shows the clock pin, the boolean function for the next state as well as for the internal state and negated internal state. Values from the fields can be copied to clipboard by context menu, either as plaintext or python code.
 
-![Selection Details Widget Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/details_widget_toolbar.png)
+## 9. Boolean Functions
+This tab shows the boolean functions for a gate. As usual the function can be copied to clipboard by context menu, either as plaintext or python code.
 
-## Context Menu
-The context menu within the selection details widget strongly depends on the current context and the UI item it is opened on. It commonly allows to change and retrieve values that are associated with the selected gate, net our module. Further, in some cases it provides functionality to copy Python commands to the clipboard that provide access to the targeted resource vie the [Python shell](Python-Console-Widget) or [editor](Python-Editor-Widget).
+## 10. Src/Dst
+This tab lists the source gate (or all sources if multi driven) and destination gates for a net item. For each connected gate a lot of actions are offered by context menu, like adding to selection, isolating in new view or to zoom in on that gate in graphics view.
+
+## 11. Data
+This tab lists all additional data which is associated with the item. Each data entry has the fields 'Category', 'Key', 'Type', and 'Value' which may contain any string. An example for such data could be the phyical location of the gate on a chip if that information got parsed from Verilog.
+
+## 12. Comment
+This tab lists comments the user added to a module or gate item. A speach bubble in graphics view indicates that comments for the node exist. Within the tab comments can be added, edited, or deleted.
+
