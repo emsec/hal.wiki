@@ -81,7 +81,7 @@ This tab is only shown for flip-flop gates. It shows the clock pin, the boolean 
 ## 9. Boolean Functions
 This tab shows the boolean functions for a gate. As usual the function can be copied to clipboard by context menu, either as plaintext or python code.
 
-## 10. Src/Dst
+## 10. Src Dst
 This tab lists the source gate (or all sources if multi driven) and destination gates for a net item. For each connected gate a lot of actions are offered by context menu, like adding to selection, isolating in new view or to zoom in on that gate in graphics view.
 
 ## 11. Data
