@@ -1,92 +1,218 @@
-The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical tree](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-tree) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
+The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewed and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
 
-![Selection Details Widget](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
+![Graph View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view.png)
 
-# Widget Components
-The **Selection Details Widget** mainly consists of two large sections: a hierarchical tree of all selected netlist components as well as detailed information on a single element of the selection that can be chosen by the user by navigating to an element in the tree. The detailed information is organized as tabbed view with and has common tabs as well as special tabs for module, gate, and net items. Additionally, the widget comes with a [toolbar](https://github.com/emsec/hal/wiki/Selection-Details-Widget#toolbar) and offers a right-click context menu.
+# Overview
 
-## Hierarchical tree
+The **Graph View** shows the visual representation of the [netlist](https://github.com/emsec/hal/wiki/Netlist) as a graph. It illustrates all [gates](https://github.com/emsec/hal/wiki/Gate), [modules](https://github.com/emsec/hal/wiki/Module) and [nets](https://github.com/emsec/hal/wiki/Net) connecting them as individual graphical entities. Modules and gates (also referred to as *_nodes_*) are visualized as rectangular boxes.
 
-The hierarchical tree on the left hand side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the tree displays the elements ID and type if existing. Modules can be expanded by clicking the arrow next to the module icon to further inspect the element assigned to that module.
+![Graph View Overview](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_overview.png)
 
-Selecting or navigating to an element in the tree updates the right hand side of the **Selection Details Widget** to show [element details](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) for the current element. It also gets highlighted in cyan in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View).
+## Gate Information
 
-The context menu from the hierarchical tree in selection details is the same as the context menu in [module widget](https://github.com/emsec/hal/wiki/module-widget), please refer to that page for details.
+[Gates](https://github.com/emsec/hal/wiki/Gate) display their name, their type, their input pins and their output pins.
 
-## Toolbar
-The toolbar comprises the actions
-* [Assign to grouping (1)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#1-assign-to-grouping)
-* [Move to module (2)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#2-move-to-module)
-* [Search in tree (3)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#3-search-in-tree)
+![Gate Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_gate_information.png)
 
-![Selection Details Widget Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/details_widget_toolbar.png)
+The name can be changed by using the action _Change gate name_ in the context menu that opens when right clicking a gate in the **Graph View**.
 
-### 1. Assign to Grouping
-Opens a dialog to select an existing grouping or create a new one. The entire selection gets assigned to that grouping. In case an element of the selection is already part of a grouping, this existing grouping assignment is overwritten by the new one.
+## Module Information
 
-### 2. Move to Module
-Opens a dialog to select an existing module or create a new one. The entire selection gets moved to that module if the operation is logically permitted, e.g. a parent module must not be moved to its child.
+[Modules](https://github.com/emsec/hal/wiki/Module) display their name, their type, their input ports and their output ports. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
 
-### 3. Search in Tree
+![Module Information](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_module_information.png)
 
-The icon showing a magnifying glass in the toolbar enables interactively filtering the displayed tree by name, ID, or type. Note that this does not affect the selection and may solely be used to find a desired element within the selection. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget) via the action _Change module color_.
 
-## Element Details
-The details shown for the current tree elements are organized as tabbed view. Some tabs are always present:
-* [General (4)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#4-general) showing general information like name and ID.
-* [Groupings (5)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#5-general) showing the grouping an item is assigned to.
-* [Data (11)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#11-data) showing data container associated to item.
-Other tabs are specific for modules, gates, and nets.
+## Adding Nodes
 
-### Module Details
-Specific tabs for modules are:
-* [Pins (6)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#6-pins) showing the module pins and pin groups.
-* [Elements (7)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#7-elements) showing the content of a module.
-* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments anotated for a module.
+A right click on the background of the **Graph View** opens a context menu to add gates or modules to the current graph view. The context menu might also comprise contributions from plugins if plugins are loaded.
 
-![Module Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/module_details.png)
+## Moving Nodes
+Selected modules and gates can be moved to non occupied grid points with the view by drag'n drop. As soon as the drag starts the color of a transparent rectangular shadow will indicate whether the selection can be moved to the aimed position (green) or not (red). It is also possible to move a single node to an occupied grid point thus swapping the position of the two nodes when pressing the move/swap modifier key during drag'n drop. This key is <key>Alt</key> on default but can be changed to <key>Ctrl</key> or <key>Shift</key> in the 'Graph View' [settings](https://github.com/emsec/hal/wiki/settings).
 
-### Gate Details
-Specific tabs for gates are:
-* [Pins (6)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#6-pins) showing the gate pins and pin groups.
-* [Flip-Flop (8)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#8-flip-flop) showing FF parameter only if the gate is a flip-flop.
-* [Boolean Functions (9)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#9-boolean-functions) showing the boolean functions for the gate.
-* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments anotated for a gate.
+# Graph View Controls
 
-![Gate Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/gate_details.png)
+This section describes some basic controls which are used to interact with the tabbed **Graph View** such as modifying the camera or open and close tabs containing views.  
 
-### Net Details
-Specific tab for net is:
-* [Src/Dst (10)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#10-src-dst)
+## Tabs
+Different graph views showing different aspects of the netlist are organized as tabbed view. The view name displayed in the tab follows the following naming convention
+* When a view shows explicitly a single module (e.g. it got created by double click on that module in [module widget](https://github.com/emsec/hal/wiki/module-widget)) the name of the view corresponds to module name and module ID in parenthesis. These views will reflect module modification, e.g. if a gate gets added to the module it will show up in the view as well.
+* When a view formerly showing a single module explicitly gets modified by adding or removing a gate which is not part of the module the view name will change to module name followed by the word 'modified*'.
+* When a view gets created by isolating a selection of gates or multiple items the view name will be 'Isolated View' followed by a number to make the view name unique.
+The name of the view displayed in the tab can be assigned by the user in the [Views Widget](https://github.com/emsec/hal/wiki/Views-Widget), however, please make sure that view names should be unique. It is also possible to rearrange the order of tabs by drag'n drop. Upon right click on a tab the context menu offers a variety of options to [close](https://github.com/emsec/hal/wiki/Graph-View#closing-views) unneeded views.
 
-Finally, all data that is associated with the net is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
+## Open, switch and close views
 
-![Net Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/net_details.png)
+### Opening new Views
 
-## 4. General
-The general information tab comprises always name, ID and parent module. For modules and gates the type is shown as well. Additionally item specific statistical information is displayed in this tab like number of sources and destinations for nets and number of gates and pins for modules. For modules it is also stated whether it is the top module or not. The value from any field can be copied to clipboard by context menu, either as plaintext value or as python code which would retrieve that information at runtime.
+New views can be created in several ways. To open a completely new view that shows the top module click the action [_New View_](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view) in the toolbar of the [Views Widget](https://github.com/emsec/hal/wiki/Views-Widget).
 
-## 5. Groupings
-This tab shows the grouping an item is assigned to or an empty list if the item is not assigned to any grouping. A context menu in this tab allows the user to change group properties like name or color or to remove the item from the grouping.
+Double clicking a module opens the unfolded module in a new view. Right clicking elements and selecting the action _Isolate in new View_ opens a new [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view).
 
-## 6. Pins
-This tab lists the input and output pins of a module or gate as a tree where each pin must be member of a pin group. While gate pins are defined in the gate library and cannot be modified for a gate instance the user can interactivly rearrange module pins by drag'n drop. A module pin group can also be deleted by context menu in which case each pin gets reassigned to a group of its own.
+Each new view is added to the Views Widget and a new tab is created in the **Graph View**.  
 
-## 7. Elements
-This tab lists the content of a module as hierarchical tree in the same way as in [module widget](https://github.com/emsec/hal/wiki/module-widget). Please refer to that page for details like context menu.
+### Switching Views
 
-## 8. Flip-Flop
-This tab is only shown for flip-flop gates. It shows the clock pin, the boolean function for the next state as well as for the internal state and negated internal state. Values from the fields can be copied to clipboard by context menu, either as plaintext or python code.
+Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action [_Open View_](https://github.com/emsec/hal/wiki/Views-Widget#open-view) in the Views Widget toolbar or context menu.
 
-## 9. Boolean Functions
-This tab shows the boolean functions for a gate. As usual the function can be copied to clipboard by context menu, either as plaintext or python code.
+### Closing Views
 
-## 10. Src Dst
-This tab lists the source gate (or all sources if multi driven) and destination gates for a net item. For each connected gate a lot of actions are offered by context menu, like adding to selection, isolating in new view or to zoom in on that gate in graphics view.
+Close a view by closing the tab on the top of the **Graph View**. The view is not lost but kept in the Views Widget. From there it can be reopened by right clicking it in the table and choosing the action _Open View_ in the context menu or the in the toolbar.
 
-## 11. Data
-This tab lists all additional data which is associated with the item. Each data entry has the fields 'Category', 'Key', 'Type', and 'Value' which may contain any string. An example for such data could be the phyical location of the gate on a chip if that information got parsed from Verilog.
+## Camera Pan
 
-## 12. Comment
-This tab lists comments the user added to a module or gate item. A speach bubble in graphics view indicates that comments for the node exist. Within the tab comments can be added, edited, or deleted.
+According to the default settings the camera in the **Graph View** can be moved by moving the mouse while simultaneously holding the <kbd>Shift</kbd> key and left click in the view. In the graph view page of the [settings](https://github.com/emsec/hal/wiki/settings) the 'Pan Scene Modifier' can be altered to <kbd>Alt</kbd> or <kbd>Ctrl</kbd>. On the same settings page there is also the option to enable pan by middle mouse button. By default the middle mouse butten is used for rubber band selection.
 
+## Zoom Level
+
+The zoom level of the **Graph View** can be adjusted by scrolling the mouse wheel. Alternatively pressing the shortcut <kbd>Ctrl</kbd> + <kbd>+</kbd> can be used to zoom in and the shortcut <kbd>Ctrl</kbd> + <kbd>-</kbd> to zoom out. The shortcuts for activating the zoom can be modified on the [settings](https://github.com/emsec/hal/wiki/settings) page 'Keybindings' → 'Graph'.
+
+## Select Elements
+
+A [selection](https://github.com/emsec/hal/wiki/Selection) can be created using the mouse by left-clicking individual elements or dragging a rectangle around the desired components. It may also be expanded by pressing <kbd>CTRL</kbd> while selecting further netlist components.
+
+# Groupings
+
+Gates, nets and modules can be assigned to [groupings](https://github.com/emsec/hal/wiki/Grouping) in the **Graph View** or via the action _Assign to grouping_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar. To assign a grouping to the selected elements in the **Graph View**, open the context menu by right clicking one of the selected elements and choose the action _Assign to grouping_. A dialog will appear which allows to choose a grouping and create a new grouping. Creating a new grouping immediately assigns the selection to the new grouping. Additionally, the context menu allows for deletion of the current assignment. The color and name of a grouping can be changed in the [Groupings Widget](https://github.com/emsec/hal/wiki/Groupings-Widget).
+
+The elements assigned to a grouping are highlighted in the respective grouping color in the **Graph View**.
+
+![Graph View Groupings](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings1.png)
+
+## Assign groupings to predecessors or successors
+
+To assign groupings to predecessors/successors in the **Graph View** (similiar to adding predecessors/successors to the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view)), open the context menu by right-clicking a gate or module. Selecting _Predecessors/Successors_ opens a new context menu with the highlighting actions described below.
+
+![Successor/Predecessor context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings2.png)
+
+The highlighting actions are explained with the following example.
+
+![Successor/Predecessor context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings3.png)
+
+### Highlight predecessors or successors
+
+In the context menu, either select _Highlight successors_ or _Highlight predecessors_ and choose a depth between 1 and 5, where depth 1 means direct successors/predecessors. A new grouping is created and the predecessors/successors of the selected depth are assigned to the grouping.
+
+In this example, `CLK_BUF_inst_inst` is the source and depth 2 was chosen.
+
+![Example](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings4.png)
+
+
+### Highlight predecessors or successors by distance
+
+In the context menu, either select _Highlight successors by distance_ or _Highlight predecessors by distance_ and choose a depth between 1 and 5, where depth 1 means direct successors/predecessors. A new grouping for each distance is created and the predecessors/successors of the selected depth are assigned to the corresponding grouping. Each grouping represents the distance between the selected element and its predecessors/successors.
+
+In this example, `CLK_BUF_inst_inst` is the source and depth 2 was chosen.
+
+![Highlight predecessors or successors by distance](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings5.png)
+
+### Highlight path to predecessors or succesors
+
+In the context menu, either select _Highlight path to successor_ or _Highlight path to predecessors_. A dialog listing all predecessors/successors of the selected element will appear. Selecting a gate creates a new grouping and all gates and nets required to reach this predecessor/successor are assigned to this grouping.
+
+In this example, `CLK_BUF_inst_inst` is the source and `FSM_sequential_STATE_REG_reg_0_inst` was selected in the dialog.
+
+![Highlight predecessors or successors by distance](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings6.png)
+
+# Moving Elements to Modules
+
+To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens.
+
+![Move to module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move1.png)
+
+A dialog will appear where you can choose a module, create a new module or pick a module from the **Graph View**.
+
+![Move to module dialog](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move_dialog.png)
+
+The **Graph View** will be updated and all selected elements will be condensed into a single graphical entity representing the module.
+
+![Move to module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move2.png)
+
+The action _Move to module_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar also offers a quick way to add the current selection to a new or existing module.  
+
+# Unfolding Modules
+
+To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Then choose the action _Unfold module_ in the context menu.
+
+![Unfold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold1.png)
+
+The **Graph View** will be updated and all elements assigned to the selected module will be shown in the graph. The color of the elements assigned to a module is the same as the color of the parent module.
+
+![Unfold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold2.png)
+
+# Folding Modules
+
+To condense all elements assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the action _Fold parent module_ in the context menu that opens.
+
+![Fold module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold1.png)
+
+The **Graph View** will be updated and all elements assigned to the parent module of the selected element will be condensed back into a single graphical entity.
+
+![Fold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold2.png)
+
+# Navigating the Graph
+
+By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single gate or module in the graph. The pins/ports of that gate/module are now highlighted in the selection color cyan to indicate that the navigation feature is enabled and navigation towards the pins/ports is available. 
+
+![Highlighted Element](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav1.png)
+                      
+Then use <kbd>←</kbd> or <kbd>→</kbd> to choose the direction of the navigation. <kbd>←</kbd> is used to navigate to the input pins/ports of the element and <kbd>→</kbd> is used to navigate to the output pins/ports of the element. The first pin/port of the gate/module is now also highlighted. It's always possible to switch from input to output and vice versa by using the arrow keys in the opposite direction.
+
+![Highlighted Pin](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav2.png)
+
+From there it is possible to cycle through the individual pins/ports with <kbd>↑</kbd> and <kbd>↓</kbd>. When the desired pin/port is selected confirm the direction with <kbd>←</kbd> or <kbd>→</kbd> to follow the net connected to that pin/port.
+
+![Cycle Pins](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav3.png)
+
+If the net connected to the starting pin/port of the navigation has only one source/destination the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
+
+![Newlz Highlighted Element](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav4.png)
+
+If the net connected to the starting pin/port of the navigation has multiple sources/destinations a popup will be opened where the desired location has to be chosen. The popup consists out of two tabs. The 'Navigate to ...' tab lists all target gates which are already shown in the current graph view, the 'Add to view ...' tab lists external target gates which will be added to the view if chosen. After choosing the destination with either <kbd>Enter</kbd> or double click, the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
+
+![Selection Table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav5.png)
+
+# Cone View
+
+The Cone View allows the graph to be explored starting from a point of interest. The idea is that the Cone View only shows a small subset of gates, nets and modules at the start of exploring. By navigating to an element using the arrow keys the element will also be added to the view. Additionally its possible to add successors and predecessors to the view. Adding elements step by step that are connected to the starting point of the exploration slowly reveals the structure of the netlist and its components.
+
+## Opening a new Cone View
+
+To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and choose the action _Isolate in new view_ in the context menu that opens.
+
+![Cone View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view1.png)
+
+A new tab showing only the selected elements will be added to the **Graph View**. The view is also added to the available views in the Views Widget. This newly created view is the starting point for further exploration. It only shows the elements selected before.
+4
+![Isolated Gate Cone View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view2.png)
+
+## Exploring the graph
+
+There are two ways to further explore the graph at this point. Firstly the navigation using the arrow keys can be used. Secondly the context menu can be used to add predecessors and successors (or paths to them) to the view.
+
+### Navigation using arrow keys
+
+Navigation in the graph has been described [above](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph). For cone-views the 'Add to view ...' function is of special interest to add successor or predecessor gates to the view.
+
+![Add to view table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view8.png)
+
+### Add predecessors and successors
+
+To add predecessors or successors of a single or multiple elements to the view first right click on a single element of the current selection and then select _Successor/Predecessor_. In the new context menu, either select _Add successors to view_ or _Add predecessors to view_ and choose a depth between 1 and 5, where depth 1 means direct successors/predecessors.
+
+![Context menu successors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view3.png)
+
+Depending on the action predecessors or successors of the selected depth are added to the view.
+
+![Added sucessors](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view4.png)
+
+#### Add path to predecessors and successors
+
+Additionally, a path to a particular predecessor/successor can be added to the view. Selecting _Add path to successor to view_ or _Add path to predecessor to view_ opens a dialog where all predecessors/successors are listed.
+
+![Add path to successor/predecessor dialog](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view5.png)
+
+Selecting a predecessor/successor will add the path to the selected predecessor/successor to the view, including all gates and nets which are required to reach the selected predecessor/successor.
+
+![Added path to successor/predecessor](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view6.png)
