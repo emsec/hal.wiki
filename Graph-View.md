@@ -4,7 +4,7 @@ The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Ne
 
 # Overview
 
-The **Graph View** shows the visual representation of the [netlist](https://github.com/emsec/hal/wiki/Netlist) as a graph. It illustrates all [gates](https://github.com/emsec/hal/wiki/Gate), [modules](https://github.com/emsec/hal/wiki/Module) and [nets](https://github.com/emsec/hal/wiki/Net) connecting them as individual graphical entities.
+The **Graph View** shows the visual representation of the [netlist](https://github.com/emsec/hal/wiki/Netlist) as a graph. It illustrates all [gates](https://github.com/emsec/hal/wiki/Gate), [modules](https://github.com/emsec/hal/wiki/Module) and [nets](https://github.com/emsec/hal/wiki/Net) connecting them as individual graphical entities. Modules and gates (also referred to as *_nodes_*) are visualized as rectangular boxes.
 
 ![Graph View Overview](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_overview.png)
 
@@ -24,9 +24,23 @@ The name can be changed by using the action _Change gate name_ in the context me
 
 The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget) via the action _Change module color_.
 
+## Adding Nodes
+
+A right click on the background of the **Graph View** opens a context menu to add gates or modules to the current graph view. The context menu might also comprise contributions from plugins if plugins are loaded.
+
+## Moving Nodes
+Selected modules and gates can be moved to non occupied grid points with the view by drag'n drop. As soon as the drag starts the color of a transparent rectangular shadow will indicate whether the selection can be moved to the aimed position (green) or not (red). It is also possible to move a single node to an occupied grid point thus swapping the position of the two nodes when pressing the move/swap modifier key during drag'n drop. This key is <key>Alt</key> on default but can be changed to <key>Ctrl</key> or <key>Shift</key> in the 'Graph View' [settings](https://github.com/emsec/hal/wiki/settings).
+
 # Graph View Controls
 
-This section describes some basic controls which are used to interact with the **Graph View** such as modifying the camera or open and close tabs containing views.  
+This section describes some basic controls which are used to interact with the tabbed **Graph View** such as modifying the camera or open and close tabs containing views.  
+
+## Tabs
+Different graph views showing different aspects of the netlist are organized as tabbed view. The view name displayed in the tab follows the following naming convention
+* When a view shows explicitly a single module (e.g. it got created by double click on that module in [module widget](https://github.com/emsec/hal/wiki/module-widget)) the name of the view corresponds to module name and module ID in parenthesis. These views will reflect module modification, e.g. if a gate gets added to the module it will show up in the view as well.
+* When a view formerly showing a single module explicitly gets modified by adding or removing a gate which is not part of the module the view name will change to module name followed by the word 'modified*'.
+* When a view gets created by isolating a selection of gates or multiple items the view name will be 'Isolated View' followed by a number to make the view name unique.
+The name of the view displayed in the tab can be assigned by the user in the [Views Widget](https://github.com/emsec/hal/wiki/Views-Widget), however, please make sure that view names should be unique. It is also possible to rearrange the order of tabs by drag'n drop. Upon right click on a tab the context menu offers a variety of options to [close](https://github.com/emsec/hal/wiki/Graph-View#closing-views) unneeded views.
 
 ## Open, switch and close views
 
@@ -48,11 +62,11 @@ Close a view by closing the tab on the top of the **Graph View**. The view is no
 
 ## Camera Pan
 
-The camera in the **Graph View** can be moved by moving the mouse while simultaneously holding the <kbd>Shift</kbd> key and left click in the view. 
+According to the default settings the camera in the **Graph View** can be moved by moving the mouse while simultaneously holding the <kbd>Shift</kbd> key and left click in the view. In the graph view page of the [settings](https://github.com/emsec/hal/wiki/settings) the 'Pan Scene Modifier' can be altered to <kbd>Alt</kbd> or <kbd>Ctrl</kbd>. On the same settings page there is also the option to enable pan by middle mouse button. By default the middle mouse butten is used for rubber band selection.
 
 ## Zoom Level
 
-The zoom level of the **Graph View** can be adjusted by scrolling the mouse wheel. Alternatively pressing the shortcut <kbd>Shift</kbd> + <kbd>+</kbd> can be used to zoom in and the shortcut <kbd>Shift</kbd> + <kbd>-</kbd> to zoom out.
+The zoom level of the **Graph View** can be adjusted by scrolling the mouse wheel. Alternatively pressing the shortcut <kbd>Ctrl</kbd> + <kbd>+</kbd> can be used to zoom in and the shortcut <kbd>Ctrl</kbd> + <kbd>-</kbd> to zoom out. The shortcuts for activating the zoom can be modified on the [settings](https://github.com/emsec/hal/wiki/settings) page 'Keybindings' → 'Graph'.
 
 ## Select Elements
 
@@ -155,7 +169,7 @@ If the net connected to the starting pin/port of the navigation has only one sou
 
 ![Newlz Highlighted Element](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav4.png)
 
-If the net connected to the starting pin/port of the navigation has multiple sources/destinations a table will be opened where the desired location has to be chosen. After choosing the destination with either <kbd>Enter</kbd> or double click, the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
+If the net connected to the starting pin/port of the navigation has multiple sources/destinations a popup will be opened where the desired location has to be chosen. The popup consists out of two tabs. The 'Navigate to ...' tab lists all target gates which are already shown in the current graph view, the 'Add to view ...' tab lists external target gates which will be added to the view if chosen. After choosing the destination with either <kbd>Enter</kbd> or double click, the navigation will trigger and the element which has been navigated to is selected in the **Graph View**. The source/destination pin where the followed net has its source/destination is highlighted.
 
 ![Selection Table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav5.png)
 
@@ -179,7 +193,7 @@ There are two ways to further explore the graph at this point. Firstly the navig
 
 ### Navigation using arrow keys
 
-Using the arrow keys to navigate yields the same results as described before. If the net connected to the starting pin/port of the navigation has multiple sources/destinations, a table will be opened where the desired location has to be chosen. The table allows to choose from elements which are present in the current view (_Navigate to ..._) and elements which are not present in the current view (_Add to view ..._). Navigating to an element which is not present in the current view will add the element to the view. 
+Navigation in the graph has been described [above](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph). For cone-views the 'Add to view ...' function is of special interest to add successor or predecessor gates to the view.
 
 ![Add to view table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view8.png)
 
