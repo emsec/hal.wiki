@@ -29,7 +29,16 @@ The name and type can be changed by using the action _Change module name_ / _Cha
 A right click on the background of the **Graph View** opens a context menu to add gates or modules to the current graph view. The context menu might also comprise contributions from plugins if plugins are loaded.
 
 ## Moving Nodes
+
 Selected modules and gates can be moved to non occupied grid points with the view by drag'n drop. As soon as the drag starts the color of a transparent rectangular shadow will indicate whether the selection can be moved to the aimed position (green) or not (red). It is also possible to move a single node to an occupied grid point thus swapping the position of the two nodes when pressing the move/swap modifier key during drag'n drop. This key is <key>Alt</key> on default but can be changed to <key>Ctrl</key> or <key>Shift</key> in the 'Graph View' [settings](https://github.com/emsec/hal/wiki/settings).
+
+## Comment Speech Bubbles
+
+Comment annotations made to the node ([see also](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments)) will be indicated by semi transparent speech bubbles showing the date of the last comment. Double click on the speech bubble opens an overlay where the comments can be added, modified or deleted. Clicking on graph view closes the overlay.
+
+## Render Policy
+
+Many actions like adding or removing nodes from a view or moving nodes to a different grid point require new rendering calling the layout routine. Although rendering is done by multi-threaded process using all available cores it may take significant time for a huge netlist. Having that in mind the layout routine will not be called by default for minor changes like changing a modules name or type. That behavior can be changed in [settings](https://github.com/emsec/hal/wiki/settings) → 'Graph View' by setting the checkmark to 'Invoke Layout on Every Change'.
 
 # Graph View Controls
 
@@ -184,7 +193,7 @@ To open a new cone view first select a single or multiple elements of interest i
 ![Cone View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view1.png)
 
 A new tab showing only the selected elements will be added to the **Graph View**. The view is also added to the available views in the Views Widget. This newly created view is the starting point for further exploration. It only shows the elements selected before.
-4
+
 ![Isolated Gate Cone View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view2.png)
 
 ## Exploring the graph
@@ -216,3 +225,12 @@ Additionally, a path to a particular predecessor/successor can be added to the v
 Selecting a predecessor/successor will add the path to the selected predecessor/successor to the view, including all gates and nets which are required to reach the selected predecessor/successor.
 
 ![Added path to successor/predecessor](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/cone_view6.png)
+
+# Debugging
+
+Since the **Graph View** is the most complex widget in HAL GUI there are special debugging options available in [settings](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) → eXpert Settings → Debug. It is useful to know about this options when reporting a problem.
+
+* *UserAction Debug* opens a new text widget which lists these type of user actions which can be revoked using the UNDO command.
+* *GUI Debug Grid* adds grid lines to the graph view with tiny values indicating x and y position for nodes.
+* *Dump Junction Data* dumps for each net junction incoming and outgoing net lanes so that bugs in junction routing can be traced with external tools.
+* *Netlist event log* dumps all core events. Core events can be triggered by GUI actions but also by Pythons scripts or function- or plugin execution.
