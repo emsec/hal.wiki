@@ -87,6 +87,6 @@ This tab lists the source gate (or all sources if multi driven) and destination 
 ## 11. Data
 This tab lists all additional data which is associated with the item. Each data entry has the fields 'Category', 'Key', 'Type', and 'Value' which may contain any string. An example for such data could be the phyical location of the gate on a chip if that information got parsed from Verilog.
 
-## 12. Comment
+## 12. Comments
 This tab lists comments the user added to a module or gate item. A speach bubble in graphics view indicates that comments for the node exist. Within the tab comments can be added, edited, or deleted.
 
