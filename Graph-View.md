@@ -142,8 +142,6 @@ In this example, `CLK_BUF_inst_inst` is the source and `FSM_sequential_STATE_REG
 
 To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens.
 
-![Move to module context menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move1.png)
-
 A dialog will appear where you can choose a module, create a new module or pick a module from the **Graph View**.
 
 ![Move to module dialog](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_move_dialog.png)
