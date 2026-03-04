@@ -16,6 +16,11 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 The name can be changed by using the action _Change gate name_ in the context menu that opens when right clicking a gate in the **Graph View**.
 
+### Gate Context Menu
+Apart from graph view specific actions like [highlighting successors](https://github.com/emsec/hal/wiki/Graph-View#Assign-groupings-to-predecessors-or-successors) the context menu for gates is very similar to the context menu for gates in [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget). If plugins offer actions especially for gates these actions will be listed as well.
+
+![Gate Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/gate_ctx.png)
+
 ## Module Information
 
 [Modules](https://github.com/emsec/hal/wiki/Module) display their name, their type, their input ports and their output ports. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
@@ -24,13 +29,22 @@ The name can be changed by using the action _Change gate name_ in the context me
 
 The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget) via the action _Change module color_.
 
-## Adding Nodes
+### Module Context Menu
+Apart from graph view specific actions like [highlighting successors](https://github.com/emsec/hal/wiki/Graph-View#Assign-groupings-to-predecessors-or-successors) the context menu for modules is very similar to the context menu for modules in [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget). If plugins offer actions especially for modules these actions will be listed as well.
 
-A right click on the background of the **Graph View** opens a context menu to add gates or modules to the current graph view. The context menu might also comprise contributions from plugins if plugins are loaded.
+![Module Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_ctx.png)
 
-## Moving Nodes
+## Add Nodes
+
+A right click on the background of the **Graph View** opens a context menu to add gates or modules to the current graph view. The context menu might also comprise plugin contributions for the entire netlist.
+
+![Graph View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_ctx.png)
+
+## Move Nodes
 
 Selected modules and gates can be moved to non occupied grid points with the view by drag'n drop. As soon as the drag starts the color of a transparent rectangular shadow will indicate whether the selection can be moved to the aimed position (green) or not (red). It is also possible to move a single node to an occupied grid point thus swapping the position of the two nodes when pressing the move/swap modifier key during drag'n drop. This key is <key>Alt</key> on default but can be changed to <key>Ctrl</key> or <key>Shift</key> in the 'Graph View' [settings](https://github.com/emsec/hal/wiki/settings).
+
+![Move Nodes](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/move.png)
 
 ## Comment Speech Bubbles
 
