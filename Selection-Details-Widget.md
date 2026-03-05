@@ -7,7 +7,7 @@ The **Selection Details Widget** mainly consists of two large sections: a hierar
 
 ## Hierarchical tree
 
-The hierarchical tree on the left hand side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the tree displays the elements ID and type if existing. Modules can be expanded by clicking the arrow next to the module icon to further inspect the element assigned to that module.
+The hierarchical tree on the left hand side of the widget shows all elements of the current [selection](https://github.com/emsec/hal/wiki/Selection). Gates, nets and modules are identifiable by the icons to the left of the name of the element. Besides the name, the tree displays the elements ID and type if existing. As usual in tree widgets there are triangular arrows next to the module icon to toggle between an expanded or collapsed representation. When expanded the content of a module which might comprise submodules, gates, and nets is shown as well.
 
 Selecting or navigating to an element in the tree updates the right hand side of the **Selection Details Widget** to show [element details](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) for the current element. It also gets highlighted in cyan in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View).
 
@@ -57,7 +57,7 @@ Specific tabs for gates are:
 
 ### Net Details
 Specific tab for net is:
-* [Src/Dst (10)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#10-src-dst)
+* [Src/Dst (10)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#10-src-dst) lists net source(s) and destination(s).
 
 Finally, all data that is associated with the net is shown in the *data fields* section, which may also be extracted as Python code using the right-click context menu.
 
