@@ -1,4 +1,4 @@
-The **Module Widget** illustrates the netlist's module hierarchy as a tree. The user can opt to or not to display gates and nets within this hierarchic tree. The widget features helpful actions including, but not limited to, adding a child module or changing the module's displayed color.
+The **Module Widget** illustrates the netlist's module hierarchy as a tree. The user can opt to or not to display gates and nets within this hierarchical tree. The widget features helpful actions including, but not limited to, adding a child module or changing the module's displayed color.
 
 ![Module Widget](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget.png)
 
@@ -34,11 +34,11 @@ The context menu shown here gets triggered when a module is selected. The struct
 
 ## 1. Toggle Net Visibility
 
-By using this toggle button the user decides whether nets belonging to modules are shown within the hierarchic tree or whether nets are omitted.
+By using this toggle button the user decides whether nets belonging to modules are shown within the hierarchical tree or whether nets are omitted.
 
 ## 2. Toggle Gate Visibility
 
-By using this toggle button the user decides whether gates are shown within the hierarchic tree or whether gates are omitted. In HAL every gate is assigned to a module.
+By using this toggle button the user decides whether gates are shown within the hierarchical tree or whether gates are omitted. In HAL every gate is assigned to a module.
 
 ## 3. Rename
 
