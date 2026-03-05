@@ -42,7 +42,7 @@ Other tabs are specific for modules, gates, and nets.
 Specific tabs for modules are:
 * [Pins (6)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#6-pins) showing the module pins and pin groups.
 * [Elements (7)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#7-elements) showing the content of a module.
-* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments anotated for a module.
+* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments annotated for a module.
 
 ![Module Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/module_details.png)
 
@@ -51,7 +51,7 @@ Specific tabs for gates are:
 * [Pins (6)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#6-pins) showing the gate pins and pin groups.
 * [Flip-Flop (8)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#8-flip-flop) showing FF parameter only if the gate is a flip-flop.
 * [Boolean Functions (9)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#9-boolean-functions) showing the boolean functions for the gate.
-* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments anotated for a gate.
+* [Comments (12)](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments) showing comments annotated for a gate.
 
 ![Gate Details](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/gate_details.png)
 
@@ -70,7 +70,7 @@ The general information tab comprises always name, ID and parent module. For mod
 This tab shows the grouping an item is assigned to or an empty list if the item is not assigned to any grouping. A context menu in this tab allows the user to change group properties like name or color or to remove the item from the grouping.
 
 ## 6. Pins
-This tab lists the input and output pins of a module or gate as a tree where each pin must be member of a pin group. While gate pins are defined in the gate library and cannot be modified for a gate instance the user can interactivly rearrange module pins by drag'n drop. A module pin group can also be deleted by context menu in which case each pin gets reassigned to a group of its own.
+This tab lists the input and output pins of a module or gate as a tree where each pin must be member of a pin group. While gate pins are defined in the gate library and cannot be modified for a gate instance the user can interactively rearrange module pins by drag'n drop. A module pin group can also be deleted by context menu in which case each pin gets reassigned to a group of its own.
 
 ## 7. Elements
 This tab lists the content of a module as hierarchical tree in the same way as in [module widget](https://github.com/emsec/hal/wiki/module-widget). Please refer to that page for details like context menu.
@@ -85,8 +85,8 @@ This tab shows the boolean functions for a gate. As usual the function can be co
 This tab lists the source gate (or all sources if multi driven) and destination gates for a net item. For each connected gate a lot of actions are offered by context menu, like adding to selection, isolating in new view or to zoom in on that gate in graphics view.
 
 ## 11. Data
-This tab lists all additional data which is associated with the item. Each data entry has the fields 'Category', 'Key', 'Type', and 'Value' which may contain any string. An example for such data could be the phyical location of the gate on a chip if that information got parsed from Verilog.
+This tab lists all additional data which is associated with the item. Each data entry has the fields 'Category', 'Key', 'Type', and 'Value' which may contain any string. An example for such data could be the physical location of the gate on a chip if that information got parsed from Verilog.
 
 ## 12. Comments
-This tab lists comments the user added to a module or gate item. A speach bubble in graphics view indicates that comments for the node exist. Within the tab comments can be added, edited, or deleted.
+This tab lists comments the user added to a module or gate item. A speech bubble in graphics view indicates that comments for the node exist. Within the tab comments can be added, edited, or deleted.
 
