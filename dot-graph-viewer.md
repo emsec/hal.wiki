@@ -39,16 +39,16 @@ The [Dataflow Analysis plugin](https://github.com/emsec/hal/wiki/Dataflow-Analys
 
 When a module gets selected in Graph View the appropriate node in DOT Viewer gets selected as well and vice versa.
 
-![Dataflow Isolate Path](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/dataflow_select.png)
+![Dataflow Select Module](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/dataflow_select.png)
 
 ### Solve FSM DOT Graph
 
 The Solve FSM plugin creates a DOT graph which shows the possible states of a final state machine as nodes. Directed edges between the nodes reflect transitions between the states. These transitions get triggered by a boolean expression which is shown as node label. A right click on an edge opens a context menu with the suggested action to solve the boolean expression and highlight the nets in the Graph View according to their state in the solution found.
 
-![Dataflow Isolate Path](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/solve_fsm_transition.png)
+![Solve FSM Transition](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/solve_fsm_transition.png)
 
 When selecting a net in the Graph View every occurrence of the net in the boolean expression is highlighted, thus showing the impact of this net within the expression.
 
-![Dataflow Isolate Path](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/solve_fsm_net.png)
+![Solve FSM Net Impact](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/solve_fsm_net.png)
  
 
