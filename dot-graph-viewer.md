@@ -7,9 +7,9 @@ Some plugins create graphical output in Graphviz DOT file format. The Dot Viewer
 ## Toolbar
 
 The toolbar comprises these actions:
-* [Open File (1)](https://github.com/emsec/hal/wiki/dot-graph-viewer/1-open-file)
-* [Toggle Grid (2)](https://github.com/emsec/hal/wiki/dot-graph-viewer/2-toggle-grid)
-* [Overwrite Color Setting (2)](https://github.com/emsec/hal/wiki/dot-graph-viewer/3-overwrite-color-setting)
+* [Open File (1)](https://github.com/emsec/hal/wiki/dot-graph-viewer#1-open-file)
+* [Toggle Grid (2)](https://github.com/emsec/hal/wiki/dot-graph-viewer#2-toggle-grid)
+* [Overwrite Color Setting (2)](https://github.com/emsec/hal/wiki/dot-graph-viewer#3-overwrite-color-settings)
 
 ![Dot Viewer](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/toolbar.png)
 
