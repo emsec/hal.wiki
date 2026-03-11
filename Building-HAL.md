@@ -24,12 +24,10 @@ All essential tools and dependencies for the HAL build must be installed via ([H
 1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
 2. `./install_dependencies.sh` to install all required dependencies
 
-The latter command will not only install all dependencies listed in the `Brewfile` file, but also build the igraph-0.9 library from source and hence may take some time. Ensure building HAL using a compiler that supports OpenMP (currently llvm@14). You may hide the llvm version number by creating a symbolic link. 
+The latter command will not only install all dependencies listed in the `Brewfile` file, but also build the igraph-0.9 library from source and hence may take some time. Ensure building HAL using a compiler that supports OpenMP (llvm). Right now HAL must be built against the Qt5 library. Since the location where `brew` installs these packages may vary the `$(brew --prefix ...)` syntax is strongly suggested. 
 
 3. `mkdir build && cd build` to create and move to the build folder
-4. `cmake -G Ninja .. -DQt5_DIR=/usr/local/opt/qt@5/lib/cmake -DPL_GUI=ON 
-   -DCMAKE_C_COMPILER=/usr/local/opt/llvm@14/bin/clang 
-   -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@14/bin/clang++` run cmake explicitly pointing to compiler location
+4. `cmake -G Ninja .. -DQt5_DIR=$(brew --prefix qt@5)/lib/cmake/Qt5 -DPL_GUI=ON -DCMAKE_C_COMPILER=$(brew --prefix llvm)/bin/clang -DBUILD_ALL_PLUGINS=ON -DCMAKE_CXX_COMPILER=$(brew --prefix llvm)/bin/clang++` run cmake explicitly pointing to compiler and Qt5 location
 5. `ninja` to compile HAL
 
 ## Windows
