@@ -1,5 +1,9 @@
 Historically, HAL has been developed as an academic tool to make netlist reverse engineering research more comparable and reproducible and to encourage open-source publications. Although the tool gained some traction among practitioners more recently, it is still primarily developed by and for academics.
 
+Several of the techniques published in the papers listed below are shipped with HAL as plugins — for example [DANA](Dataflow-Analysis) for dataflow analysis and [HAWKEYE](Hawkeye) for locating cryptographic primitives — so you can build on them directly instead of reimplementing them.
+
+For evaluating your own techniques, we also maintain a set of modern state-of-the-art benchmark circuits in a separate [repository](https://github.com/emsec/hal-benchmarks).
+
 # Using HAL for Publications
 
 If you intend to use HAL for your project or publication but struggle getting started, please reach out to us before giving up. Despite our best efforts, it is impossible for us to maintain a fully up-to-date documentation and user guide for HAL given our schedules as researchers. Still, we want to make HAL as accessible as possible to research groups around the world.
@@ -37,7 +41,7 @@ HAL has been used in the context of numerous academic publications so far, some 
 * Steffen Becker et al. "[An Exploratory Study of Hardware Reverse Engineering — Technical and Cognitive Processes](https://arxiv.org/pdf/2105.14943)." *Symposium on Usable Privacy and Security (SOUPS)*, 2020
 * Max Hoffmann et al. "[Doppelganger Obfuscation — Exploring the Defensive and Offensive Aspects of Hardware Camouflaging](https://eprint.iacr.org/2020/750.pdf)." *IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES)*, 2020
 * Maik Ender et al. "[Insights into the Mind of a Trojan Designer - The Challenge to Integrate a Trojan into the Bitstream](https://arxiv.org/pdf/1910.01517)." *ACM Asia and South Pacific Design Automation Conference (ASP-DAC)*, 2019
-* Marc Farbiak et al. "[HAL - The Missing Piece of the Puzzle for Hardware Reverse Engineering, Trojan Detection and Insertion](https://eprint.iacr.org/2017/783.pdf)." *IEEE Transactions on Dependable and Secure Computing*, 2019
+* Marc Fyrbiak et al. "[HAL - The Missing Piece of the Puzzle for Hardware Reverse Engineering, Trojan Detection and Insertion](https://eprint.iacr.org/2017/783.pdf)." *IEEE Transactions on Dependable and Secure Computing*, 2019
 * Sebastian Wallat et al. *"[Highway to HAL: Open-Sourcing the First Extendable Gate-Level Netlist Reverse Engineering Framework](https://arxiv.org/pdf/1910.00350)."* *ACM International Conference on Computing Frontiers (CF)*, 2019
 * Carina Wiesen et al. "[Towards Cognitive Obfuscation Impeding Hardware Reverse Engineering Based on Psychological Insights](https://arxiv.org/pdf/1910.00323)." *ACM Asia and South Pacific Design Automation Conference (ASP-DAC)*, 2019
 * Carina Wiesen et al. "[Promoting the Acquisition of Hardware Reverse Engineering Skills](https://arxiv.org/pdf/2105.13725)." *IEEE Frontiers in Education Conference (FIE)*, 2019

@@ -1,27 +1,53 @@
-A **gate type** describes the functionality of a standard cell and is always associated with a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type. Special properties (`GateTypeProperty`) can be assigned to a gate type to describe its general functionality and facilitate automated analysis. A single gate type might have multiple properties depending on its purpose. Available base types are:
+A **gate type** describes the functionality of a standard cell and is always associated with a [gate library](Gate-Library). Each [gate](Gate) within a [netlist](Netlist) represents an instance of a gate type.
+
+Gate types are what turn a netlist from an abstract graph into a circuit with meaning. A netlist file only tells HAL that some instance is of type `FDRE` or `INV_X1`; it is the gate type — parsed from the gate library — that says how many pins that cell has, which of them is the clock, and what Boolean function it computes. Every analysis that reasons about behavior rather than pure topology ultimately reads it from here. This is also why picking the correct gate library on import matters so much, see [Using HAL](Using-HAL#import-netlist).
+
+# Properties, Directions, and Pin Types
+
+Special properties (`GateTypeProperty`) can be assigned to a gate type to describe its general functionality and facilitate automated analysis. A single gate type might have multiple properties depending on its purpose — a Xilinx `FDRE`, for instance, is both `sequential` and `ff`. Properties are the standard way to select gates by role rather than by name, which is essential because type names differ between technologies:
+
+```python
+# works regardless of whether the library calls its flip-flops FDRE, DFF, or FFR
+ffs = netlist.get_gates(lambda g: g.get_type().has_property(hal_py.GateTypeProperty.ff))
+```
+
+Available properties are:
 
 * `combinational`: a combinational gate type.
 * `sequential`: a sequential gate type.
+* `tristate`: a gate type with tri-state outputs.
 * `power`: a gate type that is connected to a power/voltage source.
 * `ground`: a gate type that is connected to ground.
-* `lut`: a LUT gate type generating its output from an initialization string.
 * `ff`: a FF gate type generating its outputs from its internal state while adhering to a clock.
-* `latch`: a latch gate type generating its outputs from its internal state whenever enabled. 
+* `latch`: a latch gate type generating its outputs from its internal state whenever enabled.
 * `ram`: a RAM gate type storing large amounts of data that can be accessed by providing an address.
+* `fifo`: a FIFO gate type.
+* `shift_register`: a shift register gate type.
 * `io`: an IO gate type that takes care of the global in- and outputs to the chip.
 * `dsp`: a DSP gate type that accelerates the computation of some mathematical operations.
-* `mux`: a MUX gate type choosing one of many input signals depending on one or more select inputs.
-* `buffer`: a (potentially tri-state) buffer gate type.
-* `carry`: a carry gate type implementing some form of carry logic.
+* `pll`: a phase-locked loop gate type.
+* `oscillator`: an oscillator gate type.
+* `scan`: a gate type belonging to a scan chain.
+
+In addition, a set of properties prefixed with `c_` describes the concrete combinational function a gate type implements. Note the prefix — the identifier is `c_mux`, not `mux`:
+
+* `c_buffer`, `c_inverter`
+* `c_and`, `c_nand`, `c_or`, `c_nor`, `c_xor`, `c_xnor`
+* `c_aoi` (AND-OR-invert), `c_oai` (OR-AND-invert)
+* `c_mux`: a MUX gate type choosing one of many input signals depending on one or more select inputs.
+* `c_carry`: a carry gate type implementing some form of carry logic.
+* `c_half_adder`, `c_full_adder`
+* `c_lut`: a LUT gate type generating its output from an initialization string.
 
 In addition to its functionality, the gate type also describes the connectivity of a gate by declaring I/O pins. Each pin must be assigned a direction (`PinDirection`), available are:
 
+* `none`: invalid pin.
 * `input`: an input pin enables a gate to operate on external signals.
 * `output`: an output pin generates a signal depending on the gate type's functionality and the applied inputs.
 * `inout`: an inout pin is both an input and an output pin at the same time.
 * `internal`: an internal pin cannot have any connections outside of a gate; it is not fully supported by HAL.
 
-Finally, each pin can also be assigned a type (`PinType`) to easily distinguish between, e.g., clock and data pins. Available pin types are:
+Finally, each pin can also be assigned a type (`PinType`) to easily distinguish between, e.g., clock and data pins. Pin types are what let you ask meaningful questions during traversal — "which flip-flops does this net clock?" is a `PinType.clock` filter on the net's destinations, see [Endpoint](Endpoint). Available pin types are:
 
 * `none`: default pin type.
 * `power`: outputs a constant `1`.
@@ -37,6 +63,12 @@ Finally, each pin can also be assigned a type (`PinType`) to easily distinguish 
 * `address`: input or output through which one bit of an address is provided.
 * `io_pad`: acts as IO to the netlist.
 * `select`: select between multiple inputs of a MUX.
+* `carry`: carry input or output of an arithmetic gate type.
+* `sum`: sum output of an arithmetic gate type.
+* `control`: control input.
+* `status`: status output.
+* `error`, `error_detection`: error and error detection pins.
+* `done`: done output.
 
 The `GateType` class itself only provides basic functionality such as storing a gate type's name, pins, properties, and generic Boolean functions. A gate type's functionality can be extended by the use of so called `GateTypeComponents`, which add support for, e.g., flip-flops and LUTs. Currently, HAL features the following components, which are described in more detail towards the end of this page:
 
@@ -44,9 +76,10 @@ The `GateType` class itself only provides basic functionality such as storing a 
 * `ff`: deals with clock, state transitions, and asynchronous set and reset.
 * `latch`: deals with enable, state transitions, and asynchronous set and reset.
 * `ram`: describes RAM data.
+* `ram_port`: handles address-to-data mapping for a RAM port.
+* `mac`: describes a multiply-accumulate unit.
 * `init`: points to initialization data for, e.g., LUTs, FFs, or RAMs.
 * `state`: deals with the internal state of a sequential gate.
-* `ram_port`: handles address-to-data mapping for a RAM port.
 
 # Gate Type Information
 
@@ -58,9 +91,15 @@ gt = gl.get_gate_type_by_name("some_gt")             # retrieve gate type with n
 id = gt.get_id()                                     # get ID of gate type
 name = gt.get_name()                                 # get name of gate type
 properties = gt.get_properties()                     # get all properties of gate type
-gt.assign_property(hal_py.gateTypeProperty.buffer)   # assigns "buffer" property
-gt.has_property(hal_py.GateTypeProperty.buffer)      # returns "True"
+gt.assign_property(hal_py.GateTypeProperty.c_buffer) # assigns "c_buffer" property
+gt.has_property(hal_py.GateTypeProperty.c_buffer)    # returns "True"
 gl = gt.get_gate_library()                           # returns the gate library
+```
+
+`get_properties` returns an unordered set. If you need the properties sorted by how specific they are — the concrete function first, the coarse category last — use `get_property_list` instead. This is the usual way to answer "what *is* this gate type, in one word":
+
+```python
+gt.get_property_list()[0]   # e.g. GateTypeProperty.c_xor rather than GateTypeProperty.combinational
 ```
 
 Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
@@ -127,13 +166,13 @@ A gate type may comprise none, one, or multiple nested components that extend th
 * `state`: keeps identifiers for the internal state and negated internal state of sequential gates.
 * `ram_port`: provides information on a single port of a RAM, such as Boolean functions for clock and enable, identifiers for address and data pin groups, and a flag to determine whether port provides read or write access.
 
-All components of a gate type can be retrieved using `get_components`. This function also takes an optional filter allowing the user to narrow down the resulting list of components. An empty list is returned ion the filter does not match any components. If just a single component is desired, `get_component`. may be used in combination with a respective filter. If the filter specified for the latter function matches none or multiple components, `None` will be returned. Additionally, `is_class_of` can be used to determine whether a given component is of a desired type. Finally, `has_component_of_type` returns true only if the gate type has a component of the specified type.
+All components of a gate type can be retrieved using `get_components`. This function also takes an optional filter allowing the user to narrow down the resulting list of components. An empty list is returned if the filter does not match any components. If just a single component is desired, `get_component` may be used in combination with a respective filter. If the filter specified for the latter function matches none or multiple components, `None` will be returned. Additionally, `is_class_of` can be used to determine whether a given component is of a desired type. Finally, `has_component_of_type` returns true only if the gate type has a component of the specified type.
 
 ```python
 all_components = gt.get_components()                                               # get all components of the gate type
 lut_components = gt.get_components(lambda c: hal_py.LUTComponent.is_class_of(c))   # get all components of type `lut` (commonly only a single one)
-lut_component = get_component(lambda c: hal_py.LUTComponent.is_class_of(c))        # get a component of type `lut`
-has_component_of_type(hal_py.GateTypeComponent.ComponentType.lut)                  # True for LUT gate types
+lut_component = gt.get_component(lambda c: hal_py.LUTComponent.is_class_of(c))     # get a component of type `lut`
+gt.has_component_of_type(hal_py.GateTypeComponent.ComponentType.lut)               # True for LUT gate types
 ```
 
 Below we reflect on the most common gate types and go into more details on the components they make use of.
@@ -143,22 +182,22 @@ It is within the nature of LUTs that their implemented functionality varies depe
 
 Hence, LUT gate types need to implement some logic to deal with configuration strings that are read from the netlist file during parsing. For most devices devices, the initialization of a LUT usually ends up in the generics of the respective gate instance. Thus, we expect such data to be stored within the [data container](Data-Container) functionality inherited by each gate. While the exact location of these information is stored within an `InitComponent`, the order in which the configuration string is supposed to be interpreted its determined by a `LUTComponent`.
 
-While the function `InitComponent.get_init_category` returns the data category, `InitComponent.get_init_identifier` returns a list of data identifiers. For LUTs, this list comprises only a single entry. Hence, these information are used to set up the search path that points onto each gate's configuration string within its data container. The order in which the configuration string is supposed to be read can be retrieved using `LUComponent.is_init_ascending`. For the Xilinx UNISIM gate library, this looks as follows:
+While the function `InitComponent.get_init_category` returns the data category, `InitComponent.get_init_identifier` returns a list of data identifiers (note the singular method name despite the list return value). For LUTs, this list comprises only a single entry. Hence, these information are used to set up the search path that points onto each gate's configuration string within its data container. The order in which the configuration string is supposed to be read can be retrieved using `LUTComponent.is_init_ascending`. For the Xilinx UNISIM gate library, this looks as follows:
 
 ```python
 lut_comp = lut_gt.get_component(lambda c: hal_py.LUTComponent.is_class_of(c))
 init_comp = lut_gt.get_component(lambda c: hal_py.InitComponent.is_class_of(c))
 init_comp.get_init_category()     # returns "generic"
-init_comp.get_init_identifiers()  # returns ["INIT"] 
+init_comp.get_init_identifier()   # returns ["INIT"]
 lut_comp.is_init_ascending()      # returns True
 ```
 
 Note that only output pins of type 'lut' generate their Boolean function from the respective configuration string.
 
 ## Flip-Flop Gate Types
-Flip-flops are clocked sequential gates that keep an internal state based on the input values being applied on a (commonly) positive clock edge. Their outputs are generated based on their current internal state. In HAL, the internal state is computed based on a `next_state` function. While synchronous set and reset can be realized using this `next_state` function, two designated functions are used for asynchronous set (`async_set`) and reset (`async_set`). Clock enable and inverted clocks may be realized using the `clock` function. Whenever `clock` evaluates to True, the internal state is set to the result of the `next_state` function. Furthermore, input pins carrying a clock signal must be declared clock pins by assigning pin type `clock`. This in required in order to facilitate netlist simulation.
+Flip-flops are clocked sequential gates that keep an internal state based on the input values being applied on a (commonly) positive clock edge. Their outputs are generated based on their current internal state. In HAL, the internal state is computed based on a `next_state` function. While synchronous set and reset can be realized using this `next_state` function, two designated functions are used for asynchronous set (`async_set`) and reset (`async_reset`). Clock enable and inverted clocks may be realized using the `clock` function. Whenever `clock` evaluates to True, the internal state is set to the result of the `next_state` function. Furthermore, input pins carrying a clock signal must be declared clock pins by assigning pin type `clock`. This in required in order to facilitate netlist simulation.
 
-The described functionality is implemented within the `FFComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `FFComponent.get_clock_function`, `FFComponent.get_next_state_function`, `FFComponent.get_async_set_function`, and `FFComponent.get_async_set_function`. Additionally, the behavior that the flip-flop exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `FFComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. The following behaviors are allowed:
+The described functionality is implemented within the `FFComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `FFComponent.get_clock_function`, `FFComponent.get_next_state_function`, `FFComponent.get_async_set_function`, and `FFComponent.get_async_reset_function`. Additionally, the behavior that the flip-flop exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `FFComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. The following behaviors are allowed:
 
 * `L`: the state is set to 0.
 * `H`: the state is set to 1.
@@ -185,13 +224,13 @@ Additionally, within FPGA netlists flip-flops may come with pre-initialized valu
 ```python
 init_comp = ff_gt.get_component(lambda c: hal_py.InitComponent.is_class_of(c))
 init_comp.get_init_category()     # returns "generic"
-init_comp.get_init_identifiers()  # returns ["INIT"] 
+init_comp.get_init_identifier()   # returns ["INIT"]
 ```
 
 ## Latch Gate Types
 Latches are not controlled by a clock and simply emit their state whenever they are enabled. Hence, as soon as their `enable` function evaluates to `True`, the output of the `data_in` function is written to the internal state. Similar to flip-flops, latches additionally come with asynchronous set and reset functionality provided by the `async_set` and `async_reset` functions.
 
-The described functionality is implemented within the `LatchComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `LatchComponent.get_enable_function`, `LatchComponent.get_data_in_function`, `LatchComponent.get_async_set_function`, and `LatchComponent.get_async_set_function`. Additionally, the behavior that the latch exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `LatchComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. Allowed values are equal to the flip-flop case.
+The described functionality is implemented within the `LatchComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `LatchComponent.get_enable_function`, `LatchComponent.get_data_in_function`, `LatchComponent.get_async_set_function`, and `LatchComponent.get_async_reset_function`. Additionally, the behavior that the latch exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `LatchComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. Allowed values are equal to the flip-flop case.
 
 An additional `StateComponent` holds identifiers for both the internal state as well as the negated internal state. These identifiers may be used within any of the Boolean functions describing output, enable, data in, or asynchronous set and reset to reference the current internal state. Hence, `StateComponent.get_state_identifier` and `StateComponent.get_neg_state_identifier` provide access to these identifiers.
 

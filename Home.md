@@ -1,3 +1,11 @@
+> ## ⚠️ Work in progress
+>
+> **This wiki is currently undergoing a major overhaul (as of August 2026).** Pages are being rewritten, restructured, and moved, so expect inconsistencies: some pages are already up to date while others are outdated, incomplete, or missing entirely. Content may change or relocate without notice.
+>
+> Where the wiki and the [C++](https://emsec.github.io/hal/doc/) or [Python](https://emsec.github.io/hal/pydoc/) API documentation disagree, trust the API documentation — it is generated from the source.
+>
+> If something is wrong, unclear, or missing, please [open an issue](https://github.com/emsec/hal/issues). Pointers to the parts that gave you trouble are genuinely useful while we work through this.
+
 * [Introduction to HAL](Introduction-to-HAL) - The idea of HAL and an overview of its core components.
   * [Building HAL](Building-HAL) - How to build HAL on your own machine.
   * [Starting HAL](Starting-HAL) - How to start HAL with or without its GUI.
@@ -36,15 +44,21 @@
   * [Plugin Management](Plugin-Management) - Manage plugins from GUI.
 * [Provided Plugins](Provided-Plugins) - The set of plugins that come with the off-the-shelf variant of HAL.
   * [Gate Library Files](Gate-Library-Files) - The gate libraries supported by HAL by default.
+  * [Python Shell](Python-Shell) - Use the HAL Python API from the command line, without the GUI.
   * [Netlist Preprocessing](Netlist-Preprocessing) (WIP)
   * [Graph Algorithms](Graph-Algorithms) - An interface to [igraph](https://igraph.org) that enables running graph algorithms on a netlist.
   * [Dataflow Analysis](Dataflow-Analysis) - DANA tool to automatically analyze the flow of data through the netlist.
+  * [Module Identification](Module-Identification) - Automatically identify word-level operations such as additions, counters, and comparisons.
   * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist.
-  * [Bitorder Propagation](Bitorder-Propagation) (WIP)
+  * [Bitorder Propagation](Bitorder-Propagation) - Recover the bit order of module pin groups by propagating known orderings.
   * [Logic Evaluator](Logic-Evaluator) - A tool to evaluate the behavior of (sub-)networks comprising only combinatorical logic.
   * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulation framework with integrated viewer for waveform analysis.
-  * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) (TODO)
-  * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) (TODO)
+  * [Solve FSM](Solve-FSM) - Extract the state transition graph of a finite state machine.
+  * [Boolean Influence](Boolean-Influence) - Measure how much each input actually affects the output of a function.
+  * [Resynthesis](Resynthesis) - Rewrite parts of the netlist onto a reduced, uniform gate set.
+  * [Z3 Utilities](Z3-Utilities) - SMT solving and formal equivalence checking via Z3.
+  * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) - Reading and writing netlist files such as Verilog and VHDL.
+  * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) - Reading and writing gate library files in liberty and HGL format.
 * [Create your own Plugins](Custom-Plugins) 
   * [Creating an Empty Plugin](Creating-an-Empty-Plugin)
   * [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin) (WIP)

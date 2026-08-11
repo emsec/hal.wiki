@@ -11,6 +11,20 @@ The simulation can be controlled from waveform viewer GUI or via Python script o
 * Run the simulation
 * Analyze the results
 
+# Simulation wizard
+GUI users can walk through all of the steps above in a single guided dialog instead of performing them one by one. Create a simulation controller first, then click `[Invoke simulation wizard]` (second button from the left) in the waveform viewer toolbar. The wizard covers:
+
+* **Step 1: Select gates** — the part of the netlist to be simulated
+* **Step 2: Clock settings** — select and generate the clock input, or indicate that no clock generator is used (e.g. when the clock signal is provided in the input data)
+* **Step 3: Engine settings** — select the simulation engine. If the engine you are looking for is not listed, you might have to load the plugin first
+* **Step 3.1: Engine properties** — engine-specific parameters, e.g. the number of threads for Verilator
+* **Step 4: Simulation input data** — load input data from a file or enter it in the built-in table editor
+* **Step 5: Run simulation** — start the simulation based on the settings from the previous steps
+
+Note that the final page of the wizard is not functional yet. Once the simulation is done, exit the wizard and load the results via `[Load waveform]` from the toolbar, as described under [Analyze the results](#analyze-the-results).
+
+The remainder of this page documents each step individually, both for the GUI and for the Python API.
+
 # Instantiate a simulation controller
 **Python:**
 ```python
