@@ -128,4 +128,4 @@ mod.connect_gates(driver, "O", receiver, "A")
 mod.delete_modules(lambda m: m.get_name().startswith("dana_"))
 ```
 
-Prefer these functions over manual `create_net` / `add_source` / `add_destination` sequences: they perform the consistency checks that hand-rolled rewiring tends to skip. If you are modifying many elements in sequence, consider disabling automatic net checks first, see [Netlist](Netlist#performance-notes).
+Prefer these functions over manual `create_net` / `add_source` / `add_destination` sequences: they perform the consistency checks that hand-rolled rewiring tends to skip.

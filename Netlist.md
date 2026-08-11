@@ -88,16 +88,3 @@ The top module, i.e., the module that contains all gates of the netlist, either 
 ```python
 top_mod = netlist.get_top_module()   # returns the top module
 ```
-
-# Performance Notes
-
-Two functions matter when you write scripts that modify large netlists:
-
-- `enable_automatic_net_checks(False)` disables the consistency checks that HAL runs on nets after every modification. When performing many modifications in a row (e.g., rewiring thousands of gates), disabling the checks first and re-enabling them afterwards can be dramatically faster. Re-enable them when you are done — running with checks off permanently risks silently inconsistent state.
-- `clear_caches()` drops internally cached data. This is rarely needed, but exists for cases where a plugin modified the netlist in a way HAL could not observe.
-
-```python
-netlist.enable_automatic_net_checks(False)
-# ... many modifications ...
-netlist.enable_automatic_net_checks(True)
-```
