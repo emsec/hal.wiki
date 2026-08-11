@@ -74,13 +74,20 @@ For the complete list — what each plugin does, its CMake flag, whether it is b
 
 # Where to Go From Here
 
-If this is your first contact with HAL, we suggest the following path:
+If this is your first contact with HAL, start here and work through it in order:
 
 1. **[Building HAL](Building-HAL)** — get HAL onto your machine.
 2. **[Starting HAL](Starting-HAL)** — launch it with or without the GUI.
 3. **[Using HAL](Using-HAL)** — import your first netlist and find your way around.
 4. **[Example Projects](Example-Projects)** — work through the pre-built projects that ship with HAL; this is by far the fastest way to get a feel for the tool.
-5. **[Core](Core)** — once things click, read up on the netlist data model ([netlist](Netlist), [gate](Gate), [net](Net), [module](Module)) that everything else builds on.
+
+Once things click, where you go next depends on what you want to do:
+
+- **Analyze a netlist visually** — the [GUI](GUI) documentation covers the [graph view](Graph-View) and every widget in detail.
+- **Script your analyses** — [Core](Core) explains the netlist data model ([netlist](Netlist), [gate](Gate), [net](Net), [module](Module)) that the Python API is built on.
+- **Use the existing tooling** — [Provided Plugins](Provided-Plugins) lists everything that ships with HAL, from dataflow analysis to simulation.
+- **Extend HAL** — [Create your own Plugins](Custom-Plugins) walks through writing a plugin, and there are dedicated guides for adding [netlist](Creating-a-Netlist-Parser) and [gate library](Creating-a-Gate-Library-Parser) parsers or a [gate library](Creating-a-Gate-Library) of your own.
+- **Publish with HAL** — [HAL in Academia](HAL-in-Academia) covers how to cite it and what has been built on it so far.
 
 # Additional Resources
 

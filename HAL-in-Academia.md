@@ -8,9 +8,24 @@ For evaluating your own techniques, we also maintain a set of modern state-of-th
 
 If you intend to use HAL for your project or publication but struggle getting started, please reach out to us before giving up. Despite our best efforts, it is impossible for us to maintain a fully up-to-date documentation and user guide for HAL given our schedules as researchers. Still, we want to make HAL as accessible as possible to research groups around the world.
 
-If you use HAL in an academic context, please cite the framework using the reference below:
+If you use HAL in an academic context, please cite the framework paper:
+
 ```latex
 @misc{hal,
+    author       = {Julian Speith and J\"orn Langheinrich and Marc Fyrbiak and Max Hoffmann and
+                    Sebastian Wallat and Simon Klix and Nils Albartus and Ren\'e Walendy and
+                    Steffen Becker and Christof Paar},
+    title        = {{HAL -- An Open-Source Framework for Gate-Level Netlist Analysis}},
+    year         = {2025},
+    howpublished = {Cryptology {ePrint} Archive / arXiv:2512.14139},
+    url          = {https://arxiv.org/abs/2512.14139},
+}
+```
+
+Alternatively, or in addition, you may reference the repository itself:
+
+```latex
+@misc{hal_repo,
     author = {{Embedded Security Group}},
     publisher = {{Max Planck Institute for Security and Privacy}},
     title = {{HAL - The Hardware Analyzer}},
@@ -19,7 +34,7 @@ If you use HAL in an academic context, please cite the framework using the refer
 }
 ```
 
-You can also include the original [publication](http://eprint.iacr.org/2017/783), for example by using its [DBLP reference](https://dblp.org/rec/journals/tdsc/FyrbiakWSHHWWTP19.html). However, HAL has massively progressed in recent years and has barely anything to do with the prototype described in this original work. 
+There is also the original [publication](http://eprint.iacr.org/2017/783) from 2019, for example via its [DBLP reference](https://dblp.org/rec/journals/tdsc/FyrbiakWSHHWWTP19.html). Note, however, that HAL has massively progressed since then and has barely anything to do with the prototype described in that work — the 2025 framework paper describes the tool as it exists today.
 
 To get an overview on the challenges we set out to solve with HAL, feel free to watch our [talk](https://media.ccc.de/v/36c3-10879-hal_-_the_open-source_hardware_analyzer) at 36C3.
 
@@ -27,9 +42,10 @@ To get an overview on the challenges we set out to solve with HAL, feel free to 
 
 HAL has been used in the context of numerous academic publications so far, some of them even made it into plugins that are now part of this repository. A non-exhaustive list of publications is provided below, please feel free to make us aware of any publication we might have missed.
 
+* Julian Speith et al. "[HAL - An Open-Source Framework for Gate-Level Netlist Analysis](https://arxiv.org/abs/2512.14139)." *arXiv*, 2025
 * Gregor Leander et al. "[HAWKEYE - Recovering Symmetric Cryptography From Hardware Circuits](https://eprint.iacr.org/2024/860.pdf)." *IACR Annual International Cryptology Conference (Crypto)*, 2024
+* Simon Klix et al. "[Stealing Maggie's Secrets - On the Challenges of IP Theft Through FPGA Reverse Engineering](https://dl.acm.org/doi/10.1145/3658644.3690235)." *ACM SIGSAC Conference on Computer and Communications Security (CCS)*, 2024
 * Leonid Azriel et al. "[Towards Open Scan for the Open-source Hardware](https://eprint.iacr.org/2023/1178.pdf).", Cryptology ePrint Archive, 2023
-* Simon Klix et al. "[Stealing Maggie's Secrets - On the Challenges of IP Theft Through FPGA Reverse Engineering](https://arxiv.org/pdf/2312.06195)." *arXiv*, 2023
 * Sundarakumar Muthukumaran et al. "Reverse Engineering of RTL Controllers from Look-Up Table Netlists", *IEEE Computer Society Annual Symposium on VLSI (ISVLSI)*, 2023
 * Ram Venkat Narayanan et al. "[Reverse Engineering Word-Level Models from Look-Up Table Netlists](https://arxiv.org/pdf/2303.02762)", *IEEE International Symposium on Quality Electronic Design (ISQED)*, 2023
 * Aparajithan Nathamuni-Venkatesan et al. "[Word-Level Structure Identification In FPGA Designs Using Cell Proximity Information](https://arxiv.org/pdf/2303.07405).", *IEEE International Conference on VLSI Design and International Conference on Embedded Systems (VLSID)*, 2023
