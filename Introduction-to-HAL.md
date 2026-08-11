@@ -15,20 +15,17 @@ A gate-level netlist is what is left of a chip design after synthesis — and it
 
 Whatever the source, the result looks the same: tens of thousands of primitive gates wired together by nets, with no hierarchy, no meaningful signal names, and no comments. Every abstraction a human designer relied on — registers, arithmetic units, state machines, datapaths — has been dissolved into an undifferentiated sea of gates. Answering even simple questions ("where is the key stored?", "what does this circuit compute?") means recovering that structure by hand.
 
-HAL provides the foundation for doing this systematically:
+HAL gives you a foundation for doing this systematically. At its heart are three things:
 
-- a **netlist data model** ([netlist](Netlist), [gates](Gate), [nets](Net), [modules](Module), [groupings](Grouping)) that mirrors how hardware is actually built,
-- a **gate library abstraction** ([gate library](Gate-Library), [gate types](Gate-Type)) that models the behavior of the technology-specific cells your netlist is built from,
-- a **symbolic reasoning engine** for [Boolean functions](Boolean-Function), including SMT solving,
-- a **graphical interface** to explore the circuit visually and interactively, and
-- a **plugin and scripting system** so that every analysis you build stays reusable — and reproducible by others.
+- a **netlist data model** ([netlist](Netlist), [gates](Gate), [nets](Net), [modules](Module), [groupings](Grouping)) that mirrors how hardware is actually built, and in which you record what you figure out,
+- a **gate library abstraction** ([gate library](Gate-Library), [gate types](Gate-Type)) that models the behavior of the technology-specific cells your netlist is built from, and
+- a **symbolic reasoning engine** for [Boolean functions](Boolean-Function), including SMT solving, so you can reason about what a circuit computes rather than only about how it is wired.
 
 # What Can You Do With HAL?
 
 HAL is a toolbox rather than a push-button solution, but it is a toolbox with a lot of prior art in it. The following are applications that HAL has been built for and used in — most of them are backed by [published research](HAL-in-Academia) and shipped as plugins.
 
-**Teach and learn hardware reverse engineering.**
-HAL is used in our university lecture on hardware reverse engineering, and the [example projects](Example-Projects) shipped with it are designed as a guided introduction.
+**Teach and learn hardware reverse engineering.** Netlist reverse engineering is difficult to teach without a tool students can actually work in. The [example projects](Example-Projects) shipped with HAL are built as a guided introduction, and are what we use in the lecture mentioned above.
 
 **Publish reproducible research.** Implementing your analysis as a HAL plugin means others can rerun it on their own netlists. We also maintain a set of modern benchmark circuits for evaluating netlist reverse engineering techniques in a separate [repository](https://github.com/emsec/hal-benchmarks).
 
@@ -66,8 +63,8 @@ HAL consists of a core library, two API layers on top of it, and a plugin system
 Around thirty plugins come with HAL, covering five broad areas:
 
 - **Input and output** — parsers and writers for netlist formats such as Verilog and VHDL, for gate library formats such as liberty and HAL's own HGL, and a set of ready-to-use gate library definitions for common FPGA and ASIC technologies.
-- **Analysis** — the reverse engineering tools proper: recovering registers and word-level operations from a flat netlist, locating cryptographic primitives, extracting state machines, and running graph-theoretic analyses.
-- **Execution and verification** — simulating parts of a netlist and inspecting the resulting waveforms, evaluating combinational logic interactively, and proving properties with an SMT solver.
+- **Analysis** — the reverse engineering tools behind most of the applications listed above.
+- **Execution and verification** — simulation, waveform inspection, and SMT-based reasoning.
 - **Netlist transformation** — cleaning up and normalizing a netlist so that the analyses above see the structure rather than the synthesizer's artifacts.
 - **User interface** — the [GUI](GUI) itself, a command-line Python shell for headless and batch use, and a viewer for graphs produced by other plugins.
 

@@ -57,15 +57,34 @@ Knowing the layout is useful once you start scripting or want to inspect things 
 | `modulecolor.json` | Colors assigned to [modules](Module) |
 | `comments.json` | Comments you attached to netlist elements |
 | `simulator.json` | [Simulation](Netlist-Simulator-and-Waveform-Viewer) settings and results |
+| `<library>.hgl` *(optional)* | The [gate library](Gate-Library), if you asked HAL to copy it into the project on import |
 
-A gate library file (`.hgl`) is also present if you asked HAL to copy it into the project.
+The gate library is the one optional entry: if you left the *Copy gate library into project directory* checkbox unticked, `.project.json` instead points at the library wherever it lives on your machine. That is fine locally, but it means the project is not self-contained — move it to another machine and it will no longer open.
+
+Exporting a project handles this for you: **an exported `.zip` always contains the gate library**, even if the project directory itself did not. On export HAL copies the library into the archive and rewrites the manifest to point at it, so a project you receive from someone else — including the [example projects](Example-Projects) — always brings its own gate library.
+
+# The Top Module
+
+Before looking at the GUI, one concept is worth knowing, because it shows up everywhere.
+
+HAL groups gates into [modules](Module), which can be nested to form a hierarchy. Every netlist has exactly one module at the root of that hierarchy: the **top module**. It is created together with the netlist, it always has ID 1, and it contains every gate of the design — either directly or inside one of its submodules. It cannot be deleted, and its pins are the external inputs and outputs of the design.
+
+Right after importing a netlist recovered from hardware, the top module is *all* there is: every gate sits directly in it and there are no submodules, because the original hierarchy did not survive synthesis. Building a meaningful hierarchy underneath the top module — this group of flip-flops is a register, these gates are a round function — is a large part of what reverse engineering with HAL consists of.
+
+```python
+top_module = netlist.get_top_module()
+
+print(top_module.get_name())          # "top_module" by default
+print(len(top_module.get_gates()))    # gates directly inside it
+print(len(top_module.get_submodules()))  # 0 in a freshly imported flat netlist
+```
 
 # First Look Around the GUI
 
 When a project is open, you are looking at the following (see [GUI](GUI) for the full tour):
 
 - The **[Graph View](Graph-View)** in the center draws the part of the netlist you are currently looking at. Do **not** start by rendering the whole netlist of a large design — laying out tens of thousands of gates takes a long time and tells you very little. Start from the module hierarchy or from a single gate and expand outwards using the [cone view](Graph-View#cone-view).
-- The **[Modules Widget](Module-Widget)** shows the module hierarchy. In a freshly imported flat netlist there is only the `top_module`; recovering a meaningful hierarchy underneath it is a large part of what reverse engineering with HAL is about.
+- The **[Modules Widget](Module-Widget)** shows the module hierarchy described above, starting at the top module.
 - The **[Selection Details Widget](Selection-Details-Widget)** shows everything HAL knows about whatever you currently have selected — pins, connected nets, Boolean functions, properties, data entries.
 - The **[Views Widget](Views-Widget)** and **[Groupings Widget](Groupings-Widget)** let you save the subsets of the netlist you are working on and mark elements you want to find again later.
 - The **[Python Console](Python-Console-Widget)** and **[Python Editor](Python-Editor-Widget)** at the bottom operate on the very same netlist that the graph view displays. Anything you change there is reflected in the GUI immediately, and vice versa.
@@ -84,39 +103,84 @@ The [Python Console](Python-Console-Widget) gives you the full [Python API](http
 
 `hal_py` is imported for you as well. Try the following:
 
+**How big is this design?** `get_gates()` and `get_nets()` return plain lists, so `len()` tells you how many there are.
+
 ```python
-# how big is this design?
-print(len(netlist.get_gates()), "gates,", len(netlist.get_nets()), "nets")
+gates = netlist.get_gates()
+nets = netlist.get_nets()
 
-# which gate types does it use, and how often?
-from collections import Counter
-for gate_type, count in Counter(g.type.name for g in netlist.get_gates()).most_common():
-    print(count, gate_type)
+print("gates:", len(gates))
+print("nets:", len(nets))
+```
 
-# what does a specific gate compute?
+**What is a single gate?** Every gate has an ID, a name, and a [gate type](Gate-Type). The gate type is what tells you what kind of cell it is.
+
+```python
 gate = netlist.get_gate_by_id(1)
-print(gate.name, gate.type.name)
-for name, func in gate.boolean_functions.items():
-    print(" ", name, "=", func)
+
+print("id:  ", gate.get_id())
+print("name:", gate.get_name())
+print("type:", gate.get_type().get_name())
 ```
 
-Traversal works through gates, nets, and [endpoints](Endpoint):
+**What does it compute?** `get_boolean_functions()` returns a dictionary that maps each output pin name to the [Boolean function](Boolean-Function) driving it.
 
 ```python
-# follow a gate's outputs to the gates they drive
+functions = gate.get_boolean_functions()
+
+for pin_name in functions:
+    print(pin_name, "=", functions[pin_name])
+```
+
+**Which gate types are used, and how often?** Counting them is a good first look at an unknown design — a netlist dominated by flip-flops looks very different from one dominated by LUTs.
+
+```python
+counts = {}
+
+for gate in netlist.get_gates():
+    type_name = gate.get_type().get_name()
+    if type_name in counts:
+        counts[type_name] = counts[type_name] + 1
+    else:
+        counts[type_name] = 1
+
+for type_name in counts:
+    print(type_name, counts[type_name])
+```
+
+## Following Connections
+
+To move through the netlist, you go from a gate to the [nets](Net) attached to it, and from those nets on to the next gates. A net does not just point at a gate, though — it points at a specific *pin* of that gate, and that pair is called an [endpoint](Endpoint).
+
+```python
+gate = netlist.get_gate_by_id(1)
+
 for net in gate.get_fan_out_nets():
-    print(net.name, "->", [ep.gate.name for ep in net.get_destinations()])
+    print("net", net.get_name(), "leads to:")
+
+    for endpoint in net.get_destinations():
+        next_gate = endpoint.get_gate()
+        print("   gate", next_gate.get_name(), "at pin", endpoint.get_pin().get_name())
 ```
 
-And the GUI API connects scripting back to what you see on screen:
+`get_fan_out_nets()` gives you the nets leaving the gate, and `get_destinations()` gives you the endpoints those nets arrive at. The counterparts for the other direction are `get_fan_in_nets()` and `get_sources()`.
+
+## Talking to the GUI
+
+The `gui` variable connects your script to what you see on screen. Select a few gates in the [graph view](Graph-View), then run:
 
 ```python
-# print what is currently selected in the graph view
-for g in gui.getSelectedGates():
-    print(g.id, g.name, g.type.name)
+selected_gates = gui.getSelectedGates()
 
-# select something from a script
-gui.select(netlist.get_gate_by_id(42))
+for gate in selected_gates:
+    print(gate.get_id(), gate.get_name())
+```
+
+It works the other way around as well — this selects a gate in the graph view from a script:
+
+```python
+gate = netlist.get_gate_by_id(42)
+gui.select(gate)
 ```
 
 Scripts that you want to keep should go into the [Python Editor](Python-Editor-Widget) — it saves them into the `py/` folder of the project, so they travel with it.
@@ -135,7 +199,7 @@ A few properties are worth knowing:
 
 - IDs are unique **per element type**, not globally. A gate with ID 5 and a net with ID 5 can coexist and have nothing to do with each other.
 - IDs are **stable**: they are stored in the `.hal` file and stay the same across saving and reloading a project. This is what makes it safe to hardcode an ID in an analysis script.
-- The **top module always has ID 1**, since it is created together with the netlist.
+- The **top module always has ID 1**, as described [above](#the-top-module).
 - IDs of deleted elements may be reused for newly created elements.
 - Names, in contrast, are neither unique nor guaranteed to be meaningful — in a netlist recovered from hardware, they are usually gone entirely. Prefer IDs when you need to refer to something unambiguously.
 
