@@ -8,24 +8,9 @@ For evaluating your own techniques, we also maintain a set of modern state-of-th
 
 If you intend to use HAL for your project or publication but struggle getting started, please reach out to us before giving up. Despite our best efforts, it is impossible for us to maintain a fully up-to-date documentation and user guide for HAL given our schedules as researchers. Still, we want to make HAL as accessible as possible to research groups around the world.
 
-If you use HAL in an academic context, please cite the framework paper:
-
+If you use HAL in an academic context, please cite the framework using the reference below:
 ```latex
 @misc{hal,
-    author       = {Julian Speith and J\"orn Langheinrich and Marc Fyrbiak and Max Hoffmann and
-                    Sebastian Wallat and Simon Klix and Nils Albartus and Ren\'e Walendy and
-                    Steffen Becker and Christof Paar},
-    title        = {{HAL -- An Open-Source Framework for Gate-Level Netlist Analysis}},
-    year         = {2025},
-    howpublished = {Cryptology {ePrint} Archive / arXiv:2512.14139},
-    url          = {https://arxiv.org/abs/2512.14139},
-}
-```
-
-Alternatively, or in addition, you may reference the repository itself:
-
-```latex
-@misc{hal_repo,
     author = {{Embedded Security Group}},
     publisher = {{Max Planck Institute for Security and Privacy}},
     title = {{HAL - The Hardware Analyzer}},
@@ -34,7 +19,7 @@ Alternatively, or in addition, you may reference the repository itself:
 }
 ```
 
-There is also the original [publication](http://eprint.iacr.org/2017/783) from 2019, for example via its [DBLP reference](https://dblp.org/rec/journals/tdsc/FyrbiakWSHHWWTP19.html). Note, however, that HAL has massively progressed since then and has barely anything to do with the prototype described in that work — the 2025 framework paper describes the tool as it exists today.
+You can also include the original [publication](http://eprint.iacr.org/2017/783), for example by using its [DBLP reference](https://dblp.org/rec/journals/tdsc/FyrbiakWSHHWWTP19.html). However, HAL has massively progressed in recent years and has barely anything to do with the prototype described in this original work. 
 
 To get an overview on the challenges we set out to solve with HAL, feel free to watch our [talk](https://media.ccc.de/v/36c3-10879-hal_-_the_open-source_hardware_analyzer) at 36C3.
 
