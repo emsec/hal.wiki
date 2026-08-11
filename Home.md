@@ -11,6 +11,11 @@
   * [Starting HAL](Starting-HAL) - How to start HAL with or without its GUI.
   * [Using HAL](Using-HAL) - First steps in HAL.
   * [Example Projects](Example-Projects) - A description of the example projects shipped with HAL.
+    * [FSM](FSM) - A stand-alone finite state machine, and the smallest example netlist.
+    * [Simple ALU](Simple-ALU) - An 8-bit ALU that introduces Boolean function analysis and SMT solving.
+    * [Toy Cipher](Toy-Cipher) - A small block cipher that introduces dataflow analysis and simulation.
+    * [UART](UART) - A realistic protocol core to practice on without a guided script.
+    * [Crypto Trojan](Crypto-Trojan) - A case study on locating a hardware Trojan in an AES netlist.
   * [HAL in Academia](HAL-in-Academia) - Applications of HAL in academia.
 * [Core](Core) - The part of HAL that provides its underlying functionality.
   * [Netlist](Netlist) - Represents the connectivity of an electronic circuit.
@@ -23,7 +28,7 @@
   * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
     * [Gate Type](Gate-Type) - Specifies details of the underlying type of a gate.
   * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
-  * [Decorators](Decorators) (WIP)
+  * [Decorators](Decorators) - Higher-level operations wrapping a netlist, net, or Boolean function.
   * [Netlist Utilities](Netlist-Utilities) - A set of utility functions operating on the netlist providing diverse functionality.
 * [GUI](GUI) - An in-depth description of the HAL GUI and its functionalities.
   * General Concepts - Some of the concepts that are important to understand when dealing with the GUI.
@@ -57,6 +62,9 @@
   * [Boolean Influence](Boolean-Influence) - Measure how much each input actually affects the output of a function.
   * [Resynthesis](Resynthesis) - Rewrite parts of the netlist onto a reduced, uniform gate set.
   * [Z3 Utilities](Z3-Utilities) - SMT solving and formal equivalence checking via Z3.
+  * [Sequential Symbolic Execution](Sequential-Symbolic-Execution) - Symbolic execution spanning multiple clock cycles.
+  * [Xilinx Toolbox](Xilinx-Toolbox) - Functions specific to Xilinx FPGA netlists.
+  * [Dot Viewer](dot-graph-viewer) - Interactive display of Graphviz .dot files produced by other plugins.
   * [Netlist Parsers & Writers](Netlist-Parsers-&-Writers) - Reading and writing netlist files such as Verilog and VHDL.
   * [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) - Reading and writing gate library files in liberty and HGL format.
 * [Create your own Plugins](Custom-Plugins) 
