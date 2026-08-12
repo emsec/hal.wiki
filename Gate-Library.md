@@ -4,7 +4,7 @@ The gate library is what makes a netlist analyzable. A netlist file merely state
 
 A netlist's gate library is fixed at creation and cannot be swapped afterwards. If you picked the wrong one, re-import the netlist.
 
-# Gate Library Information
+# Gate library information
 
 In HAL, a gate library comprises a name, the path to its underlying file, and a collection of gate types. It can be constructed giving just the input path and a name using its constructor `GateLibrary`. Access to its name and path are provided by the `get_name` and `get_path` functions.
 
@@ -20,7 +20,7 @@ The gate library of the currently loaded netlist is obtained from the netlist it
 gl = netlist.get_gate_library()
 ```
 
-# Managing Gate Types
+# Managing gate types
 
 It is currently not possible to create new [gate types](Gate-Type) from within Python, but only via the C++ API. However, to operate on existing gate types, diverse functions are provided to the user. For example, `contains_gate_type` and `contains_gate_type_by_name` may be used to check whether a gate type is part of the gate library. While `get_gate_type_by_name` may be utilized to retrieve a gate type of the specified name from the gate library (if available), the function `get_gate_types` returns all gate types available in the gate library. The latter function additionally allows for a filter condition to be specified, in case the user wants to narrow down the result set.
 
@@ -46,7 +46,7 @@ ff_types = gl.get_gate_types(lambda gt: gt.has_property(hal_py.GateTypeProperty.
 
 The GUI offers the same information interactively through the Gate Library Manager (main menu > Utilities).
 
-# VCC and GND Gate Types
+# VCC and GND gate types
 
 Since the gate library keeps track of types that act as VCC or GND sources, the functions `mark_vcc_gate_type` and `mark_gnd_gate_type` may be used to declare a gate type to be such a VCC or GND type. Usually, these special gate types are automatically annotated after successful parsing of the gate library. However, manually manipulating the gate library may require additional gate types being marked accordingly. Additionally, using `get_vcc_gate_types` and `get_gnd_gate_types`, the user can retrieve a list of these special gate types. Each gate library needs to provide at least one VCC and one GND gate type. If no such type is present within the gate library file that is parsed by HAL, a new gate type fulfilling that purpose is created by HAL automatically.
 
@@ -55,7 +55,7 @@ vcc_types = gl.get_vcc_gate_types()   # gate types acting as constant '1' source
 gnd_types = gl.get_gnd_gate_types()   # gate types acting as constant '0' sources
 ```
 
-# Gate Location Data
+# Gate location data
 
 If the netlist carries placement information, the gate library declares where in a gate's [data container](Data-Container) HAL should look for it. `set_gate_location_data_category` sets the data category and `set_gate_location_data_identifiers` the keys holding the x and y coordinates; `get_gate_location_data_category` reads the category back. Once configured, coordinates are available through [`Gate.get_location`](Gate#physical-location).
 

@@ -2,7 +2,7 @@ A **gate type** describes the functionality of a standard cell and is always ass
 
 Gate types are what turn a netlist from an abstract graph into a circuit with meaning. A netlist file only tells HAL that some instance is of type `FDRE` or `INV_X1`; it is the gate type — parsed from the gate library — that says how many pins that cell has, which of them is the clock, and what Boolean function it computes. Every analysis that reasons about behavior rather than pure topology ultimately reads it from here. This is also why picking the correct gate library on import matters so much, see [Using HAL](Using-HAL#import-netlist).
 
-# Properties, Directions, and Pin Types
+# Properties, directions, and pin types
 
 Special properties (`GateTypeProperty`) can be assigned to a gate type to describe its general functionality and facilitate automated analysis. A single gate type might have multiple properties depending on its purpose — a Xilinx `FDRE`, for instance, is both `sequential` and `ff`. Properties are the standard way to select gates by role rather than by name, which is essential because type names differ between technologies:
 
@@ -81,7 +81,7 @@ The `GateType` class itself only provides basic functionality such as storing a 
 * `init`: points to initialization data for, e.g., LUTs, FFs, or RAMs.
 * `state`: deals with the internal state of a sequential gate.
 
-# Gate Type Information
+# Gate type information
 
 Creation of new gate types is currently not fully supported for Python, but is limited to the C++ API only. However, the properties of existing gate types can be accessed and manipulated using designated functions. The ID and name of a gate type can be retrieved using `get_id` and `get_name` respectively. Both ID and name cannot be changed by the user. The properties of a gate type are returned by using `get_properties`, new ones may be added using `assign_property`. To simply check whether a gate type is of a certain property, `has_property` may be used. Furthermore, the gate library that a gate type is assigned to can be retrieved using `get_gate_library`.
 
@@ -104,7 +104,7 @@ gt.get_property_list()[0]   # e.g. GateTypeProperty.c_xor rather than GateTypePr
 
 Two gate types may be evaluated for equality using the `==` and `!=` operators. Currently, equality is determined only using a gate type's ID and gate library.
 
-# Managing Pins
+# Managing pins
 
 Each gate type comes with at least one `GatePin` to facilitate connections between gates. As mentioned above, a pin always has one of four directions (`PinDirection`). Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. 
 
@@ -128,7 +128,7 @@ direction = pin.get_direction()   # get the direction of the pin
 type = pin.get_type()             # get the type of the pin
 ```
 
-# Managing Pin Groups
+# Managing pin groups
 
 A so called `GatePinGroup` is used to enable multi-bit pins. The pins to be assigned to a group first need to be created using the `create_pin` function. On creation, every pin is automatically assigned to a pin group that contains just that very pin. If needed, this can be prevented using the `create_group` flag of the `create_pin` function. However, in the end HAL requires each pin to be part of a group to avoid memory inconsistency. Hence, when disabling auto-assignment to a pin group on pin creation, the user must ensure that the respective pin is manually assigned to a pin group later on. 
 
@@ -143,7 +143,7 @@ a = gt.get_pin_group_by_name("A")                               # get pin group 
 pins = a.get_pins()                                             # get all pins belonging to group "A" of the gate type as an ordered list
 ```
 
-# Boolean Functions
+# Boolean functions
 
 A gate type should feature one [Boolean function](Boolean-Function) for each of its output pins to describe the output's value as a function of its inputs. A Boolean function may be added using `add_boolean_function` by providing a name for the function and the Boolean function itself. The variables of the Boolean function should correspond to the names of the input pins of the gate. To get all Boolean function of a gate type, the function `get_boolean_functions` is provided.
 
@@ -155,7 +155,7 @@ bf = hal_py.BooleanFunction.from_string("A & B")   # create a new Boolean functi
 gt.add_boolean_function("O", bf)                   # add the Boolean function named after the output pin
 ```
 
-# Gate Type Components
+# Gate type components
 A gate type may comprise none, one, or multiple nested components that extend the gate type's functionality. Currently, HAL provides components of the following types (`ComponentType`):
 
 * `lut`: holds information on whether the LUT's configuration string is read in ascending or descending order. Must be used in combination with an `init` component.
@@ -177,7 +177,7 @@ gt.has_component_of_type(hal_py.GateTypeComponent.ComponentType.lut)            
 
 Below we reflect on the most common gate types and go into more details on the components they make use of.
 
-## LUT Gate Types
+## LUT gate types
 It is within the nature of LUTs that their implemented functionality varies depending on the configuration string provided to each LUT during boot up. Thus, LUT gates do not all implement the same function.
 
 Hence, LUT gate types need to implement some logic to deal with configuration strings that are read from the netlist file during parsing. For most devices devices, the initialization of a LUT usually ends up in the generics of the respective gate instance. Thus, we expect such data to be stored within the [data container](Data-Container) functionality inherited by each gate. While the exact location of these information is stored within an `InitComponent`, the order in which the configuration string is supposed to be interpreted its determined by a `LUTComponent`.
@@ -194,7 +194,7 @@ lut_comp.is_init_ascending()      # returns True
 
 Note that only output pins of type 'lut' generate their Boolean function from the respective configuration string.
 
-## Flip-Flop Gate Types
+## Flip-Flop gate types
 Flip-flops are clocked sequential gates that keep an internal state based on the input values being applied on a (commonly) positive clock edge. Their outputs are generated based on their current internal state. In HAL, the internal state is computed based on a `next_state` function. While synchronous set and reset can be realized using this `next_state` function, two designated functions are used for asynchronous set (`async_set`) and reset (`async_reset`). Clock enable and inverted clocks may be realized using the `clock` function. Whenever `clock` evaluates to True, the internal state is set to the result of the `next_state` function. Furthermore, input pins carrying a clock signal must be declared clock pins by assigning pin type `clock`. This in required in order to facilitate netlist simulation.
 
 The described functionality is implemented within the `FFComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `FFComponent.get_clock_function`, `FFComponent.get_next_state_function`, `FFComponent.get_async_set_function`, and `FFComponent.get_async_reset_function`. Additionally, the behavior that the flip-flop exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `FFComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. The following behaviors are allowed:
@@ -227,7 +227,7 @@ init_comp.get_init_category()     # returns "generic"
 init_comp.get_init_identifier()   # returns ["INIT"]
 ```
 
-## Latch Gate Types
+## Latch gate types
 Latches are not controlled by a clock and simply emit their state whenever they are enabled. Hence, as soon as their `enable` function evaluates to `True`, the output of the `data_in` function is written to the internal state. Similar to flip-flops, latches additionally come with asynchronous set and reset functionality provided by the `async_set` and `async_reset` functions.
 
 The described functionality is implemented within the `LatchComponent` that holds all required Boolean functions and supplementary information. The functions can be accessed using `LatchComponent.get_enable_function`, `LatchComponent.get_data_in_function`, `LatchComponent.get_async_set_function`, and `LatchComponent.get_async_reset_function`. Additionally, the behavior that the latch exhibits when both `async_set` and `async_reset` are applied at the same time can be retrieved using `LatchComponent.get_async_set_reset_behavior`. The function returns a tuple of two values, the first one describing the behavior for the internal state, the second one the behavior for the _negated_ internal state. Allowed values are equal to the flip-flop case.

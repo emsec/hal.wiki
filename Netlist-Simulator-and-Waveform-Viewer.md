@@ -1,6 +1,6 @@
 The **simulator** framework enables the reverse engineer to simulate selected parts of the netlist in a cycle-accurate fashion and analyze the results in a graphical viewer. The simulator framework is made out of several plugins, like controller plugin to provide common functionality and API, Verilator simulator plugin and waveform viewer plugin. These plugins are not build automatically. It is recommended to force the build of all available plugins by issuing the flag `-DBUILD_ALL_PLUGINS=1` flag when calling `cmake`.
 
-# The simulation procedure (Overview)
+# The simulation procedure (overview)
 The simulation can be controlled from waveform viewer GUI or via Python script or Python command line. In all cases the following steps are necessary
 * Instantiate a simulation controller
 * Select parts of the current netlist to be simulated
@@ -217,7 +217,7 @@ Waveforms to be analyzed must first be loaded into the viewer.
  - [Current GUI selection] button
 ```
 
-# Restore Results from previous Simulation
+# Restore results from previous simulation
 When a HAL project is saved to disk and reopened, the simulation results are also restored. Note that the core waveform data is implemented as a database, so that
 Changes are saved without an explicit ''save'' command. It is also possible to manually open results from previous simulations, if the simulation was performed with the same netlist.
 
@@ -349,7 +349,7 @@ Nets are colored according to simulated value (0=blue, 1=red, X=grey)
 
 ![Sample screenshot from cipher simulation](https://github.com/emsec/hal/blob/master/wiki_images/simulator/screenshot_cipher_waveform_colored_nets.png)
 
-# Running the built-in hal simulator
+# Running the built-in HAL simulator
 This part describes the hal built-in simulator, which should no longer be used. However, for the moment it is kept for testing and proving backward compatibility. For this purpose the documentation behind this item is kept ... but will be removed eventually.
 
 The user must specify the subset of the netlist that he wants to simulate. For this purpose, a list of gates must be specified and passed to the simulator instance `sim` so that it can automatically determine the inputs and outputs [nets](Net) of the subgraph. This can be done with the function `add_gates` as shown below.
@@ -385,7 +385,7 @@ sim_ctrl.load_initial_values_from_netlist()                        # load initia
 sim_ctrl.load_initial_values(hal_py.BooleanFunction.Value.ZERO)   # load logical 0 into all FFs before running simulation
 ```
 
-## Running the Hal-builtin Simulator
+## Running the Hal-builtin simulator
 
 To finally run the simulation, logical values should be assigned to all of the input nets of the simulated subgraph. The function `set_input` provides exactly this functionality and takes a net as well as a value as input. It may also be used during simulation to change input values between simulation cycles. The simulation itself is started using `simulate` and proceeds for the specified number of picoseconds. An example is given below.
 
@@ -397,7 +397,7 @@ sim_ctrl.set_input(in1, hal_py.BooleanFunction.Value.ZERO)   # change the value 
 sim_ctrl.simulate(2000)                                       # simulate for another 2000 ps
 ```
 
-## Retrieving Simulation Results
+## Retrieving simulation results
 
 To get the results of the simulation, the function `get_simulation_state` can be called to retrieve the whole simulation result. It returns a simulation state that contains detailed information about the simulation including all events that occurred. By calling `get_net_value` on this instance, the user can retrieve the value of each net included in the subgraph at any point in the simulation. 
 
@@ -408,7 +408,7 @@ val = state.get_net_value(net, 1000)   # get the value of net 'net' after 1000 p
 
 Furthermore, the simulation state holds a list of all events incurred during simulation that can be obtained using `get_events`. This list may also be expanded by the user by creating and adding a new event using `add_event`. The current simulation state of the simulator instance may be overwritten using `set_simulation_state`. More on these operations can be found in the official Python API documentation.
 
-## Generating a Waveform File
+## Generating a waveform file
 
 To assist the simulation process, HAL can generate waveform files using the VCD file format. For this purpose, the function `generate_vcd` can be called to write the current simulation instance to a waveform file. The user may specify a start and an end time (in ps) to avoid the generation of unnecessarily large traces. The VCD file can then be viewed using popular open-source tools like [gtkwave](http://gtkwave.sourceforge.net). An example looks like this:
 
@@ -417,7 +417,7 @@ sim_ctrl.generate_vcd("trace.vcd", 0, 300000)
 ```
 
 
-## Example: Simulating a simple counter
+## Example: simulating a simple counter
 In our tests we provide a netlist for a [simple counter](https://github.com/emsec/hal/blob/master/plugins/netlist_simulator/test/netlists/counter/counternetlist_flattened_by_hal.vhd). The following code simulates the netlist:
 
 ```python

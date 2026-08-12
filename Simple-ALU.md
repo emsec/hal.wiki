@@ -8,13 +8,13 @@ The goal of this script is to check whether the given ALU behaves like an adder 
 A strict precondition for this kind of check is that the input and output pins of the module under analysis are correctly ordered from LSB to MSB.
 While this is already the case in this example project, in reality, such bit-order information would need to be deduced from surrounding circuitry, e.g., from carry chains or shift registers.
 
-# Preparing Boolean Functions
+# Preparing Boolean functions
 We now walk you through the `smt.py` Python script piece by piece.
 First, we reconstruct the Boolean function actually implemented by the ALU.
 Next, we compose a model of an 8-bit addition that we can compare the ALU function with.
 Finally, we create the respective SMT solver constraints and query the solver.
 
-## Reconstruct ALU Output Function
+## Reconstruct ALU output function
 For the SMT check, we want to compare the Boolean function implemented by the ALU circuit (`alu_func`) against a predefined model, in this case of an adder (`adder_func`). 
 We begin by reconstructing the 8-bit Boolean function that is implemented by the combinational logic of the ALU.
 To this end, we first collect 8 single-bit Boolean functions in a list, one for each of the 8 output pins of the pin group `Z`.
@@ -42,7 +42,7 @@ alu_func = hal_py.BooleanFunctionDecorator.get_boolean_function_from(output_func
 print(alu_func)
 ```
 
-## Compose Adder Function
+## Compose adder function
 For the final SMT check to be successful, both the `alu_func` implemented by the ALU and the Boolean function representing the model of the adder (`adder_func`) need to operate on the same variables.
 As discussed before, and as you can see when printing the `alu_func`, HAL uses `net_[ID]` as Boolean variable names for the inputs of the subcircuit that a combined Boolean function belongs to. 
 Hence, we must first construct two 8-bit variables representing inputs `A` and `B` that use the same 1-bit variables as a foundation.
@@ -69,7 +69,7 @@ adder_func = hal_py.BooleanFunction.Add(var_a, var_b, 8)
 print(adder_func)
 ```
 
-## Create Constraints
+## Create constraints
 When provided with a set of constraints, an SMT solver tries to find **one** valid set of inputs such that all constraints evaluate to `true` or rather the Boolean value `1`. 
 If such a set of inputs is found, the SMT solver will output `Sat`, otherwise `Unsat`. 
 Given that SMT solving exhibits an exponential worst case complexity, it may not find a solution in reasonable time. 
@@ -102,7 +102,7 @@ var_op = hal_py.BooleanFunctionDecorator.get_boolean_function_from(grp_op)
 op_code_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Eq(var_op, hal_py.BooleanFunction.Const(0, 2), 1))
 ```
 
-## Query the SMT Solver
+## Query the SMT solver
 Finally, we need to query the SMT solver to on both constraint such that it checks for equivalence of `alu_func` and `adder_func` when the `opcode` is fixed to `00`.
 To this end, we first create a solver and pass it the two constraints.
 When querying the solver, we also specify the SMT engine (`z3` in this case, but others are also supported) and define a timeout. 

@@ -2,7 +2,7 @@ A **net** may either be a connection of at least two [gates](Gate) or a global i
 
 Nets are the edges of the netlist graph, and they are what you follow when tracing a signal. Note that a net in HAL is not a point-to-point wire: it has a set of *sources* (gate outputs driving it) and a set of *destinations* (gate inputs it drives). Ordinarily a net has exactly one source, but multi-driver nets are representable, and a single net commonly fans out to many destinations.
 
-# Net Information and Management
+# Net information and management
 
 A new net can be created using the `create_net` function on the netlist. Each net has a unique ID and a name and may be part of a [grouping](Grouping). All this information is accessible using the `get_id`, `set_name`, `get_name`, and `get_grouping` functions. The owning [netlist](Netlist) is returned by `get_netlist`.
 
@@ -22,7 +22,7 @@ net = netlist.get_net_by_id(3)
 netlist.delete_net(net)
 ```
 
-# Net Sources and Destinations
+# Net sources and destinations
 
 Each net keeps track of its source (gate output) and destination (gate input) endpoints. Such endpoints may be added using `add_source` and `add_destination`, each of which accepts either a gate and a pin name or a gate and a `GatePin` object. A list of source and destination endpoints can be retrieved using `get_sources` and `get_destinations`. Endpoints may also be removed from a net using `remove_source` and `remove_destination`.
 
@@ -49,7 +49,7 @@ Counting destinations is a surprisingly effective first analysis step: nets with
 suspicious = netlist.get_nets(lambda n: n.get_num_of_destinations() > 50)
 ```
 
-# Special Nets
+# Special nets
 
 All nets that have no source and no destination should be marked as global input or output nets. This can be done using `mark_global_input_net` and `mark_global_output_net` and can be reversed using `unmark_global_input_net` and `unmark_global_output_net`. The current status of a net in that regard can be checked using `is_global_input_net` and `is_global_output_net`.
 
@@ -70,7 +70,7 @@ netlist.unmark_global_input_net(net)   # unmark net
 netlist.get_global_output_nets()       # return all global output nets
 ```
 
-## Constant Nets
+## Constant nets
 Nets driven by a VCC or GND [gate](Gate) carry a constant value. They can be identified with `is_vcc_net` and `is_gnd_net`, and all of them retrieved at once via `netlist.get_vcc_nets()` and `netlist.get_gnd_nets()`.
 
 ```python
@@ -80,7 +80,7 @@ if net.is_gnd_net():
 
 Constant nets deserve attention during analysis: a LUT input tied to a constant reduces the function that LUT actually computes, and a set, reset, or enable pin tied to a constant means that feature is disabled in this instance of the design.
 
-## Unrouted Nets
+## Unrouted nets
 `is_unrouted` returns `True` for any net that has no source **or** no destination. Such nets either indicate an incomplete parse, logic that is genuinely unused in this design, or the result of a netlist modification that left something disconnected. Scanning for them after transforming a netlist is a cheap sanity check.
 
 Note that global input and output nets satisfy this condition by definition — a global input has no source, a global output has no destination — so filter them out when looking for genuinely dangling nets:

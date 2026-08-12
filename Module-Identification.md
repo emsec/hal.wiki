@@ -2,7 +2,7 @@ The **module identification** plugin automatically locates groups of gates in a 
 
 > This plugin is **not built by default**. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` or `-DPL_MODULE_IDENTIFICATION=ON`, see [Building HAL](Building-HAL).
 
-# Why This Matters
+# Why this matters
 
 [Dataflow analysis](Dataflow-Analysis) recovers the *registers* of a design — where data is stored. It says nothing about what happens to that data in between. Module identification closes the other half of the gap: it recovers the *operations* connecting those registers.
 
@@ -10,7 +10,7 @@ The reason this is hard is that synthesis destroys arithmetic. An 8-bit addition
 
 The payoff is that a design stops being a graph and starts being a datapath. Once you know that this block adds two registers and that block compares one against a constant, you can read the circuit at the level its designer wrote it.
 
-# What It Can Recognize
+# What it can recognize
 
 The plugin verifies candidates against a fixed library of operation types (`CandidateType`), mostly of arithmetic nature:
 
@@ -25,7 +25,7 @@ Note that some types are verified by the same procedure — selecting `addition`
 
 Building structural candidates is **architecture-dependent** and must be implemented per target technology. At present, netlists using the **Xilinx UNISIM** and **Lattice iCE40** gate libraries are supported.
 
-# How It Works
+# How it works
 
 The analysis runs in four stages:
 
@@ -38,7 +38,7 @@ What survives is a set of verified candidates per base candidate. A final post-p
 
 This guess-and-verify design is what makes the results trustworthy: a verified candidate is not a heuristic match but a proven functional equivalence. It is also why the analysis is computationally expensive — expect it to take a while on large netlists.
 
-# Running the Analysis
+# Running the analysis
 
 The plugin is used from Python via the `module_identification` module. A run needs a `Configuration` and is started with `execute` (whole netlist) or `execute_on_gates` (a subset).
 
@@ -95,7 +95,7 @@ res = module_identification.execute(config)
 res.create_modules_in_netlist()
 ```
 
-# Inspecting the Results
+# Inspecting the results
 
 The `Result` object gives access to everything the run produced, whether or not you write it back into the netlist.
 
@@ -121,14 +121,14 @@ print(len(cand.operands))     # how many operands it takes
 print(cand.control_signals)   # signals identified as control rather than data
 ```
 
-# Practical Notes
+# Practical notes
 
 - **Start small.** Run `execute_on_gates` on a module you already suspect is a datapath before launching a full-netlist run. SMT verification is expensive and a whole design can take a long time.
 - **Raise the thread count.** The default of 1 leaves most of the work serialized.
 - **Run dataflow analysis first.** Known registers improve both the quality and the speed of the results.
 - **Check the coverage.** Comparing `get_all_verified_gates()` against the netlist size tells you how much of the design the plugin could explain, and hence how much of it is arithmetic at all.
 
-# See Also
+# See also
 
 - [Dataflow Analysis](Dataflow-Analysis) — recovers the registers that module identification connects
 - [Bitorder Propagation](Bitorder-Propagation) — propagates known bit orders through the netlist

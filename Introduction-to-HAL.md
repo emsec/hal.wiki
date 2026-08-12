@@ -9,7 +9,7 @@ Our vision is that HAL becomes the hardware reverse engineering equivalent of to
 
 HAL is actively developed by the Embedded Security group of the [Max Planck Institute for Security and Privacy](https://www.mpi-sp.org). Apart from multiple research projects, it is also used in our university lecture on hardware reverse engineering.
 
-# The Problem HAL Solves
+# The problem HAL solves
 
 A gate-level netlist is what is left of a chip design after synthesis — and it is often all an analyst ever gets to see. You may obtain one by delayering and imaging an ASIC, by reverse engineering an FPGA bitstream, or simply because a vendor shipped you an encrypted or pre-synthesized IP core instead of readable source code.
 
@@ -21,17 +21,15 @@ HAL gives you a foundation for doing this systematically. At its heart are three
 - a **gate library abstraction** ([gate library](Gate-Library), [gate types](Gate-Type)) that models the behavior of the technology-specific cells your netlist is built from, and
 - a **symbolic reasoning engine** for [Boolean functions](Boolean-Function), including SMT solving, so you can reason about what a circuit computes rather than only about how it is wired.
 
-# What Can You Do With HAL?
+# What can you do with HAL?
 
-HAL is a toolbox rather than a push-button solution, but it is a toolbox with a lot of prior art in it. The following are applications that HAL has been built for and used in — most of them are backed by [published research](HAL-in-Academia) and shipped as plugins.
+HAL is a toolbox rather than a push-button solution, but it is a toolbox with a lot of prior art in it. The following are applications that HAL has been built for and used in — most of them are backed by [published research](HAL-in-Academia) and shipped as [plugins](Provided-Plugins).
 
-**Teach and learn hardware reverse engineering.** Netlist reverse engineering is difficult to teach without a tool students can actually work in. The [example projects](Example-Projects) shipped with HAL are built as a guided introduction, and are what we use in the lecture mentioned above.
-
-**Publish reproducible research.** Implementing your analysis as a HAL plugin means others can rerun it on their own netlists. We also maintain a set of modern benchmark circuits for evaluating netlist reverse engineering techniques in a separate [repository](https://github.com/emsec/hal-benchmarks).
+**Teach and learn hardware reverse engineering.** Netlist reverse engineering is difficult to teach without a tool students can actually work in, which is why HAL underpins the practical part of our university lecture. The [example projects](Example-Projects) shipped with HAL are built as a guided introduction and overlap with some of that material, though the lecture itself goes considerably further.
 
 **Detect and analyze hardware Trojans.** Malicious modifications can be inserted anywhere between design and fabrication, and they are tiny compared to the surrounding design. HAL lets you recover the design's register structure, isolate suspicious logic, and reason about its trigger condition. The [Crypto Trojan](Crypto-Trojan) example project walks through locating a key-leaking Trojan inside a 10,000-gate AES core.
 
-**Recover high-level structure from a flattened netlist.** [Dataflow analysis (DANA)](Dataflow-Analysis) automatically groups individual flip-flops back into the multi-bit registers they originally formed, which is usually the single most valuable step in understanding an unknown design. [Module identification](Module-Identification) then classifies the combinational blocks between those registers into word-level operations such as additions, counters, or comparisons, and [bitorder propagation](Bitorder-Propagation) recovers the bit order within the registers.
+**Recover high-level structure from a flattened netlist.** Rebuilding the abstractions synthesis destroyed takes several complementary steps. [Dataflow analysis (DANA)](Dataflow-Analysis) groups individual flip-flops back into the multi-bit registers they originally formed, [module identification](Module-Identification) classifies the combinational blocks between those registers into word-level operations such as additions, counters, or comparisons, and [bitorder propagation](Bitorder-Propagation) recovers the bit order within the registers.
 
 **Find cryptographic implementations.** [HAWKEYE](Hawkeye) automatically locates symmetric cryptographic primitives in a gate-level netlist without knowing the algorithm in advance — useful when you need to find the crypto core in a design before you can attack or audit it.
 
@@ -45,8 +43,9 @@ HAL is a toolbox rather than a push-button solution, but it is a toolbox with a 
 
 **Modify netlists, not just read them.** HAL's data model is fully writable, and netlists can be exported again as Verilog. This makes it a platform for netlist instrumentation, design patching, obfuscation research, and — on the offensive side — Trojan insertion studies.
 
+**Publish reproducible research.** Implementing your analysis as a HAL plugin means others can rerun it on their own netlists. We also maintain a set of modern benchmark circuits for evaluating netlist reverse engineering techniques in a separate [repository](https://github.com/emsec/hal-benchmarks).
 
-# How HAL Is Put Together
+# How HAL is put together
 
 HAL consists of a core library, two API layers on top of it, and a plugin system that everything else is built with.
 
@@ -58,7 +57,7 @@ HAL consists of a core library, two API layers on top of it, and a plugin system
 
 **Plugin system.** Every non-core capability of HAL — including the GUI itself — is a plugin. Plugins are written in C++, have full access to the core API, and can expose their own Python bindings and GUI menu entries. See [Create your own Plugins](Custom-Plugins) if you want to build one.
 
-# What Ships With HAL
+# What ships with HAL
 
 Around thirty plugins come with HAL, covering five broad areas:
 
@@ -72,7 +71,7 @@ Note that **not all plugins are built by default**, which is worth knowing befor
 
 For the complete list — what each plugin does, its CMake flag, whether it is built by default, and a link to its documentation — see **[Provided Plugins](Provided-Plugins)**.
 
-# Where to Go From Here
+# Where to go from here
 
 If this is your first contact with HAL, start here and work through it in order:
 
@@ -89,7 +88,7 @@ Once things click, where you go next depends on what you want to do:
 - **Extend HAL** — [Create your own Plugins](Custom-Plugins) walks through writing a plugin, and there are dedicated guides for adding [netlist](Creating-a-Netlist-Parser) and [gate library](Creating-a-Gate-Library-Parser) parsers or a [gate library](Creating-a-Gate-Library) of your own.
 - **Publish with HAL** — [HAL in Academia](HAL-in-Academia) covers how to cite it and what has been built on it so far.
 
-# Additional Resources
+# Additional resources
 
 This wiki provides an overview of HAL and its most important applications, using small Python snippets to teach the underlying concepts.
 For a complete reference of every available function, see the API documentation:

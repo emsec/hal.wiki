@@ -8,11 +8,11 @@ The toolbar provides the actions [New File (1)](https://github.com/emsec/hal/wik
 
 ![Python Editor Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/python_editor/py_toolbar.png)
 
-## New File
+## New file
 
 Opens a blank script in a new tab.
 
-## Open File
+## Open file
 
 Opens an dialog to choose an existing python script from the hard disk. It will be opened in a new tab.
 
@@ -24,11 +24,11 @@ Saves the script in the currently opened tab if it was previously saved to or lo
 
 Saves the script in the currently opened tab to the hard disk. A dialog opens where the user has to choose the location where the script should be saved.
 
-## Execute Script
+## Execute script
 
 Executes script in the currently opened tab.
 
-## Toggle Minimap
+## Toggle minimap
 
 Toggles the minimap.
 

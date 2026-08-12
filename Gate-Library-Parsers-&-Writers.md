@@ -2,7 +2,7 @@
 
 This matters because a netlist is only analyzable if HAL knows the cells it is built from. If your design uses a technology HAL has no library for, getting a gate library in is the first thing you have to solve — see [Creating a Gate Library](Creating-a-Gate-Library).
 
-# Shipped Parsers
+# Shipped parsers
 
 | Plugin | Extension | Format |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ gl = hal_py.GateLibraryManager.load("NangateOpenCellLibrary.hgl")
 
 Passing a bare file name rather than a full path makes HAL search its default gate library directories, see [Gate Library Files](Gate-Library-Files).
 
-# Shipped Writers
+# Shipped writers
 
 | Plugin | Extension | Purpose | Built by default |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ The **HGL writer** is what you use after converting a Liberty library or after e
 
 The **genlib writer** exists to hand a gate library to [Berkeley ABC](https://github.com/berkeley-abc/abc), which HAL uses for logic synthesis tasks. It is what makes technology mapping in the [resynthesis](Resynthesis) plugin possible.
 
-# Converting Between Formats
+# Converting between formats
 
 A common first step with a new technology is to convert the vendor's Liberty file into HGL, so you only pay the parsing cost once:
 
@@ -49,7 +49,7 @@ hal_py.GateLibraryManager.save("vendor_library.hgl", gl, True)
 
 The GUI offers the same through the Gate Library Manager (main menu > Utilities), which additionally lets you inspect and edit gate types interactively.
 
-# See Also
+# See also
 
 - [Gate Library](Gate-Library) — the object these plugins produce
 - [Gate Type](Gate-Type) — what a gate library definition contains per cell

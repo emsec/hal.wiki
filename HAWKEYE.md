@@ -1,6 +1,6 @@
 HAWKEYE is a tool to automatically locate implementations of symmetric cryptographic primitives within gate-level netlists. It was developed as part of a publication titled "HAWKEYE - Recovering Symmetric Cryptography From Hardware Circuits" that will be presented at [CRYPTO'24](https://crypto.iacr.org/2024/). Currently, HAWKEYE is designed to find round-based and pipelined implementations of SPN, ARX and Feistel ciphers. It is not particularly well suited for shift-register-based ciphers and implementations protected against side-channel attacks, although it might get lucky at times.
 
-# Prerequisites and Preprocessing
+# Prerequisites and preprocessing
 
 For HAWKEYE to be effective, all gate types used by the netlist under analysis must be properly annotated within the gate library. In particular, each gate must feature
 * Boolean functions describing its outputs (combinational gates only)
@@ -26,7 +26,7 @@ netlist_preprocessing.unify_ff_outputs(netlist)
 
 Additional preprocessing steps may be necessary depending on the netlist-under-analysis. Sometimes, it may also make sense to break LUTs up into primitives combinational gates by decomposing or resynthesizing the respective LUTs. This could aid the localization of S-boxes in particular.
 
-# Detecting Candidates for State Registers
+# Detecting candidates for state registers
 
 To identify candidates for state registers of pipelined or round-based implementations of symmetric ciphers, HAWKEYE converts the input netlist into a flip-flop graph, that is, a graph containing a vertex for every flip-flop in the netlist and an edge between two vertices only if the respective flip-flops are connected through combinational logic. This graph can be further refined by only adding edges if two connected flip-flops are of the same type or are controlled by the same input pins or nets.
 
@@ -79,7 +79,7 @@ candidates = hawkeye.detect_candidates(netlist, [config], min_state_size=40)
 
 Once state register candidates have been discovered, they can be passed on to HAWKEYE's round function analysis to, e.g., search for S-boxes. However, using `get_in_reg()` and `get_out_reg()`, the input and output registers associated with the register candidate can be retrieved, e.g., to create respective modules in the netlist.
 
-# Isolate Round Function
+# Isolate round function
 
 To isolate the round function for further analysis, the register candidates can be passed to `RoundCandidate.from_register_candidate()` to construct a round function candidate. This will first create a partial deep copy of the original netlist under analysis, with the copy comprising only the gates of the state input and output registers as well as the combinational logic in between. In case of a round-based implementation, the input register is often identical to the output register, which would require handling of some edge cases further down the line. Hence, while copying the partial netlist, HAWKEYE also duplicates this register and reconnects the round function logic to ensure that input and output register are distinct. 
 
@@ -93,14 +93,24 @@ for c in candidates:
 
 While creating a round function candidate, HAWKEYE will also annotate its state input and output nets, any control nets, and other nets (e.g., plaintext and (round)key) feeding into the combinational round function logic. Please note that, while these nets can be retrieved using `get_state_inputs()`, `get_state_outputs()`, `get_control_inputs()`, and `get_other_inputs()`, they will be from the copied netlist and additional steps need to be taken to map them to the original netlist. To this end, the gate and net IDs can be used, as they should be identical to the ones used in the original netlist (with the exception of the output register in case of a round-based implementation, since it is a duplicate of the input register).
 
-# Locate and Identify S-Boxes
+# Locate and identify S-Boxes
 
 Once the combinational logic of the round function has been isolated and its inputs have been annotated, HAWKEYE can be tasked to search for known S-boxes within the round function candidate. To this end, it first needs to load or create a database of known S-boxes. This database comprises linear representatives of many S-boxes of up to 8 bits, against which HAWKEYE will later match S-box candidates extracted from logic (under affine equivalence).
+
+A ready-to-use database ships with HAL. Its source lives at `plugins/hawkeye/sbox-database.json` and the build copies it to **`<build>/share/hal/sbox-database.json`**, which is where you should load it from at runtime. It currently contains seven S-boxes, grouped by bit size:
+
+| Bit size | S-boxes |
+| --- | --- |
+| 4 | GIFT, PRESENT, PRINCE, Piccolo, SKINNY_4 |
+| 5 | Ascon |
+| 8 | AES |
+
+Point `from_file()` at that path, or at your own database if you have built one (see [below](#creating-and-editing-an-s-box-database)).
 
 After the database has been set up, HAWKEYE can search for S-boxes using structural analysis using `locate_sboxes()`. This will ideally produce one or more S-box candidates that comprise of input flip-flops and some combinational logic and come with annotated input and output gates. Next, `identify_sbox()` can be called on each of these candidates to attempt to identify them using functional analysis.
 
 ```python
-sbox_db = hawkeye.SBoxDatabase.from_file(PATH_TO_SBOX_DB)
+sbox_db = hawkeye.SBoxDatabase.from_file(os.path.join(str(hal_py.CoreUtils.get_share_directory()), "sbox-database.json"))
 
 for rc in round_candidates:
     sbox_candidates = hawkeye.locate_sboxes(rc)
@@ -114,7 +124,7 @@ for rc in round_candidates:
     print(sbox_name)
 ```
 
-# Creating and Editing an S-Box Database
+# Creating and editing an S-Box database
 You can also create your own S-box database, e.g., by first creating an empty database and then filling it up with known S-boxes (up to 8 bits). For PRESENT, this could look like shown in the Python code below. Note that you can also save your database to a JSON file and load it just as shown before.
 
 ```python

@@ -2,7 +2,7 @@ The **Views Widget** provides an overview of all existing [views](https://github
 
 ![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget.png)
 
-# Widget Components
+# Widget components
 There are three widget components to be discussed in detail: The tree of views in the center, the toolbar at the top and the context menu when right clicking a tree item.
 
 ## Tree of views
@@ -21,45 +21,45 @@ The toolbar on the top of the widget facilitates the actions [Create New Directo
 
 ![View Manager Toolbar Actions](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget_toolbar.png)
 
-## Context Menu
+## Context menu
 
 Toolbar options 1 through 6 are also available by context menu when right clicking on a view item (see screenshot). For a directory the actions [Create New View (2)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view), [Create New Directory (1)](https://github.com/emsec/hal/wiki/Views-Widget#create-new-directory), [Rename Item (5)](https://github.com/emsec/hal/wiki/Views-Widget#rename-item), and [Delete Item (6)](https://github.com/emsec/hal/wiki/Views-Widget#delete-item) can be triggered from context menu.
 
 ![View Manager Context Menu Actions](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget_context_menu.png)
 
-# Available Actions
+# Available actions
 
 Overall, the view manager widget provides access to all the actions listed below. Some of them are available through the toolbar or the context menu, while others can only be accessed by operating on the table itself.
 
-## Create New Directory
+## Create new directory
 Creates a directory entry to organize views in a tree structure. The created directory is the default location when creating new views.
 Directories can be nested to any level.
 
-## Create New View
+## Create new view
 
 Creates a new view containing the folded top module of the current design. The view is automatically added to the table and a new tab showing that view is opened in the graph view.
 
-## Open View
+## Open view
 
 Opens the selected view in the graph view. If a tab showing that view is already open in the graph view, that tab receives focus. Otherwise, a new tab showing the selected view is added to the Graph View.
 
-## Duplicate View
+## Duplicate view
 
 Duplicates the currently selected view. The new view added to the table and a tab showing that view is opened in the graph view.
 
-## Rename Item
+## Rename item
 
 Opens a prompt to change the name of the currently selected item (directory or view). Names must be unique, hence the user is responsible for choosing a name accordingly.
 
-## Delete Item
+## Delete item
 
 Deletes the selected item (directory or view). If a view gets deleted it will also be removed from the Graph View. While views and empty directories deleted accidentally can be restored by undo button the deletion of a directory containing views cannot be undone.
 
-## Search View
+## Search view
 
 To find a specific view, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only views matching the text in the search bar are shown in the table. The views can be filtered by name, ID, or timestamp. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
 
-## Sort Views
+## Sort views
 
 By default, the views are filled in the tree by time of creation. Views created earlier are shown at the the top of the table. The order of Items in the table can be changed by drag'n drop. Most user interfaces indicate which drop is allowed (green +) and which drop is refused (red circle, e.g. you cannot drop a view on a view). Blame your operating system or window manager if this indicator is missing.
 

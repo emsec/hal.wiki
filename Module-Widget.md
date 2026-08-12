@@ -15,7 +15,7 @@ The toolbar comprises the actions
 
 ![Module Widget Toolbar](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget_toolbar.png)
 
-# Context Menu
+# Context menu
 
 The context menu shown here gets triggered when a module is selected. The structure of the context menu for gates and nets is similar but some module specific actions are missing. The menu entries shown in the snapshot below are
 * [To clipboard ... (9)](https://github.com/emsec/hal/wiki/Module-Widget#9-to-clipboard)
@@ -32,62 +32,62 @@ The context menu shown here gets triggered when a module is selected. The struct
 
 ![Module Widget Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/module_widget/modules_widget_contextmenu.png)
 
-## 1. Toggle Net Visibility
+## 1. toggle net visibility
 
 By using this toggle button the user decides whether nets belonging to modules are shown within the hierarchical tree or whether nets are omitted.
 
-## 2. Toggle Gate Visibility
+## 2. toggle gate visibility
 
 By using this toggle button the user decides whether gates are shown within the hierarchical tree or whether gates are omitted. In HAL every gate is assigned to a module.
 
-## 3. Rename
+## 3. rename
 
 Opens an input dialog and changes the name of the (module / gate / net) item to the given input.
 
-## 4. Change Module Type
+## 4. change module type
 
 Opens an input dialog and changes the string declaring the type of the module to the given input. Gate types which are defined by gate library cannot be changed. 
 
-## 5. Change Module Color
+## 5. change module color
 
 Opens a color dialog and changes the displayed color of the module to the chosen color.
 
-## 6. Delete Module
+## 6. delete module
 
 Deletes the selected module. All elements which were assigned to the deleted  module are assigned to the parent module of the deleted module. The only way to delete gates or nets is by Python commands.
 
-## 7. Search Module
+## 7. search module
 
 To find a specific module, a filter can be applied to the tree. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only modules matching the text in the search bar and the parent modules are shown in the tree. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
 
-## 8. Toggle Expand / Collapse
+## 8. toggle expand / collapse
 
 When using this toggle button the tree gets either expanded so that all (module / gate / net) items become visible or collapsed to the top module.
 
-## 9. To Clipboard
+## 9. to clipboard
 
 The user can select to copy either the items name, id, or type (if applicable) to the clipboard. He can also copy an expression in Python code to access that item to clipboard.
 
-## 10. Add Child Module
+## 10. add child module
 
 Opens an input dialog and creates a new empty module with the chosen name as the child of the selected module.
 
-## 11. To Selection
+## 11. to selection
 
 The user can decide to add the current (module / gate / net) item to an existing selection (if any) or to replace the current selection with the chosen item.
 
-## 12. Move to Module
+## 12. move to module
 
 Opens a module selection dialog and moves the selected (module / gate / net) item as child to the chosen module.
 
-## 13. To Grouping
+## 13. to grouping
 
 The options are either to add the selected (module / gate / net) item to a new grouping - thus removing the previous assignment if any - or to remove any grouping assignments. When adding a grouping selection dialog opens and lets the user chose an existing group or create a new one.
 
-## 14. Focus in View
+## 14. focus in view
 
 Focus on selected item in the [Graph View](Graph-View) if the current view contains (module / gate / net) item.
 
-## 15. Isolate in View
+## 15. isolate in view
 
 Creates a new view containing the selected (module / gate / net) in the [Graph View](Graph-View). If used on net all source and destination gates connected to that net will be shown in the new view as well. The new view is also added to the list of the [Views Widget](Views-Widget).

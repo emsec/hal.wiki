@@ -2,7 +2,7 @@ The **graph algorithm** plugin provides several algorithms used in graph theory 
 
 The `graph_algorithm` plugin is built by default and can be excluded from the build process using the `-DPL_GRAPH_ALGORITHM=0` flag in the `cmake` command.
 
-# Converting a Netlist to a Graph
+# Converting a netlist to a graph
 
 Converting a HAL netlist into a netlist graph is straight-forward using the `NetlistGraph.from_netlist` function. It will automatically translate all gates into vertices and all nets into edges and return a `NetlistGraph` object to operate on.
 
@@ -19,7 +19,7 @@ num_v = graph.get_num_vertices()
 num_e = graph.get_num_edges()
 ```
 
-## Translating Between Vertices and Gates
+## Translating between vertices and gates
 
 The plugin comes with various short-hand functions to translate between gates and vertices. To convert vertices to gates, one can use `get_gate_from_vertex` and `get_gates_from_vertices`. For the inverse translation from gates to vertices, `get_vertex_from_gate` and `get_vertices_from_gates` may be used.
 
@@ -30,7 +30,7 @@ v = graph.get_vertex_from_gate(g0)                 # get a vertex ID correspondi
 vs = graph.get_vertices_from_gates({g0, g1, g2})   # get a list of vertex IDs corresponding to the given HAL gates
 ```
 
-## Creating User-Defined Edges
+## Creating User-Defined edges
 
 The user may opt to not convert all nets of the netlist to edges, for example because they want to create edges only between flip-flops that are connected through combinational logic to create a flip-flop abstraction of the netlist. In such a case, they can create a graph containing only the gates of the netlist as vertices, but no edges in between them at all, using `NetlistGraph.from_netlist_no_edges`. Then, the user can create only the desired edges using `add_edges` by providing either pairs of vertices or gates.
 
@@ -47,7 +47,7 @@ graph.delete_edges([(1, 3)])
 graph.delete_edges([(g0, g4)])
 ```
 
-# Executing Graph Algorithms
+# Executing graph algorithms
 
 So far, the `graph_algorithm` plugin implements algorithms to compute:
 * (strongly) connected components
@@ -55,7 +55,7 @@ So far, the `graph_algorithm` plugin implements algorithms to compute:
 * shortest paths
 * subgraphs
 
-## (Strongly) Connected Component
+## (Strongly) connected component
 
 To compute connected components or strongly connected components, `get_connected_components` may be used. It takes as argument the netlist graph object and `strong=False` for (weakly) connected components and `strong=True` for strongly connected components. It returns a list of components with each component being a list of vertices.
 
@@ -76,7 +76,7 @@ neighs_1 = graph_algorithm.get_neighborhood(graph, start_gates=[g2, g9], order=5
 neighs_2 = graph_algorithm.get_neighborhood(graph, start_vertices=[3, 7], order=3, direction=graph_algorithm.NetlistGraph.Direction.OUT, min_dist=2)
 ```
 
-## Shortest Paths
+## Shortest paths
 
 Either one or all shortest paths starting at a `from_gate` and leading to one or many `to_gates` can be computed using `get_shortest_paths` or `get_all_shortest_paths`. If multiple `to_gates` are given, one (or all) shortest path is returned for each of the `to_gates`. Instead of gates, vertices may also be provided. Furthermore, a direction must be specified similar to [Neighborhoods](Neighborhoods). A list of shortest paths is returned with each shortest path being a list of vertices.
 
@@ -99,5 +99,5 @@ sg3 = graph_algorithm.get_subgraph(graph, {g3, g4, g5})   # subgraph from a set 
 sg4 = graph_algorithm.get_subgraph(graph, [g3, g4, g5])   # subgraph from a list of gates
 ```
 
-## Additional Algorithms
+## Additional algorithms
 The `igraph` framework provides a rich set of other graph algorithms that have not yet been added to HAL. However, the `graph_algorithm` plugin can be easily extended since most of igraph's algorithms only require the graph object as input, which is already available from within the `NetlistGraph` object. Many of the other utility functions required to prepare the parameters for these not-yet-supported algorithms are also readily available.

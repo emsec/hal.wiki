@@ -1,6 +1,6 @@
 As HAL is still developed as a research tool (with limited resources at hand), we cannot guarantee flawless execution at all times. While our CI automatically checks for most types of bugs, some might slip through. So if you do want to help us further improving HAL, you can either try to fix bugs and crashes yourself (HAL is open-source after all), or provide us with a bug report comprising as many details as possible.
 
-# Sending Bug Reports
+# Sending bug reports
 Please send your bug report to [hal@csp.mpg.de](mailto:hal@csp.mpg.de) (in case of sensitive information) or report it via the public GitHub Issues. In both cases, it would be great if you could provide us with all the material we need to replicate the issue, e.g.:
 
 * your netlist

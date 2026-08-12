@@ -2,7 +2,7 @@
 
 To use the full capabilities of HAL, you can develop plugins yourself. Although we can use scripts to use the HAL API, sometimes the speed of C++ is necessary to achieve the desired performance. Here we show you how to develop plugins by implementing the example [hal-netlist-statistics](https://github.com/emsec/hal-netlist-statistics) plugin. Furthermore, we show how to include python bindings to the code.
 
-## The Netlist Statistics Plugin
+## The netlist statistics plugin
 
 The plugin we will count all gate types that within a netlist. Our goal is to get the following output for the [fsm.v](https://github.com/emsec/hal/examples/fsm.v) file:
 ```
@@ -18,7 +18,7 @@ The plugin we will count all gate types that within a netlist. Our goal is to ge
 
 Here you can see that the netlist contains 9 `BUF` gates, 4 `LUT6` gates, and 1 `LUT2` gate beside other elements.
 
-### Quick Start
+### Quick start
 In order to set-up a new plugin `cd` to you development directory and run `<pathToHAL>/tools/new_plugin.py <name>`.
 This will create all the required directories and files to start implementing your new plugin directly.
 
@@ -41,7 +41,7 @@ So let's start with adding content to these files.
 **Attention:** The actual repo contains several more files. These are necessary to implement a plugin that can be build either from within the [hal repo](https://github.com/emsec/hal) plugin directory or on a system with HAL installed. We elaborate a bit more on this in the section on writing the `CMakeLists.txt` file. 
 **In this tutorial we only consider the case of in hal source plugin development.**
 
-## The Plugin Class `plugin_netlist_statistics`
+## The plugin class `plugin_netlist_statistics`
 
 So let's start by implementing the code necessary to produce the output seen above. For this, we need the `plugin_netlist_statistics` class. Let us create both the header and source file.
 
@@ -218,7 +218,7 @@ for (const auto& it : ordered_gates)
 ```
 Finally we print out all gate types with its corresponding number of occurences and return the resulting string.
 
-## Adding python bindings
+## Adding Python bindings
 
 As HAL also brings a python shell for scripted analysis with it, you might want to expose your plugin to this environment. For this purpose, we use [pybind11](https://github.com/pybind/pybind11). The actual mapping is done in the `python/python_definitions.cpp` file.
 

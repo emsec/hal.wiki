@@ -14,7 +14,7 @@ The practical difference:
 
 Groupings are also a GUI feature: each one is assigned a color and its elements are highlighted accordingly in the [graph view](Graph-View), which makes them the standard way to make something visible while you work on it. See the [Groupings Widget](Groupings-Widget) for the interactive side of this. Because groupings are stored in the project, marks you make survive saving and reloading.
 
-# Grouping Information and Management
+# Grouping information and management
 
 A grouping can be created by calling `create_grouping` on the current netlist. The ID cannot be changed by the user and may only be read by calling the `get_id` function from Python. Read and write access to the name is provided by the `get_name` and `set_name` functions respectively. Some example Python code is given below:
 
@@ -31,7 +31,7 @@ g = netlist.get_grouping_by_id(3)                 # get the grouping with ID 3 f
 netlist.delete_grouping(g)                        # delete the grouping
 ```
 
-# Managing Gates, Nets, and Modules
+# Managing gates, nets, and modules
 
 Elements can be added to a grouping by calling `assign_gate`, `assign_net`, or `assign_module` and removed by using `remove_gate`, `remove_net`, or `remove_module`. Furthermore, the user can check whether an element is part of a grouping by resorting to `contains_gate`, `contains_net`, and `contains_module`. Finally, a list of contained elements is returned by the functions `get_gates`, `get_nets`, and `get_modules`. All these functions also exist in a variant that takes or returns the ID of the respective element(s) instead of the object itself, named with a `_by_id` suffix for the assign, remove, and contains functions (`assign_gate_by_id`, `remove_net_by_id`, `contains_module_by_id`, ...) and as `get_gate_ids`, `get_net_ids`, and `get_module_ids` for retrieval. A short example is given below:
 
@@ -50,7 +50,7 @@ Each gate, net, and module always known what grouping it resides in. Hence, by c
 gate = netlist.get_gate_by_id(1)                  # get the gate with ID 1
 g = gate.get_grouping()                           # get the grouping of that gate
 ```
-# A Typical Use
+# A typical use
 
 Groupings pair naturally with a filter over the netlist: select a candidate set programmatically, then look at it in the GUI.
 

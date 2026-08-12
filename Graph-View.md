@@ -8,7 +8,7 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 ![Graph View Overview](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_overview.png)
 
-## Gate Information
+## Gate information
 
 [Gates](https://github.com/emsec/hal/wiki/Gate) display their name, their type, their input pins and their output pins.
 
@@ -16,12 +16,12 @@ The **Graph View** shows the visual representation of the [netlist](https://gith
 
 The name can be changed by using the action _Change gate name_ in the context menu that opens when right clicking a gate in the **Graph View**.
 
-### Gate Context Menu
+### Gate context menu
 Apart from graph view specific actions like [highlighting successors](https://github.com/emsec/hal/wiki/Graph-View#Assign-groupings-to-predecessors-or-successors) the context menu for gates is very similar to the context menu for gates in [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget). If plugins offer actions especially for gates these actions will be listed as well.
 
 ![Gate Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/gate_ctx.png)
 
-## Module Information
+## Module information
 
 [Modules](https://github.com/emsec/hal/wiki/Module) display their name, their type, their input ports and their output ports. For better distinction, a module color is automatically assigned to the graphical entity representing the module.
 
@@ -29,32 +29,32 @@ Apart from graph view specific actions like [highlighting successors](https://gi
 
 The name and type can be changed by using the action _Change module name_ / _Change module type_ in the context menu that opens when right clicking a module in the **Graph View**. The color can be changed in the [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget) via the action _Change module color_.
 
-### Module Context Menu
+### Module context menu
 Apart from graph view specific actions like [highlighting successors](https://github.com/emsec/hal/wiki/Graph-View#Assign-groupings-to-predecessors-or-successors) the context menu for modules is very similar to the context menu for modules in [Modules Widget](https://github.com/emsec/hal/wiki/Module-Widget). If plugins offer actions especially for modules these actions will be listed as well.
 
 ![Module Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_ctx.png)
 
-## Add Nodes
+## Add nodes
 
 A right click on the background of the **Graph View** opens a context menu to add gates or modules to the current graph view. The context menu might also comprise plugin contributions for the entire netlist.
 
 ![Graph View Context Menu](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view_ctx.png)
 
-## Move Nodes
+## Move nodes
 
 Selected modules and gates can be moved to non occupied grid points with the view by drag'n drop. As soon as the drag starts the color of a transparent rectangular shadow will indicate whether the selection can be moved to the aimed position (green) or not (red). It is also possible to move a single node to an occupied grid point thus swapping the position of the two nodes when pressing the move/swap modifier key during drag'n drop. This key is <key>Alt</key> on default but can be changed to <key>Ctrl</key> or <key>Shift</key> in the 'Graph View' [settings](https://github.com/emsec/hal/wiki/settings).
 
 ![Move Nodes](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/move.png)
 
-## Comment Speech Bubbles
+## Comment speech bubbles
 
 Comment annotations made to the node ([see also](https://github.com/emsec/hal/wiki/Selection-Details-Widget#12-comments)) will be indicated by semi transparent speech bubbles showing the date of the last comment. Double click on the speech bubble opens an overlay where the comments can be added, modified or deleted. Clicking on graph view closes the overlay.
 
-## Render Policy
+## Render policy
 
 Many actions like adding or removing nodes from a view or moving nodes to a different grid point require new rendering calling the layout routine. Although rendering is done by multi-threaded process using all available cores it may take significant time for a huge netlist. Having that in mind the layout routine will not be called by default for minor changes like changing a modules name or type. That behavior can be changed in [settings](https://github.com/emsec/hal/wiki/settings) → 'Graph View' by setting the checkmark to 'Invoke Layout on Every Change'.
 
-# Graph View Controls
+# Graph view controls
 
 This section describes some basic controls which are used to interact with the tabbed **Graph View** such as modifying the camera or open and close tabs containing views.  
 
@@ -67,7 +67,7 @@ The name of the view displayed in the tab can be assigned by the user in the [Vi
 
 ## Open, switch and close views
 
-### Opening new Views
+### Opening new views
 
 New views can be created in several ways. To open a completely new view that shows the top module click the action [_New View_](https://github.com/emsec/hal/wiki/Views-Widget#create-new-view) in the toolbar of the [Views Widget](https://github.com/emsec/hal/wiki/Views-Widget).
 
@@ -75,23 +75,23 @@ Double clicking a module opens the unfolded module in a new view. Right clicking
 
 Each new view is added to the Views Widget and a new tab is created in the **Graph View**.  
 
-### Switching Views
+### Switching views
 
 Choose the desired tab in the tab bar on the top of the **Graph View** to switch to another view. Alternatively click the action [_Open View_](https://github.com/emsec/hal/wiki/Views-Widget#open-view) in the Views Widget toolbar or context menu.
 
-### Closing Views
+### Closing views
 
 Close a view by closing the tab on the top of the **Graph View**. The view is not lost but kept in the Views Widget. From there it can be reopened by right clicking it in the table and choosing the action _Open View_ in the context menu or the in the toolbar.
 
-## Camera Pan
+## Camera pan
 
 According to the default settings the camera in the **Graph View** can be moved by moving the mouse while simultaneously holding the <kbd>Shift</kbd> key and left click in the view. In the graph view page of the [settings](https://github.com/emsec/hal/wiki/settings) the 'Pan Scene Modifier' can be altered to <kbd>Alt</kbd> or <kbd>Ctrl</kbd>. On the same settings page there is also the option to enable pan by middle mouse button. By default the middle mouse butten is used for rubber band selection.
 
-## Zoom Level
+## Zoom level
 
 The zoom level of the **Graph View** can be adjusted by scrolling the mouse wheel. Alternatively pressing the shortcut <kbd>Ctrl</kbd> + <kbd>+</kbd> can be used to zoom in and the shortcut <kbd>Ctrl</kbd> + <kbd>-</kbd> to zoom out. The shortcuts for activating the zoom can be modified on the [settings](https://github.com/emsec/hal/wiki/settings) page 'Keybindings' → 'Graph'.
 
-## Select Elements
+## Select elements
 
 A [selection](https://github.com/emsec/hal/wiki/Selection) can be created using the mouse by left-clicking individual elements or dragging a rectangle around the desired components. It may also be expanded by pressing <kbd>CTRL</kbd> while selecting further netlist components.
 
@@ -138,7 +138,7 @@ In this example, `CLK_BUF_inst_inst` is the source and `FSM_sequential_STATE_REG
 
 ![Highlight predecessors or successors by distance](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/groupings6.png)
 
-# Moving Elements to Modules
+# Moving elements to modules
 
 To move elements to a module, select a single or multiple elements in the **Graph View** and right click on one of them. Choose the action _Move to module_ in the context menu that opens.
 
@@ -152,7 +152,7 @@ The **Graph View** will be updated and all selected elements will be condensed i
 
 The action _Move to module_ in the [Selection Details Widget](https://github.com/emsec/hal/wiki/Selection-Details-Widget) toolbar also offers a quick way to add the current selection to a new or existing module.  
 
-# Unfolding Modules
+# Unfolding modules
 
 To make all elements of a module visible in the current view, select a module in the **Graph View** and right click on it. Then choose the action _Unfold module_ in the context menu.
 
@@ -162,7 +162,7 @@ The **Graph View** will be updated and all elements assigned to the selected mod
 
 ![Unfold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_unfold2.png)
 
-# Folding Modules
+# Folding modules
 
 To condense all elements assigned to a module back to a single graphical entity, right click one element which is assigned to the module. Choose the action _Fold parent module_ in the context menu that opens.
 
@@ -172,7 +172,7 @@ The **Graph View** will be updated and all elements assigned to the parent modul
 
 ![Fold module completed](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/module_fold2.png)
 
-# Navigating the Graph
+# Navigating the graph
 
 By using the arrow keys on the keyboard it is possible to navigate through the graph element by element. To allow navigating first select a single gate or module in the graph. The pins/ports of that gate/module are now highlighted in the selection color cyan to indicate that the navigation feature is enabled and navigation towards the pins/ports is available. 
 
@@ -194,11 +194,11 @@ If the net connected to the starting pin/port of the navigation has multiple sou
 
 ![Selection Table](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/nav5.png)
 
-# Cone View
+# Cone view
 
 The Cone View allows the graph to be explored starting from a point of interest. The idea is that the Cone View only shows a small subset of gates, nets and modules at the start of exploring. By navigating to an element using the arrow keys the element will also be added to the view. Additionally its possible to add successors and predecessors to the view. Adding elements step by step that are connected to the starting point of the exploration slowly reveals the structure of the netlist and its components.
 
-## Opening a new Cone View
+## Opening a new cone view
 
 To open a new cone view first select a single or multiple elements of interest in the **Graph View**. Right click an element of the current selection and choose the action _Isolate in new view_ in the context menu that opens.
 

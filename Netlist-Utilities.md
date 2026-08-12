@@ -8,7 +8,7 @@ from hal_py import NetlistUtils
 
 The functions that remain here are worth knowing, because they implement structure detection that is tedious and error-prone to write by hand.
 
-# Path and Connectivity
+# Path and connectivity
 
 ## get_path
 Starting from a gate or net, traverse the netlist and return the gates reached, stopping at gates whose [gate type](Gate-Type) carries one of the given `GateTypeProperty` values. Unlike a traversal that always stops at sequential gates, you decide what counts as a boundary — flip-flops, RAMs, DSP blocks, or IO cells.
@@ -44,7 +44,7 @@ Get the nets connected to a specific subset of a gate's pins. Convenient when yo
 nets = NetlistUtils.get_nets_at_pins(gate, data_pins)
 ```
 
-# Structure Detection
+# Structure detection
 
 ## get_gate_chain
 Starting from a gate, follow a chain of identically-typed gates connected through the specified input and output pins, and return all gates in that chain. Carry chains and shift registers are the classic targets: finding them is a strong signal about word-level structure, since a carry chain implies an adder and its ordering reveals the bit order of the operands.
@@ -79,7 +79,7 @@ This is the representation that register-grouping techniques such as [dataflow a
 mapping, matrix = NetlistUtils.get_ff_dependency_matrix(netlist)
 ```
 
-# See Also
+# See also
 
 - [Decorators](Decorators) — netlist traversal, subgraph Boolean functions, and netlist modification
 - [Netlist Preprocessing](Netlist-Preprocessing) — cleanup passes such as buffer removal and unused LUT input removal, which are worth running on a freshly imported netlist before any structural analysis

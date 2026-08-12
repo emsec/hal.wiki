@@ -11,7 +11,7 @@ namespace hal
 }
 ```
 
-# Class / Struct Names
+# Class / struct names
 
 Classes and Structs are to be named following the guidelines of pascalCase. Class and Struct names have to start with their **first letter in uppercase**.
 
@@ -32,11 +32,11 @@ struct HLine
 
 ```
 
-# Variable Names
+# Variable names
 
 Variables are to be named following the guidelines of camelCase. Depending on the scope of the variable a prefix has to be used. 
 
-## Global Variables
+## Global variables
 
 Global variable names have to start with the character **g** and their **second letter capitalized**.
 
@@ -44,7 +44,7 @@ Global variable names have to start with the character **g** and their **second 
 extern NetlistRelay* gNetlistRelay;
 ```
 
-## Static Variables
+## Static variables
 
 Static variable names have to start with the character **s** and their **second letter capitalized**.
 
@@ -52,7 +52,7 @@ Static variable names have to start with the character **s** and their **second 
 static qreal sColorBarHeight;
 ```
 
-## Member Variables
+## Member variables
 
 Member variable names have to start with the character **m** and their **second letter capitalized**.
 
@@ -60,7 +60,7 @@ Member variable names have to start with the character **m** and their **second 
 QString mCurrentInput;
 ```
 
-## Local Variables
+## Local variables
 
 Local variable names have to start with their **first letter in lowercase**. The variable name should be kept **short** and if necessary **further explained in a comment**. 
 

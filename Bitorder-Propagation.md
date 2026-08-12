@@ -2,7 +2,7 @@ The **bitorder_propagation** plugin recovers the bit order of [module pin groups
 
 > This plugin is **not built by default**. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` or `-DPL_BITORDER_PROPAGATION=ON`, see [Building HAL](Building-HAL).
 
-# Why This Matters
+# Why this matters
 
 Recovering a register tells you that 32 flip-flops belong together. It does not tell you *which one is bit 0*.
 
@@ -34,7 +34,7 @@ known_orders = bitorder_propagation.propagate_bitorder(netlist, src, dst)
 
 `propagate_bitorder` returns a dict mapping each `(module, pin group)` to a dict from [net](Net) to bit index — containing both the newly derived orders and the ones already known — or `None` on failure. Overloads accept lists of sources and destinations to resolve several groups in one run.
 
-## Applying the Result
+## Applying the result
 
 Propagation computes the bit order but does not by itself rearrange anything. `reorder_module_pin_groups(ordered_module_pin_groups)` takes the returned mapping and reorders the actual pin groups in the netlist to match, returning `True` on success.
 
@@ -44,19 +44,19 @@ bitorder_propagation.reorder_module_pin_groups(known_orders)
 
 After this, the pin groups are in the correct order, and word-level tooling built on them — for example `BooleanFunctionDecorator.get_boolean_function_from(pin_group)`, see [Decorators](Decorators) — yields correct multi-bit variables.
 
-## Further Functions
+## Further functions
 
 `propagate_module_pingroup_bitorder(src, dst, enforce_continuous_bitorders=True)` is the lower-level entry point, taking the known indices directly as a mapping from nets to indices. Setting `enforce_continuous_bitorders=False` also permits orders with gaps, which is occasionally necessary when part of a bus is unused but generally worth leaving enabled, since a continuous order is a strong sanity check on the result.
 
 `export_bitorder_propagation_information(...)` writes out the information collected during a run, which is useful for inspecting why a particular order was or was not derived.
 
-# Practical Notes
+# Practical notes
 
 - **The anchor decides everything.** Propagation faithfully spreads whatever you give it, including a wrong order. Verify your starting point before trusting the output.
 - **Check for continuity.** A derived order that is not continuous usually indicates that the anchor or the pin grouping is off, rather than a genuinely sparse bus.
 - **Run it before word-level analysis**, not after. [Module identification](Module-Identification) benefits directly from correctly ordered operands.
 
-# See Also
+# See also
 
 - [Module](Module#managing-pin-groups) — pin groups and how they are managed
 - [Dataflow Analysis](Dataflow-Analysis) — recovers the registers whose pins get ordered

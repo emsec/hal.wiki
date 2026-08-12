@@ -16,7 +16,7 @@ This page is the complete index of what is included. To add your own, see [Creat
 | [Graph Algorithms](Graph-Algorithms) | Graph algorithms based on [igraph](https://igraph.org), operating on a netlist graph abstraction | `PL_GRAPH_ALGORITHM` | ✅ |
 | [Boolean Influence](Boolean-Influence) | Measure how much each input actually affects the output of a function | `PL_BOOLEAN_INFLUENCE` | ❌ |
 
-# Execution and Verification
+# Execution and verification
 
 The simulator is not a single plugin but a group of four, listed below in the order they take part in a simulation run. `PL_SIMULATOR` builds all of them together and is the flag you normally want; the individual flags exist for finer control. All four are documented on one page, [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer).
 
@@ -36,7 +36,7 @@ Other plugins in this category:
 | [Z3 Utilities](Z3-Utilities) | SMT solving via Z3, including formal equivalence checking | `PL_Z3_UTILS` | ✅ |
 | [Sequential Symbolic Execution](Sequential-Symbolic-Execution) | Symbolic execution spanning multiple cycles, including sequential gates | `PL_SEQUENTIAL_SYMBOLIC_EXECUTION` | ❌ |
 
-# Netlist Transformation
+# Netlist transformation
 
 | Plugin | Description | CMake flag | Default |
 | --- | --- | --- | :---: |
@@ -44,7 +44,7 @@ Other plugins in this category:
 | [Resynthesis](Resynthesis) | Decompose or re-synthesize combinational parts of a netlist onto a reduced gate set | `PL_RESYNTHESIS` | ❌ |
 | [Xilinx Toolbox](Xilinx-Toolbox) | Functions specifically designed to operate on Xilinx FPGA netlists | `PL_XILINX_TOOLBOX` | ❌ |
 
-# Input and Output
+# Input and output
 
 | Plugin | Description | CMake flag | Default |
 | --- | --- | --- | :---: |
@@ -58,7 +58,7 @@ Other plugins in this category:
 | [Genlib Writer](Gate-Library-Parsers-&-Writers) | Write gate libraries in the genlib format used by Berkeley ABC (`.genlib`) | `PL_GENLIB_WRITER` | ❌ |
 | [Gate Libraries](Gate-Library-Files) | The gate library definitions shipped with HAL | `PL_GATE_LIBRARIES` | ✅ |
 
-# User Interface
+# User interface
 
 | Plugin | Description | CMake flag | Default |
 | --- | --- | --- | :---: |
@@ -66,7 +66,7 @@ Other plugins in this category:
 | [Python Shell](Python-Shell) | Use the HAL Python API from the command line, without the GUI | `PL_PYTHON_SHELL` | ✅ |
 | [Dot Viewer](dot-graph-viewer) | Interactive display of Graphviz `.dot` files produced by other plugins | `PL_DOT_VIEWER` | ✅ |
 
-# Development and Testing
+# Development and testing
 
 These are not analysis tools and are of interest mainly to HAL developers.
 

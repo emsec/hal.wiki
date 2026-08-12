@@ -4,7 +4,7 @@ Several of the techniques published in the papers listed below are shipped with 
 
 For evaluating your own techniques, we also maintain a set of modern state-of-the-art benchmark circuits in a separate [repository](https://github.com/emsec/hal-benchmarks).
 
-# Using HAL for Publications
+# Using HAL for publications
 
 If you intend to use HAL for your project or publication but struggle getting started, please reach out to us before giving up. Despite our best efforts, it is impossible for us to maintain a fully up-to-date documentation and user guide for HAL given our schedules as researchers. Still, we want to make HAL as accessible as possible to research groups around the world.
 
@@ -23,7 +23,7 @@ You can also include the original [publication](http://eprint.iacr.org/2017/783)
 
 To get an overview on the challenges we set out to solve with HAL, feel free to watch our [talk](https://media.ccc.de/v/36c3-10879-hal_-_the_open-source_hardware_analyzer) at 36C3.
 
-# List of Publications Using HAL
+# List of publications using HAL
 
 HAL has been used in the context of numerous academic publications so far, some of them even made it into plugins that are now part of this repository. A non-exhaustive list of publications is provided below, please feel free to make us aware of any publication we might have missed.
 

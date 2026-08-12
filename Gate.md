@@ -4,7 +4,7 @@ Every gate is an *instance* of a [gate type](Gate-Type) taken from the netlist's
 
 Gates are the nodes of the netlist graph, and most analyses ultimately come down to asking two questions about them: *what does this gate compute?* and *what is it connected to?*
 
-# Gate Information and Management
+# Gate information and management
 
 Similar to all other netlist components in HAL, a gate comprises basic information such as an ID, a name, and a gate type that can be read and sometimes written using dedicated commands such as `get_id`, `get_name`, `set_name`, and `get_type`. A gate can be created by using `create_gate` on the netlist while specifying its [gate type](Gate-Type) and name. Furthermore, a gate can return the [module](Module) and the [grouping](Grouping) it is assigned to using `get_module` and `get_grouping`, and the [netlist](Netlist) it belongs to using `get_netlist`.
 
@@ -32,7 +32,7 @@ g = netlist.get_gate_by_id(3)   # get the gate with ID 3 from the netlist
 netlist.delete_gate(g)          # delete the gate
 ```
 
-# Gate Connections
+# Gate connections
 
 Each gate has multiple input, output, inout or internal pins that are potentially connected to a variety of nets. The user can retrieve the pins via its [gate type](Gate-Type). The net connected to a pin can be retrieved using `get_fan_in_net` and `get_fan_out_net` by providing either the pin itself or just its name. If required, the [endpoint](Endpoint) of a pin is accessible via `get_fan_in_endpoint` and `get_fan_out_endpoint`. A list of all connected nets or endpoints of the gate is also available via `get_fan_in_nets`, `get_fan_out_nets`, `get_fan_in_endpoints` and `get_fan_out_endpoints`. To check whether a specific net is connected to the gate, use `is_fan_in_net` and `is_fan_out_net`.
 
@@ -60,7 +60,7 @@ d_pred = g.get_predecessor("D")   # endpoint driving the "D" pin of a flip-flop
 
 Note that these functions traverse exactly one gate at a time. To follow a signal through a chain of combinational logic to the next flip-flop — which is usually what you actually want — use the traversal helpers described in [Decorators](Decorators) and [Netlist Utilities](Netlist-Utilities) instead of writing the loop yourself.
 
-# Boolean Functions
+# Boolean functions
 
 The function(s) implemented by a gate are defined by their Boolean function(s). Usually, these Boolean functions are specified by the gate type and not the gate itself. However, for FPGA netlists containing LUTs it is not sufficient to store the Boolean function solely with the gate type since different gates of the same LUT gate type may implement different functions. Therefore, the functions `get_boolean_function` and `get_boolean_functions` may be used to retrieve Boolean functions associated with a gate *and* its gate type. Hence we recommend always retrieving Boolean functions from individual gates and not gate types. For the LUT gate type, Boolean functions are automatically created from their initialization string and cached until this string changes. Additional Boolean functions may be added to a gate using `add_boolean_function`.
 
@@ -86,7 +86,7 @@ func = gate.get_resolved_boolean_function(o_pin, use_net_variables=True)
 
 For reconstructing the function of an entire subcircuit rather than a single gate, use the `SubgraphNetlistDecorator`, see [Decorators](Decorators) and the [Simple ALU](Simple-ALU) example project.
 
-# Configuration Data of LUTs and Flip-Flops
+# Configuration data of LUTs and Flip-Flops
 
 On FPGA netlists, LUTs carry a configuration string that determines what they compute, and flip-flops may carry an initial state. HAL stores this in the gate's [data container](Data-Container), but the exact category and identifier differ between gate libraries. `get_init_data` resolves this for you and returns the INIT data of a gate as a list of strings, using the information declared by the gate type's `InitComponent` (see [Gate Type](Gate-Type)). `set_init_data` writes it back.
 
@@ -96,7 +96,7 @@ init = gate.get_init_data()   # e.g. ["ABCD1234"] for a LUT4, empty list if the 
 
 Modifying the INIT data of a LUT changes the Boolean function that gate computes — which is exactly what you need for netlist manipulation experiments, and exactly what makes it dangerous to do by accident.
 
-# Physical Location
+# Physical location
 
 If the netlist was parsed from a source that carries placement information, gates may know where they physically sit on the die. `has_location` reports whether that data is present, `get_location` returns an `(x, y)` tuple, and `get_location_x` / `get_location_y` return the individual coordinates. The corresponding setters are `set_location`, `set_location_x`, and `set_location_y`.
 
@@ -107,7 +107,7 @@ if gate.has_location():
 
 Placement information is genuinely useful in reverse engineering: gates belonging to the same word-level structure are frequently placed close together, so physical proximity is an independent hint about logical grouping. Which data entries HAL reads the coordinates from is configured in the [gate library](Gate-Library) via `set_gate_location_data_category` and `set_gate_location_data_identifiers`.
 
-# Special Gates
+# Special gates
 
 Each gate library is required to provide dedicated gate types for VCC and GND. Instances of these gate types are connected to constant `1` or `0` signals and need to be marked as such by using `mark_vcc_gate` and `mark_gnd_gate`. This process can be reversed using `unmark_vcc_gate` and `unmark_gnd_gate`. Whether a gate is a VCC or GND gate can be determined using `is_vcc_gate` and `is_gnd_gate`. Marking gates as VCC or GND gates is usually taken care of by the [netlist parser](Netlist-Parsers-&-Writers) and should not be done by the user.
 

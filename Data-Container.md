@@ -10,7 +10,7 @@ In a netlist parsed from Verilog or VHDL, entries typically look like this:
 | --- | --- | --- | --- |
 | `generic` | `INIT` | `bit_vector` | `7F80` |
 
-# Accessing Data
+# Accessing data
 
 Data can be added using `set_data`, which takes the category, key, type, and value. A single entry is read back with `get_data`, which takes category and key and returns a `(type, value)` tuple. `has_data` checks whether an entry exists, and `delete_data` removes it. To retrieve everything at once, `get_data_map` returns a dict mapping `(category, key)` to `(type, value)`.
 
@@ -31,7 +31,7 @@ for (category, key), (data_type, value) in gate.get_data_map().items():
     print(f"{category}/{key} ({data_type}) = {value}")
 ```
 
-# LUT and Flip-Flop Configuration
+# LUT and Flip-Flop configuration
 
 On FPGA netlists, the configuration string that determines what a LUT computes is stored here — commonly under category `generic` and key `INIT`, though the exact location differs between gate libraries. Rather than hardcoding those strings, read them through [`Gate.get_init_data`](Gate#configuration-data-of-luts-and-flip-flops), which resolves the correct category and identifier from the gate type's `InitComponent`, see [Gate Type](Gate-Type).
 
@@ -42,7 +42,7 @@ gate.get_data("generic", "INIT")        # only correct if this library uses gene
 
 Be aware that writing to the INIT entry of a LUT changes the [Boolean function](Boolean-Function) that gate computes. HAL regenerates the function from the configuration string and caches it until the string changes.
 
-# Annotating Your Own Findings
+# Annotating your own findings
 
 Because data entries are serialized into the project's `.hal` file, the data container is a convenient place to record intermediate results of an analysis:
 

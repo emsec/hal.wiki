@@ -2,7 +2,7 @@
 
 You rarely call a parser or writer directly. HAL dispatches to the right one based on the **file extension**, both in the GUI and from the command line.
 
-# Shipped Parsers
+# Shipped parsers
 
 | Plugin | Extensions | Format |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ If you omit the gate library, HAL tries each library it knows and keeps the firs
 
 HAL's own project format (`.hal`) is handled separately by the netlist serializer, not by these plugins — see [Using HAL](Using-HAL#what-is-in-a-project-directory).
 
-# Shipped Writers
+# Shipped writers
 
 | Plugin | Extension | Purpose |
 | --- | --- | --- |
@@ -37,17 +37,17 @@ hal_py.NetlistWriterManager.write(netlist, "design.gexf")
 
 From the command line, a writer can be invoked directly through the options it registers; run `hal -h` to see which are available in your build.
 
-## Why Write a Netlist Out?
+## Why write a netlist out?
 
 The Verilog writer is what makes HAL a netlist *manipulation* framework rather than just a viewer. Because HAL's data model is fully writable, you can restructure a design — remove buffers, replace gates, insert or excise logic — and then export the result as a synthesizable netlist that other tools accept. This is the basis for netlist instrumentation, design patching, and hardware Trojan insertion studies, see [HAL in Academia](HAL-in-Academia).
 
 The GEXF writer serves a different purpose: it hands the netlist to general-purpose graph software (Gephi and similar) when you want visualizations or graph metrics that HAL's own [graph algorithms](Graph-Algorithms) plugin does not provide.
 
-# Which Formats Are Available in My Build?
+# Which formats are available in my build?
 
 Parsers and writers register themselves with HAL when their plugin is loaded, so the file dialog in the GUI only offers formats for which a plugin is present. If a format you expect is missing, the corresponding plugin was probably not built, see [Building HAL](Building-HAL).
 
-# See Also
+# See also
 
 - [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) — the equivalent for gate library files
 - [Creating a Netlist Parser](Creating-a-Netlist-Parser) / [Creating a Netlist Writer](Creating-a-Netlist-Writer) — adding your own format

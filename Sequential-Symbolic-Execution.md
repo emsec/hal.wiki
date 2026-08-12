@@ -2,7 +2,7 @@ The **sequential_symbolic_execution** plugin performs symbolic execution across 
 
 > This plugin is **not built by default**. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` or `-DPL_SEQUENTIAL_SYMBOLIC_EXECUTION=ON`, see [Building HAL](Building-HAL). It builds on [Z3](Z3-Utilities) and returns Z3 expressions rather than HAL Boolean functions.
 
-# Why This Matters
+# Why this matters
 
 Combinational reasoning has a hard boundary: the register. `SubgraphNetlistDecorator.get_subgraph_function` (see [Decorators](Decorators)) recursively composes gate functions and stops as soon as it reaches a flip-flop, because the value stored there depends on *when* you look.
 
@@ -36,13 +36,13 @@ Supplying known inputs and known word-level behavior is what makes this tractabl
 
 Because the C++ interface exposes Z3 types directly, consult the [Python API documentation](https://emsec.github.io/hal/pydoc/) for the exact signatures available in your build.
 
-# Practical Notes
+# Practical notes
 
 - **Bound the number of cycles.** Expression size grows with each unrolled cycle; the difference between 3 cycles and 30 is not linear.
 - **Pin down what you know.** Known inputs and substituted word-level operations are the difference between a tractable query and one that never returns.
 - **Restrict the subgraph.** Include only the gates relevant to the net you are asking about; everything else becomes a free variable that inflates the expression.
 
-# See Also
+# See also
 
 - [Z3 Utilities](Z3-Utilities) — simplification and equivalence checking on the resulting expressions
 - [Decorators](Decorators) — combinational subgraph functions, the single-cycle counterpart

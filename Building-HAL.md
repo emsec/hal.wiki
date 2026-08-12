@@ -4,7 +4,7 @@ There are no pre-built binaries — HAL must be built from source.
 
 > **Before you start:** only a subset of HAL's plugins is built by default, and several of the ones used throughout this wiki and by the [example projects](Example-Projects) are opt-in. Unless you have a reason not to, build with `-DBUILD_ALL_PLUGINS=ON` so that everything is available. See [Provided Plugins](Provided-Plugins) for what exists and [CMake Options](#cmake-options) below for how to select it.
 
-# Build Instructions
+# Build instructions
 
 ## Ubuntu 22.04 and 24.04
 
@@ -83,7 +83,7 @@ Add the two `export` lines to your `~/.bashrc` if you do not want to repeat them
 - **The GUI does not appear and HAL reports that it cannot open the display.** The Windows firewall commonly blocks the X server. See this [Stack Overflow discussion](https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2) for how to allow it through.
 - **Nothing works and you are out of patience.** Upgrading the installation to WSL 2 removes the need for an X server entirely. Running Ubuntu in a virtual machine is another way out.
 
-# Verifying Your Build
+# Verifying your build
 
 From within the `build` folder:
 
@@ -93,7 +93,7 @@ From within the `build` folder:
 
 HAL's built-in gate libraries are copied into `build/share/hal/gate_libraries` and are picked up automatically from there.
 
-# CMake Options
+# CMake options
 Using the CMake build system, your HAL build can be configured quite easily (by adding `-D<OPTION>=ON` to the cmake command).
 Here is a selection of the most important options:
 - `BUILD_ALL_PLUGINS`: all-in-one option to build all available plugins, overrides the options for individual plugins. **Recommended**, in particular if you want to follow the [example projects](Example-Projects).
@@ -106,7 +106,7 @@ This also builds all tests of plugins that are built.
 
 If you do not specify `CMAKE_BUILD_TYPE`, it defaults to `Release`. Supported build types are `Debug`, `Release`, `RelWithDebInfo`, `MinSizeRel`, and `Perf`.
 
-## Which Plugins Are Built by Default?
+## Which plugins are built by default?
 
 Roughly half of them. [Provided Plugins](Provided-Plugins) lists every plugin with its individual CMake flag and whether it is built by default.
 
@@ -114,7 +114,7 @@ If a plugin you expect is missing from the [Plugin Manager](Plugin-Management) i
 
 # Troubleshooting
 
-## Notes on ABC (Mandatory on M1 Macs)
+## Notes on ABC (mandatory on M1 Macs)
 To speed up the build process, you may install ABC at a location of your choice and provide the path to CMake or put in a standard path like (`/usr/local/lib/`).
 **Important:** To ensure correct execution of ABC from within HAL, we had to modify some buffer sizes because Boolean functions generated in HAL can be quite large. Hence, make sure to adjust the buffer in `abc/src/base/ver/verStream.c` as shown below:
 

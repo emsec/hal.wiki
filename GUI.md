@@ -2,7 +2,7 @@ The HAL GUI provides an easy interface for users to interact with the netlist. I
 
 ![GUI](https://github.com/emsec/hal/blob/master/wiki_images/gui_overview/gui.png)
 
-# Docking System
+# Docking system
 
 The left, right and bottom border of the HAL GUI provide buttons with the names of the widgets being written on. Click on one of these buttons to toggle their visibility. Click and drag the buttons to one of the borders to change their positions inside the HAL GUI. Each widget can be detached to form a separate windows instead of being incorporated in the docking system. To achieve this click the button in the top right corner of each widget. The detached windows offers a button in the same position to reattach it back into the docking system.  
 
@@ -20,7 +20,7 @@ See [here](Selection) for more information on selections.
 
 One of the key aspects of the GUI is the concept of views. A single view visualizes a subset of the [netlist's](Netlist) [gates](Gate), [nets](Net) and [modules](Module). The GUI can hold multiple views with each view showing a different subset of the netlist's components. For example, one view can show the complete netlist with all components present while another view only shows a couple of gates. It's possible to create these views, switch between them and modify them. Views are an important part of the [Graph View](Graph-View). For optimal use of views check the Graph View article [here](Graph-View).
 
-## User Interactions
+## User interactions
 
 Most interactions with the GUI are tracked internally. This allows the user to revert these actions by clicking the undo button on the upper left. These interactions include, among other things, [grouping](https://github.com/emsec/hal/wiki/Grouping) assignments, selecting elements in the [Graph View](Graph-View) and creating new [modules](Module). The user can record user interactions with macros by selecting _Macros > Start Recording_ in the menu bar. After selecting _Macro > Stop recording_ in the menubar, the recorded macro will be saved as an `.xml` file. Macros can be played by selecting _Macros > Play Recording_ in the menu bar. In case that HAL crashes, the user interactions are dumped into a file in the HAL directory (`build/bin`). This file is useful in combination with the netlist for the developers to reproduce the crash.
 
@@ -28,7 +28,7 @@ Most interactions with the GUI are tracked internally. This allows the user to r
 
 The GUI is comprised of multiple widgets each with a specific purpose for helping the hardware reverse engineering process. Each paragraph below describes one of the available widgets. To see in-depth descriptions follow the linked wiki pages. 
 
-## Graph View
+## Graph view
 
 The **Graph View** displays the [netlist's](https://github.com/emsec/hal/wiki/Netlist) components as a graph and offers several ways to interact with them. It allows to [create modules](https://github.com/emsec/hal/wiki/Graph-View#moving-elements-to-modules) as well as to [fold](https://github.com/emsec/hal/wiki/Graph-View#folding-modules) and [unfold](https://github.com/emsec/hal/wiki/Graph-View#unfolding-modules) them. [Groupings](https://github.com/emsec/hal/wiki/Grouping) can be [viewed and edited](https://github.com/emsec/hal/wiki/Graph-View#groupings). [The navigation feature](https://github.com/emsec/hal/wiki/Graph-View#navigating-the-graph) offers an easy way to follow a path through the graph on an element by element basis. Additionally the [Cone View](https://github.com/emsec/hal/wiki/Graph-View#cone-view) can reveal elements step by step that are connected to a starting point of interest to explore the graph and slowly reveal the structure of the netlist and its components.
 
@@ -36,7 +36,7 @@ See [here](Graph-View) for more detailed descriptions on the features offered by
 
 ![Graph View](https://github.com/emsec/hal/blob/master/wiki_images/graph_view/graph_view.png)
 
-## Views Widget
+## Views widget
 
 The **Views Widget** provides an overview of all existing [views](https://github.com/emsec/hal/wiki/View). From within the widget, new views can be created and old ones can be (re)opened in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), duplicated, have their name changed, searched, and deleted.
 
@@ -44,7 +44,7 @@ See [here](Views-Widget) for more detailed descriptions on the features offered 
 
 ![View Manager Location](https://github.com/emsec/hal/blob/master/wiki_images/views_widget/views_widget.png)
 
-## Modules Widget
+## Modules widget
 
 The **Module Widget** illustrates the netlist's module hierarchy as a tree. The widget features helpful actions including, but not limited to, adding a child module or changing the module's displayed color.
 
@@ -52,7 +52,7 @@ The **Module Widget** illustrates the netlist's module hierarchy as a tree. The 
 
 See [here](Module-Widget) for more detailed descriptions on the features offered by the Module Widget.
 
-## Groupings Widget
+## Groupings widget
 
 The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
 
@@ -60,7 +60,7 @@ See [here](Groupings-Widget) for more detailed descriptions on the features offe
 
 ![Groupings Widget](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_widget.png)
 
-## Selection Details Widget
+## Selection details widget
 
 The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical list](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-list) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
 
@@ -68,7 +68,7 @@ See [here](Selection-Details-Widget) for more detailed descriptions on the featu
 
 ![Selection Details Widget](https://github.com/emsec/hal/blob/master/wiki_images/selection_details/selection_details.png)
 
-## Python Editor Widget
+## Python editor widget
 
 The **Python Editor Widget** provides a light weight code editor for developing Python scripts. From within the widget, multiple scripts can be opened, edited, run and saved. The editor behaves like a standard text editor with functions like undo, copy and past but also supports some quality of life features such as auto indent, simple syntax highlighting, a code minimap as well as auto completion to some extent.
 
@@ -76,7 +76,7 @@ See [here](Python-Editor-Widget) for more detailed descriptions on the features 
 
 ![Python Editor](https://github.com/emsec/hal/blob/master/wiki_images/python_editor/py_editor.png)
 
-## Python Console Widget
+## Python console widget
 
 The **Python Console Widget** provides an interactive console in which python code can be executed. The python console is connected to the hal python environment so that the [Python Core API](https://emsec.github.io/hal/pydoc/hal_py.html) and [Python GUI API](https://github.com/emsec/hal/wiki/Python-GUI-API) are accessible. Code completion and code suggestion via <kbd>Tab</kbd> are also supported to some extent.
 
@@ -84,7 +84,7 @@ See [here](Python-Console-Widget) for more detailed descriptions on the features
 
 ![Python Console](https://github.com/emsec/hal/blob/master/wiki_images/python_console/python_console.png) 
 
-## Log Widget
+## Log widget
 
 The **Log Widget** provides a live view of the HAL log. The information is split up into different channels depending on their category like _core_, _python_ or _gui_. The information can be filtered by selecting either a specific channel or the _all_ category in the drop-down list at the top left corner of the widget. The widget does not show channels in which nothing has been logged yet, so new channels may appear while using HAL.
 

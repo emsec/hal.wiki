@@ -2,7 +2,7 @@ The HAL **core** is the C++ library at the heart of HAL. It holds the [netlist](
 
 This section of the wiki describes the data model the core exposes. It is worth reading once in order, because almost everything you will do in HAL — visually or in Python — is expressed in terms of these few objects.
 
-# The Data Model
+# The data model
 
 HAL's netlist model deliberately mirrors how hardware is actually built, so that what you learn about a design can be written back into the model:
 
@@ -24,7 +24,7 @@ Two structural rules explain most of the API:
 
 **Structure is something you add, not something you get.** A netlist recovered from hardware arrives flat: every gate sits in the top module, no gate has a meaningful name, and no hierarchy exists. [Modules](Module) and [groupings](Grouping) are the two mechanisms for recording what you figure out — modules for structure you believe in, groupings for hypotheses you are still testing.
 
-# Two Layers of Functionality
+# Two layers of functionality
 
 The core deliberately keeps the netlist classes small. Anything that is a convenience, an algorithm, or an analysis lives outside of them:
 
@@ -33,7 +33,7 @@ The core deliberately keeps the netlist classes small. Anything that is a conven
 
 If you find yourself writing a loop that walks the graph, check [Decorators](Decorators) and [Netlist Utilities](Netlist-Utilities) first — the operation you need has likely already been implemented and tested.
 
-# Using the Core
+# Using the core
 
 All of this functionality is available from both C++ and Python. The Python bindings cover nearly the entire core API and are what most users work with:
 

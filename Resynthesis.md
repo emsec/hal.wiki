@@ -2,7 +2,7 @@ The **resynthesis** plugin rewrites parts of a [netlist](Netlist) into a differe
 
 > This plugin is **not built by default**. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` or `-DPL_RESYNTHESIS=ON`, see [Building HAL](Building-HAL). Re-synthesis additionally requires **Yosys** to be installed and available on your system; decomposition does not.
 
-# Why This Matters
+# Why this matters
 
 The gate library a design was synthesized for is a poor basis for analysis. Vendor libraries contain hundreds of cells — `AOI221`, `MUX4`, `FA1` — chosen for area and timing, not for comprehensibility, and each carries its own pin naming and Boolean function. Two circuits computing the same thing can look entirely different simply because the synthesizer picked different cells.
 
@@ -50,20 +50,20 @@ All except `resynthesize_gate` return the number of re-synthesized gates, or `No
 
 The distinction between the gate-wise and subgraph variants matters. Handling gates individually preserves the boundaries between them, so the result maps one-to-one back onto the original. Treating them as a subgraph lets Yosys optimize *across* those boundaries, which produces a smaller and often much clearer circuit — but the correspondence to the original gates is gone.
 
-## The Target Library
+## The target library
 
 The target library must be a subset of the netlist's own [gate library](Gate-Library), because the resulting gates have to remain instantiable in the same netlist. In practice you construct a reduced library containing only the cells you want to see in the output — typically a basic set such as inverter, AND, OR, and XOR.
 
 Because Yosys needs the library in `genlib` format, the [genlib writer](Gate-Library-Parsers-&-Writers) plugin is what makes this path work.
 
-# Practical Notes
+# Practical notes
 
 - **Copy first.** Both mechanisms modify the netlist in place and discard the original gates by default.
 - **Decompose before you re-synthesize.** Decomposition is free and often enough on its own; reach for Yosys only when you actually need mapping onto a specific cell set.
 - **Expect gate counts to grow.** A compound cell decomposed into elementary gates becomes several gates. This is the intended trade: more gates, simpler gates.
 - **Re-synthesis is slow**, since it spawns an external process per invocation. Prefer the batch variants over calling the single-gate function in a loop.
 
-# See Also
+# See also
 
 - [Netlist Preprocessing](Netlist-Preprocessing) — lighter-weight cleanup passes such as buffer removal
 - [Gate Library](Gate-Library) — constructing the reduced target library

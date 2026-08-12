@@ -1,16 +1,14 @@
 The _FSM_ [example project](Example-Projects) is the smallest netlist shipped with HAL and the recommended starting point. It is small enough to display completely in the [graph view](Graph-View) and to understand gate by gate, which makes it a good playground for getting used to the GUI and the Python API before moving on to designs where manual inspection stops working.
 
-# The Circuit
+# The circuit
 
 The netlist implements a stand-alone finite state machine with 21 gates and 27 nets, built from HAL's `example_library`:
 
-| | |
-| --- | --- |
-| Inputs | `CLK`, `INPUT_0` … `INPUT_4` |
-| Outputs | `OUTPUT_0`, `OUTPUT_1` |
-| State register | 2 flip-flops (`FFR`) |
-| Transition logic | 4× `LUT6`, 1× `LUT2`, 1× `LUT1` |
-| Output logic | 2× `MUX` |
+- **Inputs** — `CLK`, `INPUT_0` … `INPUT_4`
+- **Outputs** — `OUTPUT_0`, `OUTPUT_1`
+- **State register** — 2 flip-flops (`FFR`)
+- **Transition logic** — 4× `LUT6`, 1× `LUT2`, 1× `LUT1`
+- **Output logic** — 2× `MUX`
 
 Unlike a netlist recovered from real hardware, this project already has its hierarchy annotated. The [Modules Widget](Module-Widget) shows the three functional blocks of the FSM as separate [modules](Module):
 
@@ -20,7 +18,7 @@ Unlike a netlist recovered from real hardware, this project already has its hier
 
 This is exactly the structure you would have to recover yourself in a real analysis, and it is what the FSM solver needs as input.
 
-# Included Scripts
+# Included scripts
 
 The project ships with two scripts in its `py/` folder, available from the [Python Editor](Python-Editor-Widget):
 
@@ -64,7 +62,7 @@ dot -Tpng -ofsm.png fsm.dot
 
 ![FSM State Graph](https://github.com/emsec/hal/blob/master/wiki_images/examples/fsm.png)
 
-# Things to Try
+# Things to try
 
 - Select a `LUT6` in the [graph view](Graph-View) and look at its Boolean function in the [Selection Details Widget](Selection-Details-Widget).
 - Follow a net from an input port through the transition logic into the state register using the [cone view](Graph-View#cone-view).

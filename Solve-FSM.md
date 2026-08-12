@@ -2,7 +2,7 @@ The **solve_fsm** plugin extracts the state transition graph of a finite state m
 
 The plugin is **built by default**, see [Building HAL](Building-HAL).
 
-# Why This Matters
+# Why this matters
 
 Controllers are where a design's behavior is decided. A datapath tells you what operations exist; the FSM driving it tells you *when* they happen — the protocol, the handshake, the sequence of rounds, the condition that unlocks something. Recovering it usually tells you more about a design's purpose than anything else you can extract.
 
@@ -10,7 +10,7 @@ Synthesis leaves nothing of that structure behind. The states become bit pattern
 
 FSM structure is also a target for obfuscation, so being able to recover it is what lets you evaluate such schemes, see [HAL in Academia](HAL-in-Academia).
 
-# What You Have to Provide
+# What you have to provide
 
 The plugin does **not** find the FSM for you. You must supply two sets of gates:
 
@@ -50,13 +50,13 @@ for state, successors in transitions.items():
         print(f"{state} -> {successor} when {condition}")
 ```
 
-## Brute Force Variant
+## Brute force variant
 
 `solve_fsm_brute_force(nl, state_reg, transition_logic, graph_path="")` explores the state space exhaustively instead of using the SAT solver. It takes the same gate sets but no initial state or timeout.
 
 Use it as a cross-check on a small FSM, or when the symbolic approach struggles. It becomes impractical quickly, since the cost grows exponentially with the width of the state register.
 
-## Rendering the Graph
+## Rendering the graph
 
 If `graph_path` is set, the plugin writes the state transition graph as a DOT file. You can view it with the [dot viewer](dot-graph-viewer) plugin, or convert it outside of HAL:
 
@@ -66,13 +66,13 @@ dot -Tpng -ofsm.png fsm.dot
 
 `generate_dot_graph(state_reg, transitions, graph_path, max_condition_length=128, base=10)` produces the same output from a transition dict you already have. `max_condition_length` caps how much of each transition condition is printed — worth lowering when conditions are long enough to make the graph unreadable, and `base` controls the numeric base used for state labels (10 by default, 16 is often more readable for wide state registers).
 
-# Practical Notes
+# Practical notes
 
 - **Get the two gate sets right.** Including unrelated combinational logic in `transition_logic` inflates the search; omitting relevant gates yields a wrong graph. Isolating the candidate FSM into [modules](Module) first makes this manageable.
 - **Watch the state count.** A state register wider than about 16 bits may have far more reachable states than you can read in a graph. Consider whether you really found a state register or a counter.
 - **Unreachable states are informative.** States that never appear in the result are dead code — or, in an obfuscated design, deliberately planted decoys.
 
-# See Also
+# See also
 
 - [FSM](FSM) — the example project demonstrating this plugin end to end
 - [Dataflow Analysis](Dataflow-Analysis) — recovering the register candidates to feed in

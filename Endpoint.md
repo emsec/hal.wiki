@@ -2,7 +2,7 @@ An **endpoint** represents the point where a [net](Net) connects to a [gate](Gat
 
 Endpoints exist because "gate A is connected to gate B" is rarely enough information. What you usually need to know is *through which pin*: a net arriving at a flip-flop's clock pin means something entirely different from the same net arriving at its data or reset pin. An endpoint is the triple (gate, pin, net) that captures this, and it is why HAL's traversal functions return endpoints rather than plain gates.
 
-# Endpoint Information
+# Endpoint information
 
 New endpoints can only be created by assigning new sources and destinations to nets, see [Net](Net). Access to the gate, pin, and net is provided by `get_gate`, `get_pin`, and `get_net`. To figure out whether an endpoint is a source or a destination, the functions `is_source_pin` and `is_destination_pin` are provided. All of these are also available as read-only properties (`gate`, `pin`, `net`, `source_pin`, `destination_pin`).
 
@@ -17,7 +17,7 @@ print(e.get_net().get_name())           # print the name of the connected net
 e.is_source_pin()                       # returns True
 ```
 
-# Working With Endpoints
+# Working with endpoints
 
 Endpoints are returned by the traversal functions of [gates](Gate) (`get_predecessors`, `get_successors`, `get_fan_in_endpoints`, `get_fan_out_endpoints`) and [nets](Net) (`get_sources`, `get_destinations`). Filtering them by pin type is one of the most useful operations in HAL, because it lets you distinguish a signal's *role* from its mere presence:
 

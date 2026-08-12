@@ -11,7 +11,7 @@ sub = hal_py.SubgraphNetlistDecorator(netlist)
 
 Most decorator functions return `None` on failure and log the reason to the [log](Log-Widget), so check the return value before using it.
 
-# Netlist Traversal Decorator
+# Netlist traversal decorator
 
 `NetlistTraversalDecorator(netlist)` answers the question "what do I reach from here?" — the operation you perform constantly when following a signal through a design. Its central idea is that traversal should stop at *meaningful* gates rather than at every gate, so that the combinational logic between two registers does not obscure the structure you are looking for.
 
@@ -59,7 +59,7 @@ path = trav.get_shortest_path(start_gate, end_gate, True)
 dist = trav.get_shortest_path_distance(start_gate, end_gate, True)
 ```
 
-# Subgraph Netlist Decorator
+# Subgraph netlist decorator
 
 It is often desirable to generate a Boolean function that is made up of multiple interconnected combinational gates. For this purpose, instantiate a `SubgraphNetlistDecorator` on the netlist and use its `get_subgraph_function` method. It takes a [module](Module) or a list of gates plus the output net whose function you want, and recursively composes the Boolean functions of all combinational gates in between. See the respective [Python documentation](https://emsec.github.io/hal/pydoc/subgraph_netlist_decorator.html#hal_py.SubgraphNetlistDecorator.get_subgraph_function).
 
@@ -87,7 +87,7 @@ sub_nl = sub.copy_subgraph_netlist(module)
 
 The [Simple ALU](Simple-ALU) example project walks through using this decorator end to end.
 
-# Boolean Function Decorator
+# Boolean function decorator
 
 `BooleanFunctionDecorator(bf)` and its static helpers bridge between the netlist and the symbolic world of [Boolean functions](Boolean-Function).
 
@@ -102,7 +102,7 @@ This is what makes word-level reasoning possible: once inputs and outputs are 8-
 
 `substitute_power_ground_nets(nl)` and `substitute_power_ground_pins(g)` replace variables corresponding to constant nets or power/ground pins with the constants `0` and `1`. Applying this before simplification often collapses a function dramatically, because tie-offs are extremely common in synthesized netlists.
 
-# Boolean Function Net Decorator
+# Boolean function net decorator
 
 `BooleanFunctionNetDecorator(net)` translates between nets and the variables that represent them. `get_boolean_variable` returns the variable for a net and `get_boolean_variable_name` its name, while the static `get_net_from(netlist, var)` goes back the other way.
 
@@ -113,7 +113,7 @@ net = hal_py.BooleanFunctionNetDecorator.get_net_from(netlist, var)
 
 Use this instead of parsing `net_[ID]` strings yourself. It is the supported way to map a solver result or a simplified function back onto concrete nets in the design.
 
-# Netlist Modification Decorator
+# Netlist modification decorator
 
 `NetlistModificationDecorator(netlist)` collects operations that restructure a netlist while keeping it consistent.
 

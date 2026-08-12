@@ -22,7 +22,7 @@ The plugin contributes three command line options to the `hal` executable, see [
 
 The script path must exist and end in `.py`, otherwise HAL reports an error and aborts.
 
-# You Have to Load the Netlist Yourself
+# You have to load the netlist yourself
 
 > **This is the most important difference to the GUI.** In the [Python Console](Python-Console-Widget) and [Python Editor](Python-Editor-Widget) of the GUI, the variables `netlist` and `gui` are predefined. In the standalone shell they are **not**.
 
@@ -42,7 +42,7 @@ netlist = hal_py.NetlistFactory.load_netlist("design.v", "NangateOpenCellLibrary
 
 Note that the shell already runs `from hal_py import *` in addition to `import hal_py`, so both `hal_py.NetlistFactory` and a bare `NetlistFactory` work.
 
-# A Complete Script
+# A complete script
 
 A typical batch script loads a netlist, runs an analysis, and writes results somewhere. Since nothing is preloaded, the script is responsible for the whole lifecycle:
 
@@ -78,7 +78,7 @@ netlist = hal_py.NetlistFactory.load_hal_project(project_dir)
 ./hal --python-script analyze.py --py-args "my_project"
 ```
 
-# Using Plugins
+# Using plugins
 
 Plugins expose their Python bindings under `hal_plugins`, exactly as they do inside the GUI. Only plugins that were actually built are available, see [Building HAL](Building-HAL).
 
@@ -91,7 +91,7 @@ res.write_dot("dataflow/graph.dot")
 
 This is the usual way to run an expensive analysis such as [dataflow analysis](Dataflow-Analysis) or [module identification](Module-Identification) on a cluster: prepare the project in the GUI, then run the heavy step headless over many netlists.
 
-# Saving Results
+# Saving results
 
 Modifications you make are only persisted if you write them back. To save a project you opened, use the `ProjectManager`:
 

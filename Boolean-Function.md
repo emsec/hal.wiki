@@ -4,7 +4,7 @@ Boolean functions are how you move from *structure* to *behavior*. Knowing that 
 
 Note that a Boolean function in HAL is not necessarily single-bit. Functions carry a size in bits, and multi-bit functions let you reason at the word level (`A + B` on 8-bit operands) rather than bit by bit.
 
-# Accessing Boolean Functions
+# Accessing Boolean functions
 
 If available, the user can retrieve the Boolean functions of a gate by using `get_boolean_function` and `get_boolean_functions` respectively. While the first command requires the name of the desired Boolean function as input, the latter simply returns a dict of all available Boolean functions.
 
@@ -18,7 +18,7 @@ Boolean functions of a gate are named after the output pin they describe, so `ga
 
 While for most gates the Boolean functions are actually associated with their [gate type](Gate-Type), some special gates like LUTs may feature individual functions independent of their gate type. Hence, we recommend always retrieving the Boolean function of a gate from the gate itself and not its gate type, despite the gate type offering similar functionality.
 
-# Creating Boolean Functions
+# Creating Boolean functions
 
 The reverse engineer may also create new Boolean functions by constructing them from a string as follows:
 
@@ -51,7 +51,7 @@ Besides the bitwise operators, HAL provides word-level operations such as `Add`,
 adder = hal_py.BooleanFunction.Add(var_a, var_b, 8)   # an 8-bit addition
 ```
 
-# Combining Boolean Functions
+# Combining Boolean functions
 Two Boolean functions can be joined using the `&`, `|`, and `^` operators and negated using the `~` operator. Most of these operations are also available in-place.
 
 ```python
@@ -76,7 +76,7 @@ print(func_1)                                          # prints "A + (C & B)"
 
 This variable-collision problem is exactly why HAL names variables after net IDs when composing functions across gates. Doing this manually for more than two gates gets unwieldy fast — use the `SubgraphNetlistDecorator` instead, see [Decorators](Decorators).
 
-# Inspecting and Simplifying
+# Inspecting and simplifying
 
 A composed Boolean function is typically large and unreadable. `simplify` applies a full simplification, while `simplify_local` performs cheaper local rewriting only. Both return a new function rather than modifying in place.
 

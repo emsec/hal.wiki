@@ -2,7 +2,7 @@ The **z3_utils** plugin connects HAL to the [Z3](https://github.com/Z3Prover/z3)
 
 The plugin is **built by default**, see [Building HAL](Building-HAL). It is also a dependency of several other plugins, so you will often have it loaded without invoking it directly.
 
-# Why This Matters
+# Why this matters
 
 Everything else in HAL tells you what a circuit *looks like*. A solver tells you what it *is*.
 
@@ -10,9 +10,9 @@ The distinction becomes essential the moment you want to make a claim rather tha
 
 This is what makes equivalence checking the right tool for questions like: did my netlist transformation preserve behavior? Is this suspicious block really a copy of that one? Does this recovered subcircuit match a reference implementation? And, in a Trojan hunt, does the modified design still behave like the original everywhere — or is there an input for which it does not?
 
-# Equivalence Checking
+# Equivalence checking
 
-## Comparing Nets
+## Comparing nets
 
 `compare_nets(netlist_a, netlist_b, net_a, net_b, fail_on_unknown=True, solver_timeout=10)` checks whether two nets — possibly in two different netlists — are driven by functionally equivalent logic. It returns a bool, or `None` on failure.
 
@@ -31,7 +31,7 @@ equal = z3_utils.compare_nets(nl_orig, nl_modified, pairs)
 
 `solver_timeout` is per query, in seconds. `fail_on_unknown` decides what a timeout means: with `True` an inconclusive solver result counts as *not equivalent*, which is the conservative choice and the right default when you are verifying something.
 
-## Comparing Netlists
+## Comparing netlists
 
 `compare_netlists(netlist_a, netlist_b, fail_on_unknown=True, solver_timeout=10)` compares two netlists wholesale. It finds a corresponding partner for each sequential gate across the two designs and checks whether each pair is functionally identical.
 
@@ -53,7 +53,7 @@ This complements `BooleanFunction.simplify()` from the core, see [Boolean Functi
 
 Simplification is more than cosmetic here. A subcircuit whose composed function simplifies to `A ^ B` *is* an XOR regardless of how many gates implement it, and a path that simplifies to a constant carries no information at all.
 
-# Subgraph Functions
+# Subgraph functions
 
 `get_subgraph_function(subgraph_gates, subgraph_output)` reconstructs the Boolean function driving an output net from a set of gates, computed through Z3.
 
@@ -63,13 +63,13 @@ bf = z3_utils.get_subgraph_function(module.get_gates(), output_net)
 
 For everyday use prefer the core's `SubgraphNetlistDecorator`, see [Decorators](Decorators) — it needs no plugin and supports caching across calls. The Z3 variant is worth reaching for when the resulting function is large enough that the solver's internal representation handles it better.
 
-# Practical Notes
+# Practical notes
 
 - **Tune the timeout.** The default of 10 seconds per query is fine for small comparisons and far too low for whole netlists. Raise it and expect long runtimes on real designs.
 - **`Unsat` is the good answer.** Equivalence is proven by failing to find a counterexample, not by finding a witness. The [Simple ALU](Simple-ALU) example project explains why querying for equality directly would mislead you.
 - **Keep `fail_on_unknown=True`** whenever a false "equivalent" would be worse than a false "not equivalent".
 
-# See Also
+# See also
 
 - [Boolean Function](Boolean-Function) — the representation and HAL's own SMT interface
 - [Simple ALU](Simple-ALU) — a worked example of proving what a circuit computes

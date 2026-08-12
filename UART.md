@@ -1,23 +1,21 @@
 The _UART_ [example project](Example-Projects) is the most realistic of the small example netlists: a working serial interface core with a specification you already know. That makes it a good exercise circuit — you can check your reverse engineering results against what a UART is supposed to do.
 
-# The Circuit
+# The circuit
 
 The design (`test_ext_uart`) implements a UART core that receives 64 bit and then transmits the exact same 64 bit back. The circuit operates at 100 MHz, the baud rate is set to 9600, and a stop bit is used.
 
 The netlist comprises 407 gates and 409 nets using HAL's `example_library`:
 
-| | |
-| --- | --- |
-| Inputs | `CLK`, `UART_RX` |
-| Outputs | `UART_TX` |
-| Sequential logic | 258× `FFR` |
-| Combinational logic | 73× `LUT4`, 20× `LUT6`, 16× `LUT5`, 15× `LUT3`, 14× `LUT2`, 5× `LUT1` |
+- **Inputs** — `CLK`, `UART_RX`
+- **Outputs** — `UART_TX`
+- **Sequential logic** — 258× `FFR`
+- **Combinational logic** — 73× `LUT4`, 20× `LUT6`, 16× `LUT5`, 15× `LUT3`, 14× `LUT2`, 5× `LUT1`
 
 Two things stand out immediately, and both are typical for real designs: the circuit is dominated by flip-flops rather than combinational logic, and the netlist is completely flat — all 407 gates sit in the `top_module` with no hierarchy to guide you.
 
 That ratio is a hint in itself. With a 100 MHz clock and a 9600 baud rate, roughly 10,400 clock cycles pass per transmitted bit, which means a large counter must be present somewhere. Together with a 64 bit shift register for the payload, the receive and transmit state machines, and their bit counters, most of those 258 flip-flops are accounted for before you have looked at a single gate.
 
-# Suggested Approach
+# Suggested approach
 
 There is no guided script for this project — it is meant as practice. A reasonable path:
 

@@ -2,7 +2,7 @@ Once [built](Building-HAL), HAL can be started either in [GUI](GUI) mode or as a
 
 The HAL executable is located in the `bin` folder of your build directory, so all commands below assume you are in `build/bin` (or that you have added it to your `PATH`).
 
-# Starting HAL in GUI Mode
+# Starting HAL in GUI mode
 To start the HAL GUI, navigate to the executable (usually located in `build/bin`), type
 
 ```./hal -g```
@@ -24,17 +24,17 @@ If `-g` is not recognized, the [GUI](GUI) plugin was not built — the option is
 
 You can now refer to "[Using HAL](Using-HAL)" for an introduction to using HAL in GUI mode.
 
-# Starting HAL in Command Line Mode
+# Starting HAL in command line mode
 Running HAL solely using its command line interfaces may be useful when executing dedicated plugins that analyze the netlist without requiring user interaction. This way, such plugins can easily be run on a server or cluster that does not provide a GUI.
 
 Note that HAL always operates on a **project** (see [Using HAL](Using-HAL)). You therefore either import a netlist into a new project (`-i`), open an existing project (`-p`), or create an empty one (`-e`).
 
-## General Options
+## General options
 * `-h`, `--help` displays information regarding the usage of HAL, including all options contributed by plugins.
 * `-v`, `--version` displays the current version of HAL.
 * `--licenses` shows the licenses of open-source projects used within HAL.
 
-## Project and Netlist Options
+## Project and netlist options
 * `-i`, `--import-netlist` specify the netlist file that is then imported into a new project. This can be either a `.hal` file or of any netlist file format that is supported by the available [netlist parsers](Netlist-Parsers-&-Writers).
 * `-p`, `--project-dir` provide the path to the project that should be loaded.
 * `-gl`, `--gate-library` specify the gate library that should be used to instantiate the netlist. You can pass either a full path to a gate library file, or just its file name (e.g. `XILINX_UNISIM.hgl`), in which case HAL searches its default gate library directories, see [Gate Library Files](Gate-Library-Files). If this option is omitted on import, HAL tries every known gate library and picks one the netlist can be instantiated with — this works surprisingly often, but is slow and not always correct, so specifying the library explicitly is preferable.
@@ -42,14 +42,14 @@ Note that HAL always operates on a **project** (see [Using HAL](Using-HAL)). You
 
 If you pass `-i` without `-p`, the project directory is derived from the netlist file name.
 
-## Logging Options
+## Logging options
 * `-l`, `--logfile` specify a name and path for the log file that is created by HAL.
 * `--log-time` include time information in the log.
 * `-L`, `--show-log-options` show all logging options, e.g., to control the verbosity of individual log channels.
 * `--no-log` prevent HAL from creating a `.log` file at all.
 * `--volatile-mode` prevent HAL from writing a `.hal` progress file. Useful when running many analyses on a cluster where you do not want to persist intermediate state.
 
-## Plugin Options
+## Plugin options
 Plugins may register additional command line options. They only show up in `hal -h` if the respective plugin was built, which makes `hal -h` a convenient way to check which plugins are present in your build. The [python_shell](Python-Shell) plugin, for example, contributes:
 * `--python` start an interactive Python shell.
 * `--python-script` run a Python script inside HAL and exit.
