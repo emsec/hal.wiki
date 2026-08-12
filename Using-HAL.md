@@ -18,7 +18,7 @@ There are three ways to get started:
 
 # Import Netlist
 
-Choose *File > Import Netlist* and select your netlist file. HAL currently ships parsers for structural **Verilog** and **VHDL**; the file dialog only offers the formats for which a [netlist parser](Netlist-Parsers) is available in your build.
+Choose *File > Import Netlist* and select your netlist file. HAL currently ships parsers for structural **Verilog** and **VHDL**; the file dialog only offers the formats for which a [netlist parser](Netlist-Parsers-&-Writers) is available in your build.
 
 HAL then shows the **Netlist Import** dialog, which asks for three things:
 

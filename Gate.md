@@ -109,7 +109,7 @@ Placement information is genuinely useful in reverse engineering: gates belongin
 
 # Special Gates
 
-Each gate library is required to provide dedicated gate types for VCC and GND. Instances of these gate types are connected to constant `1` or `0` signals and need to be marked as such by using `mark_vcc_gate` and `mark_gnd_gate`. This process can be reversed using `unmark_vcc_gate` and `unmark_gnd_gate`. Whether a gate is a VCC or GND gate can be determined using `is_vcc_gate` and `is_gnd_gate`. Marking gates as VCC or GND gates is usually taken care of by the [netlist parser](Netlist-Parsers) and should not be done by the user.
+Each gate library is required to provide dedicated gate types for VCC and GND. Instances of these gate types are connected to constant `1` or `0` signals and need to be marked as such by using `mark_vcc_gate` and `mark_gnd_gate`. This process can be reversed using `unmark_vcc_gate` and `unmark_gnd_gate`. Whether a gate is a VCC or GND gate can be determined using `is_vcc_gate` and `is_gnd_gate`. Marking gates as VCC or GND gates is usually taken care of by the [netlist parser](Netlist-Parsers-&-Writers) and should not be done by the user.
 
 ```python
 gate.mark_vcc_gate()        # mark a gate as a VCC gate

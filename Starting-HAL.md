@@ -35,7 +35,7 @@ Note that HAL always operates on a **project** (see [Using HAL](Using-HAL)). You
 * `--licenses` shows the licenses of open-source projects used within HAL.
 
 ## Project and Netlist Options
-* `-i`, `--import-netlist` specify the netlist file that is then imported into a new project. This can be either a `.hal` file or of any netlist file format that is supported by the available [netlist parsers](Netlist-Parsers).
+* `-i`, `--import-netlist` specify the netlist file that is then imported into a new project. This can be either a `.hal` file or of any netlist file format that is supported by the available [netlist parsers](Netlist-Parsers-&-Writers).
 * `-p`, `--project-dir` provide the path to the project that should be loaded.
 * `-gl`, `--gate-library` specify the gate library that should be used to instantiate the netlist. You can pass either a full path to a gate library file, or just its file name (e.g. `XILINX_UNISIM.hgl`), in which case HAL searches its default gate library directories, see [Gate Library Files](Gate-Library-Files). If this option is omitted on import, HAL tries every known gate library and picks one the netlist can be instantiated with — this works surprisingly often, but is slow and not always correct, so specifying the library explicitly is preferable.
 * `-e`, `--empty-project` create an empty project at the given path. Requires a gate library to be specified via `-gl` and cannot be combined with `-i` or `-p`.

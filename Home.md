@@ -79,6 +79,6 @@
     * [Gate Library Writer](Creating-a-Gate-Library-Writer) (TODO)
     * [Gate Library](Creating-a-Gate-Library) - Create a gate library file that can be read by HAL.
 
-* Contributing
+* [Contributing](Contributing) (WIP)
   * [Reporting Bugs](Reporting-Bugs)
   * [GUI Coding Guidelines](GUI-Coding-Guidelines) (WIP)
