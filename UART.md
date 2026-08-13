@@ -1,5 +1,9 @@
 The _UART_ [example project](Example-Projects) is the most realistic of the small example netlists: a working serial interface core with a specification you already know. That makes it a good exercise circuit — you can check your reverse engineering results against what a UART is supposed to do.
 
+**Required plugins**
+
+None. This project ships without scripts on purpose and is meant to be worked through with the GUI alone.
+
 # The circuit
 
 The design (`test_ext_uart`) implements a UART core that receives 64 bit and then transmits the exact same 64 bit back. The circuit operates at 100 MHz, the baud rate is set to 9600, and a stop bit is used.

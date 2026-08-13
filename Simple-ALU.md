@@ -3,6 +3,10 @@ The netlist comprises 45 combinational FPGA gates such as buffers, LUTs, and car
 It comes with one module, the `top_module`, which contains the entire ALU circuit.
 The inputs and outputs of the module have already been annotated, ordered, and grouped into [module pin groups](Module#managing-pins).
 
+**Required plugins**
+
+None. The SMT solving used here is part of HAL's core API rather than a plugin. It does shell out to a solver binary, so `z3` has to be installed and findable, see [Building HAL](Building-HAL).
+
 When opening the project, you should find the `smt.py` script already open in the Python editor.
 The goal of this script is to check whether the given ALU behaves like an adder under certain conditions.
 A strict precondition for this kind of check is that the input and output pins of the module under analysis are correctly ordered from LSB to MSB.

@@ -2,7 +2,15 @@ Imagine the following scenario: a security critical system (e.g. a key card) was
 
 The _Crypto Trojan_ [example project](Example-Projects) provides an AES128 encryption netlist that has been tampered with. The purpose is to demonstrate how HAL's analysis tools find the Trojan and reveal how it gets activated.
 
-> This project uses the `dataflow` and `hawkeye` plugins, neither of which is **built by default**. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` if they are missing, see [Building HAL](Building-HAL).
+**Required plugins**
+
+| Plugin | Needed for | Availability |
+| --- | --- | --- |
+| `dataflow` | recovering the AES register structure | opt-in |
+| `hawkeye` | locating the symmetric crypto implementation | opt-in |
+| `netlist_preprocessing` | preparing the netlist for HAWKEYE | built by default |
+
+`dataflow` and `hawkeye` are not built by default. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` if they are missing, see [Building HAL](Building-HAL), and activate them in the [Plugin Manager](Plugin-Management).
 
 # The circuit
 
@@ -50,7 +58,7 @@ The `py/pin_grouping.py` script splits the 128 bit `PLAINTEXT`, `KEY`, and `CIPH
 
 # Locating the crypto core with HAWKEYE
 
-The dataflow route above finds the AES registers by looking at how flip-flops are grouped and how the resulting registers connect. [HAWKEYE](Hawkeye) comes at the same netlist from a completely different angle: it searches for the *structural signature* of a symmetric cipher — a state register whose bits feed back into themselves through a round function — without being told that this design is AES, or even that it contains a cipher at all.
+The dataflow route above finds the AES registers by looking at how flip-flops are grouped and how the resulting registers connect. [HAWKEYE](HAWKEYE) comes at the same netlist from a completely different angle: it searches for the *structural signature* of a symmetric cipher — a state register whose bits feed back into themselves through a round function — without being told that this design is AES, or even that it contains a cipher at all.
 
 That makes it a genuine cross-check. Dataflow analysis tells you that a 128 bit register loops back on itself; HAWKEYE tells you that the logic in that loop looks like a round function, and can go on to identify the S-box inside it. Two independent methods agreeing on the same gates is much stronger evidence than either alone — which matters here, because everything that follows about the Trojan rests on having correctly identified the AES core.
 
@@ -118,4 +126,4 @@ candidate 1: 128 bit state register
 
 Two 128 bit registers, one of which contains the AES S-box — the other is the key register, which has no round function and therefore no S-box. An identified S-box is about as conclusive as netlist reverse engineering gets: it names the algorithm outright rather than merely suggesting a shape. Getting `AES` out of this netlist, from nothing but gates and without having told HAWKEYE what to look for, is the point of running it here.
 
-See [HAWKEYE](Hawkeye) for what each detection option does, how to assemble an S-box database, and how to map results in the copied netlist back to the original.
+See [HAWKEYE](HAWKEYE) for what each detection option does, how to assemble an S-box database, and how to map results in the copied netlist back to the original.
