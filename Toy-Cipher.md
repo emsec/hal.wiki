@@ -1,13 +1,14 @@
 The _Toy Cipher_ [example project](Example-Projects) is a small — and deliberately insecure — block cipher implementation. It is the first example project that is too large to understand by staring at the [graph view](Graph-View), which makes it the right place to introduce the two techniques you will reach for most often on real designs: [dataflow analysis](Dataflow-Analysis) to recover register structure, and [simulation](Netlist-Simulator-and-Waveform-Viewer) to observe the circuit in action.
 
-**Required plugins**
+**Requirements**
 
-| Plugin | Needed for | Availability |
-| --- | --- | --- |
-| `dataflow` | recovering the register structure | opt-in |
-| `netlist_simulator_controller` | simulating the circuit | opt-in |
+| Requirement | Type | Needed for | Availability |
+| --- | --- | --- | --- |
+| `dataflow` | plugin | recovering the register structure | opt-in |
+| `netlist_simulator_controller` | plugin | simulating the circuit | opt-in |
+| [Verilator](https://www.veripool.org/verilator/) | dependency | compiling the simulation model | must be installed |
 
-Neither is built by default. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` and activate both in the [Plugin Manager](Plugin-Management) (main menu > Utilities). Simulation additionally requires [Verilator](https://www.veripool.org/verilator/) to be installed. See [Building HAL](Building-HAL).
+Neither plugin is built by default. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` and activate both in the [Plugin Manager](Plugin-Management) (main menu > Utilities). See [Building HAL](Building-HAL).
 
 # The circuit
 

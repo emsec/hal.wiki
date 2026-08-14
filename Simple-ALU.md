@@ -1,36 +1,42 @@
-The _Simple ALU_ [example project](Example-Projects) provides a gentle introduction to working on [Boolean functions](Boolean-Function) and using SMT solving in HAL Python scripts. 
-The netlist comprises 45 combinational FPGA gates such as buffers, LUTs, and carry gates.
-It comes with one module, the `top_module`, which contains the entire ALU circuit.
-The inputs and outputs of the module have already been annotated, ordered, and grouped into [module pin groups](Module#managing-pins).
+The _Simple ALU_ [example project](Example-Projects) is where looking at a circuit stops being enough. On the [FSM](FSM) you worked out what the netlist did by tracing gates and reading Boolean functions. Here you will *prove* what it does, by handing the question to an SMT solver.
 
-**Required plugins**
+The netlist is an 8-bit ALU with a 2-bit opcode: 45 combinational gates, no flip-flops. It ships as a single `top_module`, and unlike the FSM project the interface is already annotated — the inputs and outputs are grouped into [module pin groups](Module#managing-pins) named `A`, `B`, `Z` and `op`, in the right bit order.
 
-None. The SMT solving used here is part of HAL's core API rather than a plugin. It does shell out to a solver binary, so `z3` has to be installed and findable, see [Building HAL](Building-HAL).
+That last part matters more than it sounds. Everything below depends on knowing which net is bit 0 and which is bit 7. Here it is given to you; on a netlist recovered from real hardware you would have to work it out first, usually from surrounding structure such as carry chains or shift registers.
 
-When opening the project, you should find the `smt.py` script already open in the Python editor.
-The goal of this script is to check whether the given ALU behaves like an adder under certain conditions.
-A strict precondition for this kind of check is that the input and output pins of the module under analysis are correctly ordered from LSB to MSB.
-While this is already the case in this example project, in reality, such bit-order information would need to be deduced from surrounding circuitry, e.g., from carry chains or shift registers.
+**Requirements**
 
-# Preparing Boolean functions
-We now walk you through the `smt.py` Python script piece by piece.
-First, we reconstruct the Boolean function actually implemented by the ALU.
-Next, we compose a model of an 8-bit addition that we can compare the ALU function with.
-Finally, we create the respective SMT solver constraints and query the solver.
+| Requirement | Type | Needed for | Availability |
+| --- | --- | --- | --- |
+| `z3` | dependency | discharging the equivalence check | must be installed and on the path |
 
-## Reconstruct ALU output function
-For the SMT check, we want to compare the Boolean function implemented by the ALU circuit (`alu_func`) against a predefined model, in this case of an adder (`adder_func`). 
-We begin by reconstructing the 8-bit Boolean function that is implemented by the combinational logic of the ALU.
-To this end, we first collect 8 single-bit Boolean functions in a list, one for each of the 8 output pins of the pin group `Z`.
-In order to achieve this, we retrieve the pin group object belonging to pin group `Z` and store it in variable `grp_z`.
-Then, we iterate over all eight pins of that group.
+No plugin is needed for this project — SMT solving is part of HAL's core API rather than a plugin. HAL does shell out to a solver binary though, so `z3` has to be installed and findable, see [Building HAL](Building-HAL).
 
-For each pin, we call `get_subgraph_function()` once, providing it with the output net corresponding to the current pin of `Z` and the gates of the netlist every time.
-This function automatically reconstructs the Boolean function that determines the behavior of the given net.
-Internally, this function recursively explores the net's source gates until it either hits non-combinational gates (such as flip-flops) or gates that are not part of the set of gates provided to the function.
-The function then merges the Boolean functions of all combinational gates it comes across into one big Boolean function.
-This new function will have variables named `net_[ID]` with `[ID]` being the unique net ID of the respective [net](Net).
-Once we have collected all eight Boolean functions, one for each `Z` output pin of the ALU, we combine them into one 8-bit Boolean function called `alu_func` by calling `get_boolean_function_from()`. You can call `print(alu_func)` to take a look at the composed function, but you will not be able to make sense of it at this point.
+# Opening the project
+
+The project ships as the zipped HAL project `hal/examples/simple_alu.zip`. Do not unpack it by hand — choose *File > Import Project*, point it at the archive, and pick where it should end up. See [import project](Using-HAL#import-project) for the individual fields.
+
+The script `smt.py` is already open in the [Python Editor](Python-Editor-Widget). The four steps below walk through it piece by piece; run it as a whole at the end.
+
+# Reverse engineering the ALU
+
+Nothing in this section changes the netlist. Every step only reads it, so unlike the FSM project there is nothing here you can get wrong permanently.
+
+## What you are looking for
+
+The ALU computes something different for each of its four opcodes, and only one of them makes it an adder. That is the claim to test:
+
+> for opcode `00`, this circuit computes `A + B`
+
+Note what that claim is *not*: "the output looked like a sum for the values I tried". It has to hold for all 65536 combinations of `A` and `B` at once, and establishing that without trying them one by one is exactly the kind of job an SMT solver exists for.
+
+Four steps get you there. Reconstruct a model of what the circuit actually computes, build a model of what it *should* compute, construct a constraint comparing both models, and query the solver.
+
+## Step 1 — Reconstruct what the ALU computes
+
+Start from the output. Each of the eight pins of group `Z` carries one bit of the result, so collect one Boolean function per pin and combine them into a single 8-bit function.
+
+`get_subgraph_function()` does the reconstruction. Given an output net and a set of gates, it walks backwards from that net through the gates, merging their Boolean functions into one, and stops when it reaches either a non-combinational gate such as a flip-flop or a gate outside the set it was given. What comes back is a Boolean function expressed in variables named `net_<ID>`, one per input net of the subcircuit.
 
 ```python
 top_mod = netlist.get_top_module()
@@ -46,18 +52,17 @@ alu_func = hal_py.BooleanFunctionDecorator.get_boolean_function_from(output_func
 print(alu_func)
 ```
 
-## Compose adder function
-For the final SMT check to be successful, both the `alu_func` implemented by the ALU and the Boolean function representing the model of the adder (`adder_func`) need to operate on the same variables.
-As discussed before, and as you can see when printing the `alu_func`, HAL uses `net_[ID]` as Boolean variable names for the inputs of the subcircuit that a combined Boolean function belongs to. 
-Hence, we must first construct two 8-bit variables representing inputs `A` and `B` that use the same 1-bit variables as a foundation.
-Hence, these 8-bit variables must actually correspond to eight nets in the netlist each. 
+The last line is what turns eight separate 1-bit functions into one 8-bit function. `get_boolean_function_from()` concatenates a list in order, and the **first element becomes the most significant bit**. That matches the loop above, because `get_pins()` hands out the pins of `Z` starting at `Z(7)`, so bit 7 of `alu_func` really is `Z(7)`.
 
-To this end, HAL provides short-hand functions as part of the `BooleanFunctionDecorator`.
-By calling `get_boolean_function_from` on a pin group, this function will automatically deduce the required variables from the nets passing through that pin group and concatenate them into one single 8-bit Boolean function. 
-Call `print(var_a)` to take a look at one of the respective variables.
-Please note that `++` represents a concatenation operation.
-Having constructed 8-bit variables `var_a` and `var_b` this way, we can now simply define an 8-bit addition with inputs `A` and `B`.
-Call `print(adder_func)` to inspect the resulting function, it should be easier to understand than `alu_func`.
+This is where the bit order mentioned at the top stops being a footnote. Concatenate the same eight functions the other way round and you still get a perfectly valid 8-bit function — just not the one the circuit computes — and the proof in step 4 would fail for reasons that have nothing to do with the ALU.
+
+Print `alu_func` if you like, but do not expect to learn anything from reading it — it is the flattened logic of 45 gates. That is rather the point: you do not have to understand it, the solver does.
+
+## Step 2 — Build the adder to compare against
+
+The comparison only means something if both sides talk about the same wires. `alu_func` is written in `net_<ID>` variables, so the adder model has to be built from those same variables rather than from fresh symbols.
+
+`get_boolean_function_from()` does that when handed a pin group: it takes the nets passing through the group and concatenates them into one function of the right width. Print `var_a` to see it — the `++` is concatenation.
 
 ```python
 grp_a = top_mod.get_pin_group_by_name("A")
@@ -73,32 +78,27 @@ adder_func = hal_py.BooleanFunction.Add(var_a, var_b, 8)
 print(adder_func)
 ```
 
-## Create constraints
-When provided with a set of constraints, an SMT solver tries to find **one** valid set of inputs such that all constraints evaluate to `true` or rather the Boolean value `1`. 
-If such a set of inputs is found, the SMT solver will output `Sat`, otherwise `Unsat`. 
-Given that SMT solving exhibits an exponential worst case complexity, it may not find a solution in reasonable time. 
-Hence, on timeout, the SMT solver may also output `Unknown`. 
+`Add()` then states the model itself. It is a word-level operation — a single node meaning "add these two 8-bit values" — and the solver understands it natively. That is the whole asymmetry of this comparison: `alu_func` is bit-level logic scraped out of a circuit, `adder_func` is arithmetic, and the solver is what reconciles the two.
 
-When checking two Boolean functions for equality (for example when comparing our actual ALU function against the Boolean function of an adder), we therefore cannot simply query the SMT solver to find a solution for `alu_func == adder_func`, since it would also return `1` if this condition holds only for a single input value. 
-For example, checking `(A or B) == (A and B)` would return `1` as `A or B` behaves the same as `A and B` for `A = B = 1`.
-Hence, we must always query the SMT solver with `alu_func != adder_func` and check whether the SMT solver returns `Unsat`. 
-This way, the SMT solver will try to find a set of inputs for which `alu_func ` behaves different than `adder_func`. 
-If it cannot find such a set of input, the Boolean functions are guaranteed to be equal (unless a timeout occurred).
+The trailing `8` is the bit-size of the operation. Both operands have to be 8 bits and the result is 8 bits too, so the carry out of the top bit is simply dropped and the addition wraps: `255 + 1` gives `0`, not `256`. That is not a shortcut, it is what the circuit does — `Z` is eight wires and has nowhere to put a ninth bit. Model it as a 9-bit addition and the two could never agree.
 
-Therefore, we create an SMT constraint that checks whether `alu_func` and `adder_func` are not equal.
-Please note that the `1` passed as the last parameter to both `Eq` and `Not` specifies the output size of the respective function.
-Despite `Eq` taking two 8-bit functions a inputs, it produces only a single output bit.
+`adder_func` is worth printing. Unlike `alu_func` it is short and readable, because it says what it means rather than how it is built from gates.
+
+## Step 3 — Turn the question into constraints
+
+A solver takes a set of constraints and looks for **one** assignment of the inputs that satisfies all of them at once. It answers `Sat` if it finds one, `Unsat` if it can prove none exists, and `Unknown` if it runs out of time — SMT solving is exponential in the worst case.
+
+So asking `alu_func == adder_func` would be a mistake. The solver would happily report `Sat` on finding a single input where the two agree, which proves nothing. `(A or B) == (A and B)` is `Sat` too, satisfied by `A = B = 1`, and those functions are obviously different.
+
+The trick is to ask for the opposite and hope to fail. Constrain the two functions to be **un**equal: if the solver cannot find any input that makes them differ, they are equal everywhere, which is the proof you wanted.
 
 ```python
 adder_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Not(hal_py.BooleanFunction.Eq(adder_func, alu_func, 1), 1))
 ```
 
-Our ALU behaves differently depending on the applied `opcode`.
-Only for a single opcode, it will behave like an adder.
-This opcode that we are looking for is actually `00`.
-For this reason, we construct a second constraint that fixes the opcode to a constant `00`.
-To this end, we again create a Boolean variable for the input pin group `opcode` again and then construct a constraint using `Eq` and a constant value of `00`.
-Again, `var_op` and `hal_py.BooleanFunction.Const(0, 2)` are two bits wide, but `Eq` produces only a single-bit output.
+The trailing `1` on both `Eq` and `Not` is the output width. `Eq` compares two 8-bit functions but yields a single bit, true or false.
+
+The claim was only ever about opcode `00`, so pin the opcode down with a second constraint. Same shape: build a variable from the `op` pin group and require it to equal the 2-bit constant `0`.
 
 ```python
 grp_op = netlist.get_top_module().get_pin_group_by_name("op")
@@ -106,17 +106,28 @@ var_op = hal_py.BooleanFunctionDecorator.get_boolean_function_from(grp_op)
 op_code_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Eq(var_op, hal_py.BooleanFunction.Const(0, 2), 1))
 ```
 
-## Query the SMT solver
-Finally, we need to query the SMT solver to on both constraint such that it checks for equivalence of `alu_func` and `adder_func` when the `opcode` is fixed to `00`.
-To this end, we first create a solver and pass it the two constraints.
-When querying the solver, we also specify the SMT engine (`z3` in this case, but others are also supported) and define a timeout. 
-Currently, only local solving is supported, but SMT requests may in the future also be send to a more powerful backend server.
-You can print the result of the SMT query by calling `print(res.type)`.
-It should be `Unsat`.
-Try changing the opcode and observe how the SMT solver result changes.
+## Step 4 — Query the solver
+
+Hand both constraints to a solver and ask. The query configuration picks the engine — `z3` here — and a timeout in milliseconds.
 
 ```python
 solver = hal_py.SMT.Solver([adder_cstr, op_code_cstr])
 res = solver.query(hal_py.SMT.QueryConfig().with_solver(hal_py.SMT.SolverType.Z3).with_local_solver().with_timeout(1000))
 print(res.type)
 ```
+
+You should get:
+
+```
+SolverResultType.UnSat
+```
+
+`Unsat` means the solver could not find any pair of inputs for which the ALU disagrees with an adder while the opcode is `00`. Not "it matched on the cases we tried" — no such input exists. For opcode `00`, this circuit is an adder, and you know it for all 65536 input pairs without simulating one of them.
+
+Now change the constant in `op_code_cstr` from `0` to `1`, `2` or `3` and run it again. Each of them returns `Sat`: the solver immediately finds inputs where the ALU and an adder disagree, because under those opcodes the circuit is doing something else entirely.
+
+# Where to go from here
+
+- Work out what the other three opcodes do. Build a model the way you built `adder_func` — subtraction, bitwise AND, whatever you suspect — and see which one comes back `Unsat`.
+- Notice what you never had to do: understand `alu_func`. Comparing a circuit against a model you *do* understand is often far less work than reading the circuit. It is not a free lunch, though — as in step 3, solving is exponential in the worst case, so a much larger subcircuit may simply time out and answer `Unknown`. When that happens the usual move is to cut the problem down: prove one slice at a time, or fix more inputs to constants as the opcode was fixed here.
+- Try [Toy Cipher](Toy-Cipher) next. It is the first design too large to stare at, which is where [dataflow analysis](Dataflow-Analysis) and [simulation](Netlist-Simulator-and-Waveform-Viewer) start earning their keep.

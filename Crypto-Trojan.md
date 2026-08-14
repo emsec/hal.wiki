@@ -2,13 +2,13 @@ Imagine the following scenario: a security critical system (e.g. a key card) was
 
 The _Crypto Trojan_ [example project](Example-Projects) provides an AES128 encryption netlist that has been tampered with. The purpose is to demonstrate how HAL's analysis tools find the Trojan and reveal how it gets activated.
 
-**Required plugins**
+**Requirements**
 
-| Plugin | Needed for | Availability |
-| --- | --- | --- |
-| `dataflow` | recovering the AES register structure | opt-in |
-| `hawkeye` | locating the symmetric crypto implementation | opt-in |
-| `netlist_preprocessing` | preparing the netlist for HAWKEYE | built by default |
+| Requirement | Type | Needed for | Availability |
+| --- | --- | --- | --- |
+| `dataflow` | plugin | recovering the AES register structure | opt-in |
+| `hawkeye` | plugin | locating the symmetric crypto implementation | opt-in |
+| `netlist_preprocessing` | plugin | preparing the netlist for HAWKEYE | built by default |
 
 `dataflow` and `hawkeye` are not built by default. Rebuild HAL with `-DBUILD_ALL_PLUGINS=ON` if they are missing, see [Building HAL](Building-HAL), and activate them in the [Plugin Manager](Plugin-Management).
 

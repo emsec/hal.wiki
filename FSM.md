@@ -2,15 +2,18 @@ The _FSM_ [example project](Example-Projects) is the smallest [netlist](Netlist)
 
 This page is a guided tour rather than a reference, and it assumes you have never opened HAL before. It comes in two parts. **Part 1** walks through the HAL GUI and shows you how to explore a netlist. **Part 2** is the actual work: five steps that take the netlist from a flat pile of gates to the state transition graph of the finite state machine it implements.
 
-**Required plugins**
+**Requirements**
 
-| Plugin | Needed for | Availability |
-| --- | --- | --- |
-| `netlist_preprocessing` | removing the buffers | built by default |
-| `solve_fsm` | recovering the state transition graph | built by default |
-| `dot_viewer` | displaying that graph inside HAL | built by default |
+| Requirement | Type | Needed for | Availability |
+| --- | --- | --- | --- |
+| `netlist_preprocessing` | plugin | removing the buffers | built by default |
+| `solve_fsm` | plugin | recovering the state transition graph | built by default |
+| `dot_viewer` | plugin | displaying that graph inside HAL | built by default |
+| `z3` | dependency | solving for the state transitions | must be installed and on the path |
 
-All three are built by default but might still have to be enabled in the [Plugin Manager](Plugin-Management).
+All three plugins are built by default but might still have to be enabled in the [Plugin Manager](Plugin-Management).
+
+`solve_fsm` hands the transition logic to an SMT solver, and by default that means calling the `z3` binary, so it has to be installed and findable — see [Building HAL](Building-HAL). If you would rather not install it, the solver also has a brute force mode that needs no external tool; step 5 says how to switch it on.
 
 # Opening the project
 
@@ -158,8 +161,6 @@ The state bits go to two places: back into the transition logic you just built, 
 
 While you are here, check what the outputs depend on: only the state bits, never the inputs. An FSM whose outputs depend on the state alone is a **Moore** machine; one whose outputs also depend on the inputs directly is a **Mealy** machine. You just determined which of the two this is by looking at a single gate and a wire.
 
-## Check your work
-
 Only the `GND`/`VCC` pair should be left directly in `top_module`, tying off the reset and enable pins of the flip-flops. Leaving the two outside the three modules is the right call — they are part of the circuit but not part of the state machine. Had you not removed the buffers in step 1, nine more gates would be sitting here, and you would have had to decide for each of them whether it belonged in a module.
 
 Your Modules widget should now show `top_module` with three submodules. Note the IDs of the state register and the transition logic, because you will need them in a moment.
@@ -241,9 +242,11 @@ The net legend deserves a second look. A variable like `net_25` inside a conditi
 
 The states themselves are labeled in the picture too, so the graph now says what the FSM *does* and not only how it moves.
 
-**Troubleshooting:** If the script reports that a module or a net does not exist, check the IDs at the top of it against the Modules widget and the Selection Details. If the graph does not appear but the text prints fine, the `dot_viewer` plugin is not enabled — the `.dot` file has still been written, and `dot -Tpng -ofsm.png fsm.dot` renders it outside HAL.
+**Troubleshooting:** If the solver cannot be found, HAL says so in the log. `solve_fsm` calls the `z3` binary by default, but it can enumerate the states instead: add `.with_brute_force()` to the configuration and no external tool is needed. On an FSM this small that mode is in fact the faster of the two, though its runtime doubles with every flip-flop you add, so it stops being an option on larger machines.
+
+If the script reports that a module or a net does not exist, check the IDs at the top of it against the Modules widget and the Selection Details. If the graph does not appear but the text prints fine, the `dot_viewer` plugin is not enabled — the `.dot` file has still been written, and `dot -Tpng -ofsm.png fsm.dot` renders it outside HAL.
 
 # Where to go from here
 
-- Try the solver's other mode: `config.with_brute_force()` enumerates every state instead of calling an SMT solver. On an FSM this small it is the faster of the two, and it needs no solver installed — but its runtime doubles with every flip-flop you add, so it stops being an option quickly.
+- Work out what the machine actually *does*: read the conditions on the transitions and see which inputs matter in which state. `graph.to_string()` prints them in full, without the truncation the graph labels apply.
 - Try [Simple ALU](Simple-ALU) next. It is the point where looking at gates stops being enough and you start proving what a circuit computes instead of concluding it.

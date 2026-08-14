@@ -1,6 +1,6 @@
 The _UART_ [example project](Example-Projects) is the most realistic of the small example netlists: a working serial interface core with a specification you already know. That makes it a good exercise circuit — you can check your reverse engineering results against what a UART is supposed to do.
 
-**Required plugins**
+**Requirements**
 
 None. This project ships without scripts on purpose and is meant to be worked through with the GUI alone.
 
