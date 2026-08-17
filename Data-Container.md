@@ -52,3 +52,9 @@ for gate in recovered_register:
 ```
 
 Pick a category of your own (rather than `generic`) so your annotations cannot collide with parsed data. For marking sets of elements that you want to see and manage in the GUI, [groupings](Grouping) are usually the better fit; use data entries when you need to attach a *value* rather than just membership.
+
+# See also
+
+- [Gate](Gate), [Net](Net) and [Module](Module) — the classes that inherit this functionality
+- [Grouping](Grouping) — collecting elements instead of annotating them individually
+- [Selection Details Widget](Selection-Details-Widget) — where stored data shows up in the GUI

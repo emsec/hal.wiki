@@ -78,7 +78,7 @@ neighs_2 = graph_algorithm.get_neighborhood(graph, start_vertices=[3, 7], order=
 
 ## Shortest paths
 
-Either one or all shortest paths starting at a `from_gate` and leading to one or many `to_gates` can be computed using `get_shortest_paths` or `get_all_shortest_paths`. If multiple `to_gates` are given, one (or all) shortest path is returned for each of the `to_gates`. Instead of gates, vertices may also be provided. Furthermore, a direction must be specified similar to [Neighborhoods](Neighborhoods). A list of shortest paths is returned with each shortest path being a list of vertices.
+Either one or all shortest paths starting at a `from_gate` and leading to one or many `to_gates` can be computed using `get_shortest_paths` or `get_all_shortest_paths`. If multiple `to_gates` are given, one (or all) shortest path is returned for each of the `to_gates`. Instead of gates, vertices may also be provided. Furthermore, a direction must be specified similar to [Neighborhoods](#neighborhoods). A list of shortest paths is returned with each shortest path being a list of vertices.
 
 ```python
 # two shortest paths will be returned, one from g2 to g7 and one from g2 to g9
@@ -101,3 +101,10 @@ sg4 = graph_algorithm.get_subgraph(graph, [g3, g4, g5])   # subgraph from a list
 
 ## Additional algorithms
 The `igraph` framework provides a rich set of other graph algorithms that have not yet been added to HAL. However, the `graph_algorithm` plugin can be easily extended since most of igraph's algorithms only require the graph object as input, which is already available from within the `NetlistGraph` object. Many of the other utility functions required to prepare the parameters for these not-yet-supported algorithms are also readily available.
+
+# See also
+
+- [Netlist](Netlist) — the netlist a `NetlistGraph` is built from
+- [Decorators](Decorators#netlist-traversal-decorator) — traversal without leaving the netlist data model
+- [Netlist Utilities](Netlist-Utilities) — simpler structural queries such as gate chains
+- [Dot Viewer](dot-graph-viewer) — viewing exported graphs

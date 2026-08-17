@@ -90,3 +90,9 @@ This tab lists all additional data which is associated with the item. Each data 
 ## 12. comments
 This tab lists comments the user added to a module or gate item. A speech bubble in graphics view indicates that comments for the node exist. Within the tab comments can be added, edited, or deleted.
 
+# See also
+
+- [Selection](Selection) — what this widget shows the details of
+- [Gate](Gate), [Net](Net) and [Module](Module) — the properties presented here
+- [Data Container](Data-Container) — the data entries shown for each element
+- [Grouping](Grouping) — assigning selected elements to a grouping from this widget

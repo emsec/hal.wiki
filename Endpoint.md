@@ -40,3 +40,10 @@ clocked = net.get_destinations(lambda ep: ep.get_pin().get_type() == hal_py.PinT
 ```
 
 See [Gate Type](Gate-Type) for the complete list of available pin types and directions.
+
+# See also
+
+- [Net](Net) — the sources and destinations that endpoints represent
+- [Gate](Gate) — the gate side of an endpoint, and its pins
+- [Gate Type](Gate-Type) — pin types such as `clock` or `enable` that endpoint filters match on
+- [Decorators](Decorators#netlist-traversal-decorator) — traversal built on top of endpoint filters

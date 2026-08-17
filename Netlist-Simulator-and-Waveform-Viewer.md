@@ -469,3 +469,10 @@ sim_ctrl.generate_vcd("counter.vcd", 0, 300000)
 The generated vcd can be viewed using [gtkwave](https://github.com/gtkwave/gtkwave).
 
 ![Waveform of a simple counter](https://github.com/emsec/hal/blob/master/wiki_images/simulator/counter_gtkwave.png)
+
+# See also
+
+- [Toy Cipher](Toy-Cipher) — a complete simulation walkthrough, in the wizard and as a script
+- [Module](Module#managing-pin-groups) — pin groups, which is what lets the viewer show buses as single values
+- [Dataflow Analysis](Dataflow-Analysis) — recovering the registers worth looking at in the waveforms
+- [Sequential Symbolic Execution](Sequential-Symbolic-Execution) — reasoning over cycles symbolically instead of simulating concrete values

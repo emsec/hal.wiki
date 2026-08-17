@@ -9,3 +9,10 @@ If only a single gate, net, or module is selected, the user can navigate the net
 When selecting multiple netlist components, the pins/ports of gates/modules are highlighted using the respective selection color as well to indicate that the navigation feature described before is not currently available.
 
 ![](https://github.com/emsec/hal/blob/master/wiki_images/selection/multi_selection.png)
+
+# See also
+
+- [Selection Details Widget](Selection-Details-Widget) — detailed information on the current selection
+- [Graph View](Graph-View) — where selections are made and navigated
+- [Grouping](Grouping) — turning a selection into something that outlives it
+- [Python GUI API](Python-GUI-API) — reading and setting the selection from Python

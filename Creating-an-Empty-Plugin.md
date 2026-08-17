@@ -130,3 +130,9 @@ namespace hal
 ```
 
 This completes our empty and so far pretty useless example plugin. Check out [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin) to find out how to implement some actual functionality.
+
+# See also
+
+- [Create your own Plugins](Custom-Plugins) — the tutorial this page is the first step of
+- [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin) — the next step
+- [Building HAL](Building-HAL) — the build system your plugin plugs into

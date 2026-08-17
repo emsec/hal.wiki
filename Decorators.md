@@ -129,3 +129,10 @@ mod.delete_modules(lambda m: m.get_name().startswith("dana_"))
 ```
 
 Prefer these functions over manual `create_net` / `add_source` / `add_destination` sequences: they perform the consistency checks that hand-rolled rewiring tends to skip.
+
+# See also
+
+- [Netlist Utilities](Netlist-Utilities) — free functions covering ground the decorators do not
+- [Boolean Function](Boolean-Function) — what the subgraph and Boolean function decorators produce
+- [SMT Solving](SMT-Solving) — the usual next step once a subgraph function has been extracted
+- [Netlist](Netlist) — the netlist that gets decorated

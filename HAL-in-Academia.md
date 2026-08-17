@@ -48,3 +48,9 @@ HAL has been used in the context of numerous academic publications so far, some 
 * Carina Wiesen et al. "[Promoting the Acquisition of Hardware Reverse Engineering Skills](https://arxiv.org/pdf/2105.13725)." *IEEE Frontiers in Education Conference (FIE)*, 2019
 * Marc Fyrbiak et al. "[On the Difficulty of FSM-based Hardware Obfuscation](https://eprint.iacr.org/2019/1163.pdf)." *IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES)*, 2018
 * Carina Wiesen et al. "[Teaching Hardware Reverse Engineering: Educational Guidelines and Practical Insights](https://arxiv.org/pdf/1910.00312)." *IEEE International Conference on Teaching, Assessment, and Learning for Engineering (TALE)*, 2018
+
+# See also
+
+- [Introduction to HAL](Introduction-to-HAL) — what HAL is and how it is put together
+- [Provided Plugins](Provided-Plugins) — the tools behind many of the publications listed here
+- [Contributing](Contributing) — getting your own work into HAL

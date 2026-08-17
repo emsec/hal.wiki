@@ -69,3 +69,10 @@ Placement data is worth wiring up when available: gates belonging to the same wo
 # Includes
 
 Gate library files may reference other files. `add_include` registers such a dependency and `get_includes` lists them. These are used by [gate library writers](Gate-Library-Parsers-&-Writers) when serializing a library back to disk, and rarely need to be touched directly.
+
+# See also
+
+- [Gate Type](Gate-Type) — what a gate library is a container for
+- [Gate Library Files](Gate-Library-Files) — the libraries that ship with HAL
+- [Creating a Gate Library](Creating-a-Gate-Library) — writing a library file HAL can read
+- [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) — reading and writing liberty and HGL files

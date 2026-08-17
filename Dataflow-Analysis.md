@@ -94,3 +94,11 @@ res.write_txt("some/file/path/result.txt")             # writes a textual repres
 res.write_dot("some/file/path/graph.dot", {4, 5, 6})   # writes a .dot file describing the dataflow graph, but only includes register groups with IDs 4, 5, and 6 
 res.create_modules(group_ids={4, 5, 6})                          # creates modules for the register groups with ID 4, 5, and 6 within the netlist
 ```
+
+# See also
+
+- [Module](Module) — what `create_modules()` writes the recovered registers back as
+- [Module Identification](Module-Identification) — identifies the word-level operations between the recovered registers
+- [Bitorder Propagation](Bitorder-Propagation) — recovers the bit order DANA cannot know
+- [Toy Cipher](Toy-Cipher) — a worked example, in the GUI and as a script
+- [Dot Viewer](dot-graph-viewer) — displaying the `.dot` graph DANA can write

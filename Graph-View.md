@@ -246,3 +246,11 @@ Since the **Graph View** is the most complex widget in HAL GUI there are special
 * *GUI Debug Grid* adds grid lines to the graph view with tiny values indicating x and y position for nodes.
 * *Dump Junction Data* dumps for each net junction incoming and outgoing net lanes so that bugs in junction routing can be traced with external tools.
 * *Netlist event log* dumps all core events. Core events can be triggered by GUI actions but also by Pythons scripts or function- or plugin execution.
+
+# See also
+
+- [View](View) — what a graph view actually displays, and how views are managed
+- [Selection](Selection) — selecting elements, and the navigation that comes with a single selection
+- [Module Widget](Module-Widget) — the hierarchy that decides what folds into a single box here
+- [Grouping](Grouping) — colouring elements to keep track of them across views
+- [Selection Details Widget](Selection-Details-Widget) — the details of whatever is selected here

@@ -52,3 +52,8 @@ When selecting a net in the Graph View every occurrence of the net in the boolea
 ![Solve FSM Net Impact](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/solve_fsm_net.png)
  
 
+# See also
+
+- [Dataflow Analysis](Dataflow-Analysis) — writes `.dot` graphs of the recovered register structure
+- [Solve FSM](Solve-FSM) — writes the state transition graph this viewer can display
+- [Graph Algorithms](Graph-Algorithms) — the other way to work with the netlist as a graph

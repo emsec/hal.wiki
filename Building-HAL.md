@@ -165,3 +165,10 @@ Check whether it is one of the opt-in plugins listed [above](#which-plugins-are-
 
 ## Still stuck?
 Please [open an issue](https://github.com/emsec/hal/issues) and include your operating system, the exact `cmake` command you used, and the error output. See [Reporting Bugs](Reporting-Bugs).
+
+# See also
+
+- [Starting HAL](Starting-HAL) — running what you just built
+- [Provided Plugins](Provided-Plugins) — the plugins behind the build flags, and which are on by default
+- [Plugin Management](Plugin-Management) — activating plugins once HAL is running
+- [Reporting Bugs](Reporting-Bugs) — when the build fails in a way this page does not cover

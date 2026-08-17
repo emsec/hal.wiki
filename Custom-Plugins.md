@@ -5,3 +5,10 @@ In this tutorial we will give step-by-step instructions on how to implement, bui
 1. [Creating an Empty Plugin](Creating-an-Empty-Plugin)
 2. [Adding Functionality to a Plugin](Adding-Functionality-to-a-Plugin)
 3. [Creating Python Bindings for a Plugin](Creating-Python-Bindings-for-a-Plugin)
+
+# See also
+
+- [Provided Plugins](Provided-Plugins) — existing plugins to learn from before writing your own
+- [Core](Core) — the API a plugin is written against
+- [Plugin Management](Plugin-Management) — loading your plugin once it is built
+- [Contributing](Contributing) — contributing it back

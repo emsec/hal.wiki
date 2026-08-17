@@ -16,3 +16,9 @@ Underneath the table interactive buttons are explained. Once the user actively l
 Unloading the plugin will remove it from memory immediately. However, a plugin cannot be unloaded if it required as dependency by another plugin. In such a case a warning message will pop up explaining which other plugin needs to be unloaded first. Obviously the GUI plugin manager does not allow to unload the hal_gui plugin.
 
 The plugin manager does not come with a file notifier meaning that ongoing manipulations (e.g. recompile) of a plugin would not get noticed while the HAL session is running. If the user wants to reload a modified plugin in the middle of a session the `Refresh` button comes handy. This button causes all directory entries to be compared with memorized information thus (re-)loading all new or modified plugins.
+
+# See also
+
+- [Provided Plugins](Provided-Plugins) — what can be loaded
+- [Building HAL](Building-HAL) — building the plugins that are not compiled by default
+- [Create your own Plugins](Custom-Plugins) — writing one of your own

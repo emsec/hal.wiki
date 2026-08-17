@@ -144,3 +144,11 @@ pin_a3 = m.get_pin_by_name("A(3)")               # get the pin "A(3)" currently 
 m.remove_pin_from_group(some_group, pin_a3)      # remove "A(3)" from the pin group
 m.delete_pin_group(some_group)                   # delete the entire pin group
 ```
+
+# See also
+
+- [Netlist](Netlist) — the top module and the hierarchy that modules live in
+- [Grouping](Grouping) — the loose alternative for elements that do not form a unit
+- [Module Widget](Module-Widget) — the module hierarchy in the GUI
+- [Dataflow Analysis](Dataflow-Analysis) — creates modules from automatically recovered registers
+- [Bitorder Propagation](Bitorder-Propagation) — recovers the bit order of module pin groups

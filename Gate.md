@@ -126,3 +126,10 @@ netlist.is_vcc_gate(gate)          # returns True
 netlist.unmark_vcc_gate(gate)      # unmark gate
 netlist.get_gnd_gates()            # return all GND gates
 ```
+
+# See also
+
+- [Gate Type](Gate-Type) — the type a gate instantiates, and where its Boolean functions usually come from
+- [Endpoint](Endpoint) — the pin-level connection between a gate and a net
+- [Boolean Function](Boolean-Function) — reasoning about what a gate actually computes
+- [Data Container](Data-Container) — annotating a gate with your own findings

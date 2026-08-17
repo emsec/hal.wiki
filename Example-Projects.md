@@ -45,3 +45,9 @@ A UART core that receives 64 bit and echoes the same 64 bit back. Unlike the pro
 - **Requirements** — plugins `dataflow` and `hawkeye`, both opt-in, plus `netlist_preprocessing`, built by default
 
 An AES-128 encryption netlist that someone has tampered with. A full case study on a design of realistic size, combining several of the techniques above to locate a hardware Trojan and work out how it gets triggered.
+
+# See also
+
+- [Using HAL](Using-HAL) — importing a project and the basics these walkthroughs assume
+- [Python Editor Widget](Python-Editor-Widget) — where the scripts that ship with the projects are opened
+- [Provided Plugins](Provided-Plugins) — the plugins the individual projects rely on

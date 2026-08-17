@@ -135,3 +135,10 @@ present_sbox = [0xC,0x5,0x6,0xB,0x9,0x0,0xA,0xD,0x3,0xE,0xF,0x8,0x4,0x7,0x1,0x2]
 sbox_db.add("PRESENT", present_sbox)
 sbox_db.store(PATH_TO_SBOX_DB)
 ```
+
+# See also
+
+- [Netlist Preprocessing](Netlist-Preprocessing) — the cleanup passes HAWKEYE expects to have run
+- [Dataflow Analysis](Dataflow-Analysis) — recovering the registers a cipher operates on
+- [Crypto Trojan](Crypto-Trojan) — locating a crypto core in a realistic netlist
+- [Boolean Function](Boolean-Function) — the representation the S-box analysis works on

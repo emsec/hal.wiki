@@ -8,7 +8,7 @@ The left, right and bottom border of the HAL GUI provide buttons with the names 
 
 # Concepts
 
-The GUI uses three key concepts to guarantee easy interaction with the netlist. Described below are the concepts of [selections](Selection), [views](View) and [user interactions](User-Interactions). [Selections](Selection) and [views](View) are mainly used in the [Graph View](Graph-View). [User interactions](User-Interactions) are tracked internally to allow the user to revert certain actions by clicking the undo button on the upper left. Besides these abstract descriptions check the Graph View article [here](Graph-View) to see how these concepts are integrated in the workflow of the HAL GUI.
+The GUI uses three key concepts to guarantee easy interaction with the netlist. Described below are the concepts of [selections](Selection), [views](View) and [user interactions](#user-interactions). [Selections](Selection) and [views](View) are mainly used in the [Graph View](Graph-View). [User interactions](#user-interactions) are tracked internally to allow the user to revert certain actions by clicking the undo button on the upper left. Besides these abstract descriptions check the Graph View article [here](Graph-View) to see how these concepts are integrated in the workflow of the HAL GUI.
 
 ## Selections
 
@@ -97,3 +97,10 @@ See [here](Log-Widget) for more detailed descriptions on the features offered by
 The **Python GUI API** enables access to the HAL GUI through the [Python Console](https://github.com/emsec/hal/wiki/Python-Console-Widget) and through python scripts executed in the [Python Editor](https://github.com/emsec/hal/wiki/Python-Editor-Widget). The **Python GUI API** allows interacting with the current [selection](https://github.com/emsec/hal/wiki/Selection) of the [Graph View](https://github.com/emsec/hal/wiki/Graph-View). The python code can [retrieve](https://github.com/emsec/hal/wiki/Python-GUI-API#retrieve-items-and-item-ids) [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.com/emsec/hal/wiki/Net) and [modules](https://github.com/emsec/hal/wiki/Module) of the current selection as well as [select](https://github.com/emsec/hal/wiki/Python-GUI-API#select-items) and [deselect](https://github.com/emsec/hal/wiki/Python-GUI-API#deselect-items) items.
 
 See [here](Python-GUI-API) for more detailed descriptions on the features offered by the Python GUI API.
+
+# See also
+
+- [Graph View](Graph-View) — the widget most of the work happens in
+- [Selection](Selection) and [View](View) — the two concepts the whole GUI is organized around
+- [Python GUI API](Python-GUI-API) — driving selections and views from a script
+- [Settings](Settings) — themes, font sizes, and shortcuts

@@ -245,3 +245,10 @@ latch_comp.get_async_set_reset_behavior()    # returns a tuple describing the be
 state_comp.get_state_identifier()            # returns the identifier for the internal state
 state_comp.get_neg_state_identifier()        # returns the identifier for the negated internal state
 ```
+
+# See also
+
+- [Gate Library](Gate-Library) — the library a gate type always belongs to
+- [Gate](Gate) — the instances of a gate type within a netlist
+- [Boolean Function](Boolean-Function) — the functions a gate type defines for its output pins
+- [Creating a Gate Library](Creating-a-Gate-Library) — defining gate types of your own

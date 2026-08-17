@@ -11,3 +11,9 @@ Please send your bug report to [hal@csp.mpg.de](mailto:hal@csp.mpg.de) (in case 
 * the crash report that is automatically generated at the location from which you execute HAL (in case of an actual crash, i.e., segfault)
 
 We do understand that providing these information can be problematic in some instances. We assure you to treat everything you provide us with as confidential and guarantee to safely dispose of your files right after implementing a fix. If you cannot provide us with the requested files, we still appreciate a description of the discovered bugs that is as precise as possible.
+
+# See also
+
+- [Log Widget](Log-Widget) — the log output worth attaching to a report
+- [Building HAL](Building-HAL) — build problems that may not need a report at all
+- [Contributing](Contributing) — fixing it yourself instead

@@ -34,3 +34,9 @@ Toggles the minimap.
 
 ## Search
 Searches for text in the python script. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+
+# See also
+
+- [Python Console Widget](Python-Console-Widget) — the interactive counterpart for one-off commands
+- [Python GUI API](Python-GUI-API) — the GUI-specific functions available in scripts
+- [Example Projects](Example-Projects) — projects that ship with scripts already open in this editor

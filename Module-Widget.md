@@ -91,3 +91,10 @@ Focus on selected item in the [Graph View](Graph-View) if the current view conta
 ## 15. isolate in view
 
 Creates a new view containing the selected (module / gate / net) in the [Graph View](Graph-View). If used on net all source and destination gates connected to that net will be shown in the new view as well. The new view is also added to the list of the [Views Widget](Views-Widget).
+
+# See also
+
+- [Module](Module) — what the tree in this widget represents
+- [Graph View](Graph-View) — where modules are drawn, folded, and unfolded
+- [Views Widget](Views-Widget) — isolating a module in a view of its own
+- [Dataflow Analysis](Dataflow-Analysis) — a common source of the modules that appear here

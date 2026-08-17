@@ -207,7 +207,7 @@ Scripts that you want to keep should go into the [Python Editor](Python-Editor-W
 
 To hand a project to someone else, use *File > Export Project*, which produces a single `.zip` archive that they can bring in via [Import Project](#import-project).
 
-# Where to go from here
+# See also
 
 - Work through the [example projects](Example-Projects) — the fastest way to see real analyses.
 - Read up on the data model you have been poking at: [netlist](Netlist), [gate](Gate), [net](Net), [module](Module), [gate type](Gate-Type), [Boolean function](Boolean-Function).

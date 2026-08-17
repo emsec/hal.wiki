@@ -249,3 +249,10 @@ A gate library consists of a name, i.e., a unique identifier of the library, and
             ]
         },
 ```
+
+# See also
+
+- [Gate Library](Gate-Library) — what the file is parsed into at runtime
+- [Gate Type](Gate-Type) — the properties, pins, and components defined per gate type
+- [Gate Library Files](Gate-Library-Files) — the libraries that already ship with HAL
+- [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) — the liberty and HGL parsers

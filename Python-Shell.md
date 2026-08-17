@@ -107,3 +107,9 @@ Alternatively, export the netlist through a [netlist writer](Netlist-Parsers-&-W
 - The `hal_py` module can also be imported into a plain Python interpreter, provided the HAL library directory is on your `sys.path`. The plugin exists mainly to take care of that setup for you.
 
 See [Using HAL](Using-HAL) for an introduction to the API itself, and [Core](Core) for the data model it exposes.
+
+# See also
+
+- [Starting HAL](Starting-HAL) — the command line options, including `--python`
+- [Python Editor Widget](Python-Editor-Widget) — the same scripts, run inside the GUI
+- [Core](Core) — the API a script has access to

@@ -64,3 +64,9 @@ To find a specific view, a filter can be applied to the table. Pressing the shor
 By default, the views are filled in the tree by time of creation. Views created earlier are shown at the the top of the table. The order of Items in the table can be changed by drag'n drop. Most user interfaces indicate which drop is allowed (green +) and which drop is refused (red circle, e.g. you cannot drop a view on a view). Blame your operating system or window manager if this indicator is missing.
 
 The views in the directory branches can also be sorted by any column in ascending or descending order. To do so left click the appropriate header entry. A 'v' or '^' sign following the header label will indicate that sorting has been activated for this column. Note that Qt5 tree view interface does not offer a simple way to go back to the unsorted tree where you can directly influence the sort order by drag'n drop. Once we migrate to Qt6 this option will be available as well.
+
+# See also
+
+- [View](View) — the concept this widget manages
+- [Graph View](Graph-View) — what a view is displayed in
+- [Module Widget](Module-Widget) — isolating modules into new views

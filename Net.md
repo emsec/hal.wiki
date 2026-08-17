@@ -91,3 +91,10 @@ dangling = netlist.get_nets(lambda n: n.is_unrouted()
                             and not n.is_global_output_net())
 print(len(dangling), "dangling nets")
 ```
+
+# See also
+
+- [Endpoint](Endpoint) — the sources and destinations a net attaches to
+- [Gate](Gate) — what sits at the other end of every endpoint
+- [Decorators](Decorators#netlist-traversal-decorator) — traversal that follows nets through combinational logic
+- [Netlist](Netlist) — global input and output nets, and the netlist they belong to

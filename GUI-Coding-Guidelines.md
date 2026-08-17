@@ -87,3 +87,9 @@ Preprocessor constants should only be used if **absolutely necessary**. Its name
 ```cpp
 #define GUI_DEBUG_GRID
 ```
+
+# See also
+
+- [Contributing](Contributing) — the general contribution process
+- [GUI](GUI) — the interface these guidelines apply to
+- [Create your own Plugins](Custom-Plugins) — extending HAL without touching the GUI code

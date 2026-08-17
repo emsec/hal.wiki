@@ -423,3 +423,10 @@ module_id_list = [11, 38]             #build a list of module ids
 
 gui.deselectModule(module_id_list)    #deselects modules in HAL GUI Graph View
 ```
+
+# See also
+
+- [Selection](Selection) — the selection this API reads and manipulates
+- [View](View) — what the view-related functions operate on
+- [Python Console Widget](Python-Console-Widget) and [Python Editor Widget](Python-Editor-Widget) — where these functions are called from
+- [Python Thread](Python-Thread) — the experimental background interpreter and its GUI input dialogs

@@ -29,3 +29,9 @@ There is no guided script for this project — it is meant as practice. A reason
 4. [Simulate](Netlist-Simulator-and-Waveform-Viewer) the design with a serial frame on `UART_RX` and confirm that it appears on `UART_TX` — and that your identified registers hold what you expect while it happens.
 
 *A full step-by-step tutorial for this project is still work in progress.*
+
+# Where to go from here
+
+- Read up on the tools the approach above calls for: [dataflow analysis](Dataflow-Analysis) for the shift registers and counters, [Solve FSM](Solve-FSM) for the control logic, and [simulation](Netlist-Simulator-and-Waveform-Viewer) for checking your conclusions against an actual transmission.
+- Try [Toy Cipher](Toy-Cipher) if you would rather follow a guided script through the same two techniques before applying them here on your own.
+- Try [Crypto Trojan](Crypto-Trojan) once this one holds no surprises. It is the same kind of work at a realistic scale, on a design where you are looking for something that should not be there.

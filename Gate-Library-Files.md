@@ -9,3 +9,9 @@ While HAL also supports standard cell libraries provided in liberty format, it c
 * LSI 10k
 
 You may add additional gate libraries as desired. For a guide on how to produce a gate library file that can be read by HAL, please refer to the article on [Creating a Gate Library](Creating-a-Gate-Library).
+
+# See also
+
+- [Gate Library](Gate-Library) — what these files are parsed into
+- [Creating a Gate Library](Creating-a-Gate-Library) — writing a library file for a library that is not shipped
+- [Gate Library Parsers & Writers](Gate-Library-Parsers-&-Writers) — the liberty and HGL parsers behind them

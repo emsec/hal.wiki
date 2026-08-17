@@ -67,3 +67,10 @@ g.assign_gate(gate, True)   # reassign even if the gate is already in another gr
 ```
 
 Once a hypothesis holds up, promote it: create a [module](Module) and assign the grouping's gates to it, so the structure becomes a permanent part of the netlist.
+
+# See also
+
+- [Module](Module) — permanent structure with pins and hierarchy, for when a collection turns out to be a unit
+- [Groupings Widget](Groupings-Widget) — creating and managing groupings in the GUI
+- [Selection](Selection) — assigning the current selection to a grouping
+- [Data Container](Data-Container) — the other way to record what you found out about an element

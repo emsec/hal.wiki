@@ -71,3 +71,9 @@ Opens a popup to display the content of the grouping arranged as tree as in [mod
 ## Sort groupings
 
 By default, the groupings are ordered by their name. The order can be reversed by left clicking the _Name_ header. Left clicking the _ID_ / _Color_ header sorts the groupings by their id / color.
+
+# See also
+
+- [Grouping](Grouping) — the concept behind the table, and its Python API
+- [Selection](Selection) — assigning the current selection to a grouping
+- [Graph View](Graph-View) — where grouping colours show up

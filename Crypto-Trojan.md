@@ -127,3 +127,10 @@ candidate 1: 128 bit state register
 Two 128 bit registers, one of which contains the AES S-box — the other is the key register, which has no round function and therefore no S-box. An identified S-box is about as conclusive as netlist reverse engineering gets: it names the algorithm outright rather than merely suggesting a shape. Getting `AES` out of this netlist, from nothing but gates and without having told HAWKEYE what to look for, is the point of running it here.
 
 See [HAWKEYE](HAWKEYE) for what each detection option does, how to assemble an S-box database, and how to map results in the copied netlist back to the original.
+
+# Where to go from here
+
+- Recover the structure around the located core with [dataflow analysis](Dataflow-Analysis): the key and state registers are what the Trojan has to touch to leak anything.
+- Watch the suspicious logic run in the [simulator](Netlist-Simulator-and-Waveform-Viewer), and compare a clean encryption against one that triggers the Trojan.
+- Read [HAWKEYE](Hawkeye) in full for the detection options, S-box databases, and how to map results back to the original netlist.
+- Work through [Toy Cipher](Toy-Cipher) if the two techniques above are new to you — it is the same workflow on a design small enough to follow completely.

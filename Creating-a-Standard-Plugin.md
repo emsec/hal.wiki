@@ -311,3 +311,9 @@ Alternatively, you can use it via the HAL python interpreter:
 ```
 
 If you have any questions, feel free to ask them on our Slack channel: [![Slack](https://img.shields.io/badge/slack-join-blue.svg)](https://communityinviter.com/apps/hal-re/hal-re)
+
+# See also
+
+- [Create your own Plugins](Custom-Plugins) — the current, maintained version of this tutorial
+- [Creating an Empty Plugin](Creating-an-Empty-Plugin) — start here instead
+- [Provided Plugins](Provided-Plugins) — existing plugins to use as a template

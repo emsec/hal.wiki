@@ -46,3 +46,10 @@ netlist.get_top_module().get_submodules()  # the module hierarchy
 For a complete reference of every class and method, see the [C++ API documentation](https://emsec.github.io/hal/doc/) and the [Python API documentation](https://emsec.github.io/hal/pydoc/). The pages in this section are not a replacement for that reference — they explain what the concepts are for and show the parts you will use most.
 
 If you have not used HAL before, read [Using HAL](Using-HAL) first for a hands-on introduction, then come back here.
+
+# See also
+
+- [Netlist](Netlist) — the data model everything else in the core operates on
+- [Boolean Function](Boolean-Function) — how the core represents behavior rather than structure
+- [Decorators](Decorators) — higher-level operations wrapped around netlist elements
+- [Provided Plugins](Provided-Plugins) — the functionality built on top of the core

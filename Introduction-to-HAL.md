@@ -71,7 +71,19 @@ Note that **not all plugins are built by default**, which is worth knowing befor
 
 For the complete list — what each plugin does, its CMake flag, whether it is built by default, and a link to its documentation — see **[Provided Plugins](Provided-Plugins)**.
 
-# Where to go from here
+# Additional resources
+
+This wiki provides an overview of HAL and its most important applications, using small Python snippets to teach the underlying concepts.
+For a complete reference of every available function, see the API documentation:
+
+- [C++ API documentation](https://emsec.github.io/hal/doc/)
+- [Python API documentation](https://emsec.github.io/hal/pydoc/)
+
+For background on the project, watch our [talk at 36C3](https://media.ccc.de/v/36c3-10879-hal_-_the_open-source_hardware_analyzer), and see [HAL in Academia](HAL-in-Academia) for publications built on HAL and for how to cite it.
+
+Stuck, or missing something? Please [open an issue](https://github.com/emsec/hal/issues) — see [Reporting Bugs](Reporting-Bugs).
+
+# See also
 
 If this is your first contact with HAL, start here and work through it in order:
 
@@ -87,15 +99,3 @@ Once things click, where you go next depends on what you want to do:
 - **Use the existing tooling** — [Provided Plugins](Provided-Plugins) lists everything that ships with HAL, from dataflow analysis to simulation.
 - **Extend HAL** — [Create your own Plugins](Custom-Plugins) walks through writing a plugin, and there are dedicated guides for adding [netlist](Creating-a-Netlist-Parser) and [gate library](Creating-a-Gate-Library-Parser) parsers or a [gate library](Creating-a-Gate-Library) of your own.
 - **Publish with HAL** — [HAL in Academia](HAL-in-Academia) covers how to cite it and what has been built on it so far.
-
-# Additional resources
-
-This wiki provides an overview of HAL and its most important applications, using small Python snippets to teach the underlying concepts.
-For a complete reference of every available function, see the API documentation:
-
-- [C++ API documentation](https://emsec.github.io/hal/doc/)
-- [Python API documentation](https://emsec.github.io/hal/pydoc/)
-
-For background on the project, watch our [talk at 36C3](https://media.ccc.de/v/36c3-10879-hal_-_the_open-source_hardware_analyzer), and see [HAL in Academia](HAL-in-Academia) for publications built on HAL and for how to cite it.
-
-Stuck, or missing something? Please [open an issue](https://github.com/emsec/hal/issues) — see [Reporting Bugs](Reporting-Bugs).

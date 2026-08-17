@@ -80,3 +80,10 @@ These are not analysis tools and are of interest mainly to HAL developers.
 - **Some plugins depend on others.** [Resynthesis](Resynthesis), for instance, needs the genlib writer to hand a gate library to Yosys. Building with `-DBUILD_ALL_PLUGINS=ON` avoids having to track this yourself.
 - **Some plugins need external tools at runtime.** Simulation requires [Verilator](https://www.veripool.org/verilator/), and [resynthesis](Resynthesis) requires [Yosys](https://yosyshq.net/yosys/).
 - **Building a plugin is not the same as activating it.** Some plugins additionally need to be enabled in the [Plugin Manager](Plugin-Management) (main menu > Utilities), which requires restarting HAL.
+
+# See also
+
+- [Plugin Management](Plugin-Management) — loading and unloading plugins in the GUI
+- [Building HAL](Building-HAL) — building the plugins that are not compiled by default
+- [Create your own Plugins](Custom-Plugins) — when none of the above does what you need
+- [Core](Core) — the functionality that is always there, without any plugin

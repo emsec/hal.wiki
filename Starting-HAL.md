@@ -71,3 +71,10 @@ Plugins may register additional command line options. They only show up in `hal 
 ```
 
 For scripted analyses, the usual workflow is to open a project and drive HAL through the Python API — either via the [python_shell](Python-Shell) plugin or through the [Python editor](Python-Editor-Widget) inside the GUI. See [Using HAL](Using-HAL) for a first walkthrough.
+
+# See also
+
+- [Using HAL](Using-HAL) — importing a netlist and finding your way around once HAL is up
+- [Python Shell](Python-Shell) — the `--python` route, in detail
+- [GUI](GUI) — the interface you land in without any options
+- [Building HAL](Building-HAL) — getting there in the first place

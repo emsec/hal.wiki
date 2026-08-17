@@ -39,3 +39,9 @@ At this point of time we have no experience concerning the performance when eval
 
 # Graphical visualization of results
 By checking "Show in graphic view" the states of all evaluated nets are shown by grouping colors. That works best if all selections have been cleared.
+
+# See also
+
+- [Boolean Function](Boolean-Function) — what the evaluator computes with
+- [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) — the equivalent for circuits with registers and time
+- [Decorators](Decorators#subgraph-netlist-decorator) — extracting the subcircuit function to evaluate
