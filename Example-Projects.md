@@ -26,7 +26,7 @@ An extremely simple 8-bit ALU with a 2-bit opcode. This is where HAL stops being
 
 - **Size** — 135 gates, 169 nets
 - **Gate library** — Xilinx UNISIM
-- **Requirements** — plugins `dataflow` and `netlist_simulator_controller`, both opt-in; Verilator has to be installed
+- **Requirements** — plugins `dataflow`, `netlist_simulator_controller` and `waveform_viewer`, all opt-in; Verilator has to be installed
 
 A small — and deliberately insecure — block cipher. The first design large enough that staring at the graph stops working, which is exactly why it introduces the two techniques you will reach for most often on real netlists: [dataflow analysis](Dataflow-Analysis) to recover the register structure, and [simulation](Netlist-Simulator-and-Waveform-Viewer) to watch the circuit run.
 
