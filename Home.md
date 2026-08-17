@@ -28,6 +28,8 @@
   * [Gate Library](Gate-Library) - Holds all available gate types of a specific standard cell library.
     * [Gate Type](Gate-Type) - Specifies details of the underlying type of a gate.
   * [Boolean Function](Boolean-Function) - Specifies the Boolean function of a gate (type).
+    * [SMT Solving](SMT-Solving) - Prove properties of Boolean functions, or find a counterexample, using an external solver.
+    * [Symbolic Execution](Symbolic-Execution) - Evaluate and simplify Boolean functions against a state of variable bindings.
   * [Decorators](Decorators) - Higher-level operations wrapping a netlist, net, or Boolean function.
   * [Netlist Utilities](Netlist-Utilities) - A set of utility functions operating on the netlist providing diverse functionality.
 * [GUI](GUI) - An in-depth description of the HAL GUI and its functionalities.

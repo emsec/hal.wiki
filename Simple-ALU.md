@@ -8,9 +8,9 @@ That last part matters more than it sounds. Everything below depends on knowing 
 
 | Requirement | Type | Needed for | Availability |
 | --- | --- | --- | --- |
-| `z3` | dependency | discharging the equivalence check | must be installed and on the path |
+| `z3` | dependency | discharging the equivalence check | must be installed |
 
-No plugin is needed for this project — SMT solving is part of HAL's core API rather than a plugin. HAL does shell out to a solver binary though, so `z3` has to be installed and findable, see [Building HAL](Building-HAL).
+No plugin is needed for this project — SMT solving is part of HAL's core API rather than a plugin, see [SMT Solving](SMT-Solving). HAL does shell out to a solver binary though, so `z3` has to be installed where HAL looks for it: `/usr/bin`, `/usr/local/bin` or `/opt/homebrew/bin`. See [Building HAL](Building-HAL).
 
 # Opening the project
 
@@ -108,7 +108,7 @@ op_code_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Eq(var_op, hal_py.Bo
 
 ## Step 4 — Query the solver
 
-Hand both constraints to a solver and ask. The query configuration picks the engine — `z3` here — and a timeout in milliseconds.
+Hand both constraints to a solver and ask. The query configuration picks the engine — `z3` here — and a timeout, which is **in seconds**: the `1000` below is a deliberately generous ceiling, not a millisecond budget. See [SMT Solving](SMT-Solving) for the rest of the interface.
 
 ```python
 solver = hal_py.SMT.Solver([adder_cstr, op_code_cstr])

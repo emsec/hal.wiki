@@ -110,6 +110,10 @@ For small functions, the complete behavior is often more informative than indivi
 print(func.get_truth_table_as_string(function_name="O"))
 ```
 
-Truth tables are only practical up to roughly 10 input variables, since their size doubles with each one. Beyond that, use SMT solving to compare functions instead of enumerating them: query the solver with the *inequality* of two functions and check that the result is `Unsat`. The [Simple ALU](Simple-ALU) example project walks through exactly this, including why asking for equality directly would give you a misleading answer.
+Truth tables are only practical up to roughly 10 input variables, since their size doubles with each one. Beyond that, use [SMT solving](SMT-Solving) to compare functions instead of enumerating them: query the solver with the *inequality* of two functions and check that the result is `Unsat`. The [Simple ALU](Simple-ALU) example project walks through exactly this, including why asking for equality directly would give you a misleading answer.
 
-**Note**: For more information on how to combine multiple gates and generate a Boolean function depending on multiple gates and inputs, have a look at the [Subgraph Netlist Decorator](Decorators#subgraph-netlist-decorator).
+# See also
+
+- [SMT Solving](SMT-Solving) — state a property as a set of constraints and have a solver prove it or hand you a counterexample. This is what you reach for once functions get too large to compare by hand or by truth table.
+- [Symbolic Execution](Symbolic-Execution) — the rewriting engine behind `simplify_local()`, `simplify()` and `evaluate()`, and how to drive it yourself to partially evaluate a function with some of its inputs pinned down.
+- [Decorators](Decorators#subgraph-netlist-decorator) — the `SubgraphNetlistDecorator` combines multiple gates into one Boolean function depending on multiple gates and inputs, which is where most non-trivial functions come from.
