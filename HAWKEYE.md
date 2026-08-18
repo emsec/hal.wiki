@@ -41,7 +41,7 @@ c_nets.components = hawkeye.DetectionConfiguration.Components.NONE
 c_nets.timeout = 10
 c_nets.min_register_size = 10
 
-candidates = hawkeye.detect_candidates(netlist, [c_nets], min_state_size=40)
+candidates = hawkeye.CipherCandidate.detect(netlist, [c_nets], min_state_size=40)
 ```
 
 Sometimes it helps to relax the control configuration to `Control.CHECK_PINS` instead of `Control.CHECK_NETS`, which will just check whether the same pins of flip-flops are used, but they no longer have to be connected to the same control nets. This can also be done in combination with `Control.CHECK_NETS`.
@@ -57,7 +57,7 @@ c_pins = hawkeye.DetectionConfiguration()
 c_pins.control = hawkeye.DetectionConfiguration.Control.CHECK_PINS
 ...
 
-candidates = hawkeye.detect_candidates(netlist, [c_nets, c_pins], min_state_size=40)
+candidates = hawkeye.CipherCandidate.detect(netlist, [c_nets, c_pins], min_state_size=40)
 ```
 
 If flip-flops are controlled synchronously, their control inputs are often moved into combinational logic, which makes it harder to differentiate between flip-flops that do not belong to the same register. In the paper, we observed this being the case for some of our ASIC benchmarks. To address this issue, HAWKEYE supports the detection of strongly connected components (SCCs) within the neighborhoods while they are computed to refine results. As the flip-flops of a round-based implementation usually form an SCC, this approach ensures that only the state flip-flops end up in the state register candidate. In the paper, this refinement is referred to as Method 2.
@@ -74,24 +74,24 @@ config.equivalent_types = [["FD1", "FD1P"]]
 config.timeout = 10
 config.min_register_size = 10
 
-candidates = hawkeye.detect_candidates(netlist, [config], min_state_size=40)
+candidates = hawkeye.CipherCandidate.detect(netlist, [config], min_state_size=40)
 ```
 
-Once state register candidates have been discovered, they can be passed on to HAWKEYE's round function analysis to, e.g., search for S-boxes. However, using `get_in_reg()` and `get_out_reg()`, the input and output registers associated with the register candidate can be retrieved, e.g., to create respective modules in the netlist.
+A candidate discovered this way only knows its state register, which can be retrieved with `get_input_reg()` and `get_output_reg()`, e.g., to create respective modules in the netlist. Both return the flip-flops ordered by gate ID, and for a round-based implementation the two are identical. Everything beyond the register is filled in by the analysis steps below, so use `has_round_function()` and `get_sboxes()` to find out how far a candidate has been analyzed.
 
 # Isolate round function
 
-To isolate the round function for further analysis, the register candidates can be passed to `RoundCandidate.from_register_candidate()` to construct a round function candidate. This will first create a partial deep copy of the original netlist under analysis, with the copy comprising only the gates of the state input and output registers as well as the combinational logic in between. In case of a round-based implementation, the input register is often identical to the output register, which would require handling of some edge cases further down the line. Hence, while copying the partial netlist, HAWKEYE also duplicates this register and reconnects the round function logic to ensure that input and output register are distinct. 
+To isolate the round function for further analysis, call `build_round_function()` on a candidate. This determines the combinational logic computing the next state, i.e., the gates between the input and the output register, which can then be retrieved with `get_round_logic()`.
 
 ```python
-round_candidates = list()
-
 for c in candidates:
-    rc = hawkeye.RoundCandidate.from_register_candidate(c)
-    round_candidates.append(rc)
+    if not c.build_round_function():
+        continue
 ```
 
-While creating a round function candidate, HAWKEYE will also annotate its state input and output nets, any control nets, and other nets (e.g., plaintext and (round)key) feeding into the combinational round function logic. Please note that, while these nets can be retrieved using `get_state_inputs()`, `get_state_outputs()`, `get_control_inputs()`, and `get_other_inputs()`, they will be from the copied netlist and additional steps need to be taken to map them to the original netlist. To this end, the gate and net IDs can be used, as they should be identical to the ones used in the original netlist (with the exception of the output register in case of a round-based implementation, since it is a duplicate of the input register).
+The analysis operates on the netlist under analysis itself, so all gates and nets of a candidate are the ones of that netlist and can be inspected or grouped into modules directly, without any mapping. For a round-based implementation, where the input register is also the output register, the feedback would close a cycle through every state flip-flop. Rather than copying the register, HAWKEYE represents each of its flip-flops by two vertices in the graph it analyzes: a primary vertex carrying the outgoing edges and a shadow vertex carrying the incoming ones. The graph is available through `get_graph()`.
+
+While computing the round function, HAWKEYE also annotates its state input and output nets, any control nets, and other nets (e.g., plaintext and (round)key) feeding into the combinational round function logic. These can be retrieved using `get_state_inputs()`, `get_state_outputs()`, `get_control_inputs()`, and `get_other_inputs()`.
 
 # Locate and identify S-Boxes
 
@@ -107,21 +107,31 @@ A ready-to-use database ships with HAL. Its source lives at `plugins/hawkeye/sbo
 
 Point `from_file()` at that path, or at your own database if you have built one (see [below](#creating-and-editing-an-s-box-database)).
 
-After the database has been set up, HAWKEYE can search for S-boxes using structural analysis using `locate_sboxes()`. This will ideally produce one or more S-box candidates that comprise of input flip-flops and some combinational logic and come with annotated input and output gates. Next, `identify_sbox()` can be called on each of these candidates to attempt to identify them using functional analysis.
+After the database has been set up, HAWKEYE can search for S-boxes using structural analysis using `locate_sboxes()`. This produces one or more S-boxes that comprise of input flip-flops and some combinational logic and come with annotated input and output gates, available as `input_gates`, `output_gates` and `component`. Since the exact size and shape of an S-box is not known in advance, the search deliberately produces more S-boxes than the round function actually contains, among them several variants of the same S-box that differ only in which of the surplus gates are taken as its outputs.
+
+`identify_sboxes()` then matches them against the database using functional analysis and annotates each one with the outcome, which is either `identified` (see `identified_as`), `unidentified`, or `superseded` if another variant of the same S-box was identified before it. It returns the number of S-boxes identified.
 
 ```python
 sbox_db = hawkeye.SBoxDatabase.from_file(os.path.join(str(hal_py.CoreUtils.get_share_directory()), "sbox-database.json"))
 
-for rc in round_candidates:
-    sbox_candidates = hawkeye.locate_sboxes(rc)
-    sbox_name = ""
+for c in candidates:
+    c.locate_sboxes()
+    c.identify_sboxes(sbox_db)
 
-    for sc in sbox_candidates:
-        sbox_name = hawkeye.identify_sbox(sc, sbox_db)
-        if sbox_name != "":
-            break
+    for sbox in c.get_sboxes():
+        if sbox.status == hawkeye.SBoxStatus.identified:
+            print(sbox.identified_as, [g.id for g in sbox.input_gates])
+```
 
-    print(sbox_name)
+To identify a single S-box without annotating it, use `identify_sbox()` on the candidate instead. Note that an S-box that simply does not match anything in the database is not an error: in that case an empty string is returned.
+
+# Writing the results back into the netlist
+
+Finally, `create_modules()` writes a candidate back into the netlist as a module hierarchy: one module holding the entire candidate, a submodule holding its state register, and one submodule per identified S-box holding its combinational gates.
+
+```python
+for c in candidates:
+    module = c.create_modules()
 ```
 
 # Creating and editing an S-Box database
