@@ -95,7 +95,7 @@ While computing the round function, HAWKEYE also annotates its state input and o
 
 # Locate and identify S-Boxes
 
-Once the combinational logic of the round function has been isolated and its inputs have been annotated, HAWKEYE can be tasked to search for known S-boxes within the round function candidate. To this end, it first needs to load or create a database of known S-boxes. This database comprises linear representatives of many S-boxes of up to 8 bits, against which HAWKEYE will later match S-box candidates extracted from logic (under affine equivalence).
+Once the combinational logic of the round function has been isolated and its inputs have been annotated, HAWKEYE can be tasked to search for known S-boxes within the round function of a candidate. To this end, it first needs to load or create a database of known S-boxes. This database comprises linear representatives of many S-boxes of up to 8 bits, against which HAWKEYE will later match S-box candidates extracted from logic (under affine equivalence).
 
 A ready-to-use database ships with HAL. Its source lives at `plugins/hawkeye/sbox-database.json` and the build copies it to **`<build>/share/hal/sbox-database.json`**, which is where you should load it from at runtime. It currently contains seven S-boxes, grouped by bit size:
 
@@ -107,11 +107,13 @@ A ready-to-use database ships with HAL. Its source lives at `plugins/hawkeye/sbo
 
 Point `from_file()` at that path, or at your own database if you have built one (see [below](#creating-and-editing-an-s-box-database)).
 
-After the database has been set up, HAWKEYE can search for S-boxes using structural analysis using `locate_sboxes()`. This produces one or more S-boxes that comprise of input flip-flops and some combinational logic and come with annotated input and output gates, available as `input_gates`, `output_gates` and `component`. Since the exact size and shape of an S-box is not known in advance, the search deliberately produces more S-boxes than the round function actually contains, among them several variants of the same S-box that differ only in which of the surplus gates are taken as its outputs.
+After the database has been set up, HAWKEYE can search for S-boxes using structural analysis using `locate_sboxes()`. This produces the S-boxes it finds, possibly none, each of which comprises of input flip-flops and some combinational logic and come with annotated input and output gates, available as `input_gates`, `output_gates` and `component`. Since the exact size and shape of an S-box is not known in advance, the search deliberately produces more S-boxes than the round function actually contains, among them several variants of the same S-box that differ only in which of the surplus gates are taken as its outputs.
 
 `identify_sboxes()` then matches them against the database using functional analysis and annotates each one with the outcome, which is either `identified` (see `identified_as`), `unidentified`, or `superseded` if another variant of the same S-box was identified before it. It returns the number of S-boxes identified.
 
 ```python
+import os
+
 sbox_db = hawkeye.SBoxDatabase.from_file(os.path.join(str(hal_py.CoreUtils.get_share_directory()), "sbox-database.json"))
 
 for c in candidates:
@@ -143,7 +145,7 @@ sbox_db = hawkeye.SBoxDatabase()
 present_sbox = [0xC,0x5,0x6,0xB,0x9,0x0,0xA,0xD,0x3,0xE,0xF,0x8,0x4,0x7,0x1,0x2]
 
 sbox_db.add("PRESENT", present_sbox)
-sbox_db.store(PATH_TO_SBOX_DB)
+sbox_db.store("my-sbox-database.json")
 ```
 
 # See also
