@@ -32,11 +32,27 @@ dst = (unknown_module.get_id(), "B")
 known_orders = bitorder_propagation.propagate_bitorder(netlist, src, dst)
 ```
 
-`propagate_bitorder` returns a dict mapping each `(module, pin group)` to a dict from [net](Net) to bit index — containing both the newly derived orders and the ones already known — or `None` on failure. Overloads accept lists of sources and destinations to resolve several groups in one run.
+`propagate_bitorder` returns a `BitOrderResult` — the orders it derived together with the ones it was given — or `None` on failure. Overloads accept lists of sources and destinations to resolve several groups in one run.
+
+A `BitOrderResult` holds one `BitOrder` per pin group, and a `BitOrder` is a module, a pin group, and the index of each of its [nets](Net):
+
+```python
+for bit_order in known_orders:
+    print(bit_order.module.name, bit_order.pin_group.name)
+    for net, index in bit_order.order:
+        print(f"  {index}: {net.name}")
+
+# or ask about one pin group directly
+bit_order = known_orders.get(unknown_module, pin_group)
+if bit_order is not None and bit_order.is_continuous():
+    net_of_bit_0 = bit_order.get_net_at(0)
+```
+
+Iterating over a result walks the bit orders by module and pin group ID, so a run reads the same from one invocation to the next.
 
 ## Applying the result
 
-Propagation computes the bit order but does not by itself rearrange anything. `reorder_module_pin_groups(ordered_module_pin_groups)` takes the returned mapping and reorders the actual pin groups in the netlist to match, returning `True` on success.
+Propagation computes the bit order but does not by itself rearrange anything. `reorder_module_pin_groups(bit_orders)` takes a `BitOrderResult` and reorders the actual pin groups in the netlist to match, returning `True` on success.
 
 ```python
 bitorder_propagation.reorder_module_pin_groups(known_orders)
@@ -46,14 +62,23 @@ After this, the pin groups are in the correct order, and word-level tooling buil
 
 ## Further functions
 
-`propagate_module_pingroup_bitorder(src, dst, enforce_continuous_bitorders=True)` is the lower-level entry point, taking the known indices directly as a mapping from nets to indices. Setting `enforce_continuous_bitorders=False` also permits orders with gaps, which is occasionally necessary when part of a bus is unused but generally worth leaving enabled, since a continuous order is a strong sanity check on the result.
+`propagate_module_pingroup_bitorder(src, dst, enforce_continuous_bitorders=True)` is the lower-level entry point, taking the known orders as a `BitOrderResult` you build yourself:
 
-`export_bitorder_propagation_information(...)` writes out the information collected during a run, which is useful for inspecting why a particular order was or was not derived.
+```python
+anchor = bitorder_propagation.BitOrder(known_module, known_pin_group, [(net, i) for i, net in enumerate(bus_nets)])
+result = bitorder_propagation.propagate_module_pingroup_bitorder(
+    bitorder_propagation.BitOrderResult([anchor]), {(unknown_module, unknown_pin_group)}
+)
+```
+
+`enforce_continuous_bitorders` governs what may be *given*, not what comes back: with it set to `False` an anchor whose indices leave a gap is accepted, and with it left at `True` such an anchor yields no order for the destination at all — quietly, with no error. What is reconstructed is continuous either way. Leaving it enabled is generally right, since an anchor that is not continuous usually means the anchor is wrong.
+
+`export_bitorder_propagation_information(src, dst, path)` does not propagate anything. It writes the *problem* out as JSON so that something other than HAL can solve it: every pin group involved as an indexed "word", the orders already known, and how the words connect. It returns the index each pin group was given among those words, so the numbers in the file can be related back to real pin groups. Reach for it when propagation cannot reconstruct an order and you want to attack it with a solver of your own.
 
 # Practical notes
 
 - **The anchor decides everything.** Propagation faithfully spreads whatever you give it, including a wrong order. Verify your starting point before trusting the output.
-- **Check for continuity.** A derived order that is not continuous usually indicates that the anchor or the pin grouping is off, rather than a genuinely sparse bus.
+- **Check for continuity.** `BitOrder.is_continuous()` tells you whether the indices run from 0 without a gap. An anchor that is not continuous usually means the anchor or the pin grouping is off, rather than a genuinely sparse bus.
 - **Run it before word-level analysis**, not after. [Module identification](Module-Identification) benefits directly from correctly ordered operands.
 
 # See also
