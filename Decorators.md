@@ -38,26 +38,62 @@ Return all combinational gates reachable from a gate or net, again with a set of
 cone = trav.get_next_combinational_gates(net, False, {hal_py.PinType.clock})
 ```
 
-## get_next_matching_gates
-The general form: traverse until you hit gates matching an arbitrary `target_gate_filter`. Additional filters control the traversal itself — `exit_endpoint_filter` decides whether the search may leave a gate through a given endpoint, and `entry_endpoint_filter` whether it may enter one. `continue_on_match` decides whether the search stops at a match or keeps going past it.
+## get_gates — the traversal underneath
+Every traversal above is one and the same walk, differing only in **where it stops relative to the gates it is looking for**. `get_gates` says that out loud instead of implying it through a pair of booleans:
 
 ```python
-# find the next MUX gates reachable from this net, without passing through clock pins
-muxes = trav.get_next_matching_gates(
-    net, True,
+# the next MUX gates reachable from this gate, not passing through clock pins
+muxes = trav.get_gates(
+    gate, hal_py.TraversalDirection.forward,
     lambda g: g.get_type().has_property(hal_py.GateTypeProperty.c_mux),
+    hal_py.TraversalStop.at_match,
     entry_endpoint_filter=lambda ep, depth: ep.get_pin().get_type() != hal_py.PinType.clock)
 ```
 
-Two variants refine this further: `get_next_matching_gates_until` traverses *while* gates match and stops when one does not, and `get_next_matching_gates_until_depth` bounds the search by depth.
+The `match` condition says what to collect; `TraversalStop` says where the walk halts:
 
-## get_shortest_path and get_shortest_path_distance
-Find the shortest path between two gates, or just its length. Both accept endpoint filters, so you can ask for the shortest path that does not pass through, say, reset logic.
+| `TraversalStop` | meaning | the collected gates are |
+|---|---|---|
+| `at_match` | stop at a gate the condition accepts | the **boundary** of the search — e.g. the next flip-flops behind a cone of logic |
+| `at_mismatch` | stop at a gate the condition rejects | one connected **region** of matches — e.g. the combinational logic between registers |
+| `never` | do not stop at gates at all | everything matching within reach; bound this with `max_depth` or the endpoint filters |
+
+`TraversalDirection` is `forward` (fan-out), `backward` (fan-in) or `both`, which returns the union of the two. `max_depth` bounds the walk, and the endpoint filters decide whether it may leave or enter a gate through a given endpoint.
+
+`get_next_sequential_gates` is `get_gates` with the condition pinned to sequential gates and `at_match`; `get_next_combinational_gates` pins combinational and `at_mismatch`. The older general forms remain — `get_next_matching_gates` (stops at matches), `get_next_matching_gates_until` (stops at *mismatches*, despite the name), `get_next_matching_gates_until_depth` (never stops, depth-bounded) — but `get_gates` is the one whose call sites read correctly.
+
+## Caching repeated traversals
+Asking the same kind of question for many start points — every flip-flop of a design, say — re-walks the same logic over and over. `make_traversal_cache` creates a store for **one specific traversal**: the direction, condition, stop rule and endpoint filters are sealed in at creation, and results are shared across every call using the cache.
 
 ```python
-path = trav.get_shortest_path(start_gate, end_gate, True)
-dist = trav.get_shortest_path_distance(start_gate, end_gate, True)
+is_seq = lambda g: g.get_type().has_property(hal_py.GateTypeProperty.sequential)
+cache = trav.make_traversal_cache(hal_py.TraversalDirection.forward, is_seq, hal_py.TraversalStop.at_match)
+for ff in flip_flops:
+    next_ffs = trav.get_gates(ff, cache)
 ```
+
+A cache can only be used for exactly the traversal it was created for and only on the netlist it was created for — anything else is refused rather than silently answered wrong. Drop it when the netlist is modified. There is deliberately no depth limit and the filters receive no depth: either would make a cached answer depend on how a net was reached, which is precisely what a cache must not do.
+
+## get_shortest_path and get_shortest_path_distance
+Find the shortest path between two gates, from a gate to any gate of a [module](Module), or every shortest path between two modules — or just the length. All accept endpoint filters, so you can ask for the shortest path that does not pass through, say, reset logic.
+
+```python
+path  = trav.get_shortest_path(start_gate, end_gate, hal_py.PinDirection.output)     # inout searches both ways
+paths = trav.get_shortest_path(module_a, module_b, hal_py.PinDirection.output)       # all tied-shortest paths
+dist  = trav.get_shortest_path_distance(start_gate, end_gate, hal_py.PinDirection.output)
+```
+
+A start gate that already belongs to the target module yields a path of just that gate, which tells "already there" apart from "unreachable" (an empty result).
+
+## get_gate_chain and get_complex_gate_chain
+Starting from a gate, follow a chain of identically-typed gates connected through the specified input and output pins, and return all gates in that chain. Carry chains and shift registers are the classic targets: finding them is a strong signal about word-level structure, since a carry chain implies an adder and its ordering reveals the bit order of the operands.
+
+```python
+chain = trav.get_gate_chain(start_gate)                       # any pins
+chain = trav.get_gate_chain(start_gate, [ci_pin], [co_pin])   # via specific pins
+```
+
+`get_complex_gate_chain` is the same idea for chains built from a repeating *sequence* of gate types rather than a single type — for example a chain alternating between a LUT and a carry gate, as produced by FPGA synthesis for arithmetic. An optional `filter` on both further restricts which gates may join the chain.
 
 # Subgraph netlist decorator
 

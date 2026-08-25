@@ -17,7 +17,7 @@ The insight this plugin builds on is that bit order **propagates**. Once you kno
 The plugin operates on [module pin groups](Module#managing-pin-groups), not on loose nets. Before using it you need:
 
 1. **Modules with pin groups.** [Dataflow analysis](Dataflow-Analysis) creates modules for recovered registers; the pins of those modules are what gets ordered.
-2. **At least one known bit order** to start from — the anchor. This is the part you have to establish yourself, typically from a carry chain (see `get_gate_chain` in [Netlist Utilities](Netlist-Utilities)), from global inputs and outputs whose meaning is known, or from a design constant you recognize.
+2. **At least one known bit order** to start from — the anchor. This is the part you have to establish yourself, typically from a carry chain (see `get_gate_chain` in [Decorators](Decorators#get_gate_chain-and-get_complex_gate_chain)), from global inputs and outputs whose meaning is known, or from a design constant you recognize.
 
 # Usage
 
@@ -86,4 +86,4 @@ result = bitorder_propagation.propagate_module_pingroup_bitorder(
 - [Module](Module#managing-pin-groups) — pin groups and how they are managed
 - [Dataflow Analysis](Dataflow-Analysis) — recovers the registers whose pins get ordered
 - [Module Identification](Module-Identification) — the main consumer of correct bit orders
-- [Netlist Utilities](Netlist-Utilities) — `get_gate_chain` for finding carry chains to anchor on
+- [Decorators](Decorators#get_gate_chain-and-get_complex_gate_chain) — `get_gate_chain` for finding carry chains to anchor on
