@@ -6,7 +6,7 @@ from hal_py import NetlistUtils
 
 > **This module is being phased out.** Netlist utilities predate HAL's [decorators](Decorators), and their functionality is progressively moving there: netlist traversal to the `NetlistTraversalDecorator`, Boolean function extraction and subgraph copying to the `SubgraphNetlistDecorator`, and netlist modification to the `NetlistModificationDecorator`. Cleanup passes have moved to the [netlist preprocessing](Netlist-Preprocessing) plugin. Prefer those for new code — only the functions documented below remain the recommended way to do their respective job.
 
-The functions that remain here are worth knowing, because they implement structure detection that is tedious and error-prone to write by hand.
+**Every function of this module is now deprecated or moved.** Calling one from Python logs a warning naming its replacement, once per function. The sections below say where each went; the module itself will be removed in a future version.
 
 # Path and connectivity
 
@@ -28,11 +28,12 @@ For repeated calls over many gates, create a [traversal cache](Decorators#cachin
 
 It remains the fastest way to answer "is there any connection between these two parts of the design at all?" — the question you ask, for example, when checking whether a key register can influence an output it should never reach, as in the [Crypto Trojan](Crypto-Trojan) example.
 
-## get_nets_at_pins
-Get the nets connected to a specific subset of a gate's pins. Convenient when you want, say, only the data inputs of a wide gate and not its control pins.
+## get_nets_at_pins *(deprecated)*
+> **Deprecated** without a replacement, because it never needed one — it is a per-pin lookup that [`Gate`](Gate) already provides:
 
 ```python
-nets = NetlistUtils.get_nets_at_pins(gate, data_pins)
+nets = [gate.get_fan_in_net(p) if p.direction == hal_py.PinDirection.input else gate.get_fan_out_net(p)
+        for p in pins]
 ```
 
 # Structure detection
@@ -40,12 +41,8 @@ nets = NetlistUtils.get_nets_at_pins(gate, data_pins)
 ## get_gate_chain and get_complex_gate_chain *(moved)*
 > **Moved** to the `NetlistTraversalDecorator`, where the rest of the traversal lives — see [Decorators](Decorators#get_gate_chain-and-get_complex_gate_chain). The functionality is unchanged.
 
-## get_common_inputs
-Given a set of gates, return the nets that feed at least `threshold` of them. Shared inputs across a group of gates typically indicate a shared control signal — a clock enable, a select line, a round constant — and hence that the gates belong together. This makes it a cheap way to test whether a candidate group of gates really forms one functional unit.
-
-```python
-shared = NetlistUtils.get_common_inputs(gates, threshold=len(gates) // 2)
-```
+## get_common_inputs *(moved)*
+> **Moved** to the `NetlistTraversalDecorator`, unchanged in behaviour — see [Decorators](Decorators#get_common_inputs).
 
 ## get_ff_dependency_matrix *(deprecated)*
 > **Deprecated.** Use `boolean_influence.get_ff_dependency_matrix` from the [Boolean influence](Boolean-Influence) plugin, which computes the same matrix and can additionally weight each dependency by how strongly one flip-flop influences the other:

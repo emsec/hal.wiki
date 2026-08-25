@@ -95,6 +95,13 @@ chain = trav.get_gate_chain(start_gate, [ci_pin], [co_pin])   # via specific pin
 
 `get_complex_gate_chain` is the same idea for chains built from a repeating *sequence* of gate types rather than a single type — for example a chain alternating between a LUT and a carry gate, as produced by FPGA synthesis for arithmetic. An optional `filter` on both further restricts which gates may join the chain.
 
+## get_common_inputs
+Given a set of gates, return the nets that feed at least `threshold` of them (`0` requires all; nets driven by GND or VCC do not count). Shared inputs across a group of gates typically indicate a shared control signal — a clock enable, a select line, a round constant — and hence that the gates belong together. This makes it a cheap way to test whether a candidate group of gates really forms one functional unit.
+
+```python
+shared = trav.get_common_inputs(gates, threshold=len(gates) // 2)
+```
+
 # Subgraph netlist decorator
 
 It is often desirable to generate a Boolean function that is made up of multiple interconnected combinational gates. For this purpose, instantiate a `SubgraphNetlistDecorator` on the netlist and use its `get_subgraph_function` method. It takes a [module](Module) or a list of gates plus the output net whose function you want, and recursively composes the Boolean functions of all combinational gates in between. See the respective [Python documentation](https://emsec.github.io/hal/pydoc/subgraph_netlist_decorator.html#hal_py.SubgraphNetlistDecorator.get_subgraph_function).
