@@ -37,7 +37,7 @@ The single-function form asserts that the function equals the one-bit constant `
 
 Several constraints are combined by conjunction: every one of them has to hold at the same time. That is what makes it easy to narrow a question down — one constraint states the property, the others pin inputs to the situation you care about.
 
-Constraints can be inspected again with `is_assignment()`, `get_assignment()` and `get_function()`. Printing one is not useful; the Python object has no string representation, so `print(cstr)` gives you an object address.
+Constraints can be inspected again with `is_assignment()`, `get_assignment()` and `get_function()`, or simply printed — `print(eq_cstr)` gives `A = 0b00000101`. The query configuration, the model and the solver result print the same way, which is the quickest way to see what a query was actually asked and what came back.
 
 # Configuring the query
 
