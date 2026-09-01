@@ -31,11 +31,11 @@ next_ffs = trav.get_next_sequential_gates(ff, True, {hal_py.PinType.clock})
 reg_graph = trav.get_next_sequential_gates_map(True, {hal_py.PinType.clock})
 ```
 
-## get_next_combinational_gates
-Return all combinational gates reachable from a gate or net, again with a set of forbidden pin types. This gives you the combinational cone feeding or fed by a signal — the set of gates you would hand to the [subgraph decorator](#subgraph-netlist-decorator) to obtain a Boolean function.
+## get_combinational_cone
+Return the combinational cone of a gate or net — its combinational fan-out (`successors=True`) or fan-in (`successors=False`), extending up to the sequential boundary — again with a set of forbidden pin types. This is the set of gates you would hand to the [subgraph decorator](#subgraph-netlist-decorator) to obtain a Boolean function.
 
 ```python
-cone = trav.get_next_combinational_gates(net, False, {hal_py.PinType.clock})
+cone = trav.get_combinational_cone(net, False, {hal_py.PinType.clock})
 ```
 
 ## get_gates — the traversal underneath
@@ -60,7 +60,7 @@ The `match` condition says what to collect; `TraversalStop` says where the walk 
 
 `TraversalDirection` is `forward` (fan-out), `backward` (fan-in) or `both`, which returns the union of the two. `max_depth` bounds the walk, and the endpoint filters decide whether it may leave or enter a gate through a given endpoint.
 
-`get_next_sequential_gates` is `get_gates` with the condition pinned to sequential gates and `at_match`; `get_next_combinational_gates` pins combinational and `at_mismatch`. The older general forms remain — `get_next_matching_gates` (stops at matches), `get_next_matching_gates_until` (stops at *mismatches*, despite the name), `get_next_matching_gates_until_depth` (never stops, depth-bounded) — but `get_gates` is the one whose call sites read correctly.
+`get_next_sequential_gates` is `get_gates` with the condition pinned to sequential gates and `at_match`; `get_combinational_cone` pins combinational and `at_mismatch`. The older general forms remain — `get_next_matching_gates` (stops at matches), `get_next_matching_gates_until` (stops at *mismatches*, despite the name), `get_next_matching_gates_until_depth` (never stops, depth-bounded) — but `get_gates` is the one whose call sites read correctly.
 
 ## Caching repeated traversals
 Asking the same kind of question for many start points — every flip-flop of a design, say — re-walks the same logic over and over. `make_traversal_cache` creates a store for **one specific traversal**: the direction, condition, stop rule and endpoint filters are sealed in at creation, and results are shared across every call using the cache.
