@@ -33,7 +33,7 @@ eq_cstr  = hal_py.SMT.Constraint(f, g)                                        # 
 bit_cstr = hal_py.SMT.Constraint(hal_py.BooleanFunction.Eq(f, g, 1))          # the same, written as one function
 ```
 
-The single-function form asserts that the function equals the one-bit constant `1`, so the function has to be one bit wide. Handing it a wider function does not raise — the solver rejects the generated SMT-LIB and the query comes back `Unknown`, which is an unhelpful way to learn about a type error. Both `Eq` and `Not` take the width of their *result* as the last argument, which is `1` for a comparison no matter how wide its operands are.
+The single-function form asserts that the function equals the one-bit constant `1`, so the function has to be one bit wide. Handing it a wider function does not raise — the solver rejects the generated SMT-LIB and the query comes back `Unknown`, which is an unhelpful way to learn about a type error. `Eq` takes the width of its *result* as the last argument, which is `1` no matter how wide the operands being compared are.
 
 Several constraints are combined by conjunction: every one of them has to hold at the same time. That is what makes it easy to narrow a question down — one constraint states the property, the others pin inputs to the situation you care about.
 
@@ -142,6 +142,8 @@ neq = hal_py.SMT.Constraint(
 res = hal_py.SMT.Solver([neq]).query(hal_py.SMT.QueryConfig())
 print(res.is_unsat())   # True — no input distinguishes f from g, De Morgan holds on all 8 bits
 ```
+
+The two `1`s in the constraint are result widths: `Eq(f, g, 1)` compares the 8-bit operands down to a single bit, and the `Not` negating it is one bit wide as well — like `Eq`, it takes the width of its *result* as the last argument.
 
 When the check comes back `Sat` instead, the failed proof turns into a lead. Run it again with `with_model_generation()` and the model is the exact input on which the two functions part ways — comparing `f` above against `A | B` yields `{'A': (128, 8), 'B': (0, 8)}`, an input the two functions map to different values. Feed that input into [simulation](Netlist-Simulator-and-Waveform-Viewer) or into `model.evaluate()` on intermediate functions and you can follow the disagreement back to the gate that causes it. For a check you expect to pass, leave model generation off and save the solver the work.
 
