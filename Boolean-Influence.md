@@ -70,4 +70,4 @@ The weighted version is the more informative one: it distinguishes a flip-flop t
 - [Boolean Function](Boolean-Function) — the representation this operates on
 - [Decorators](Decorators) — the `SubgraphNetlistDecorator` used to build subcircuit functions
 - [Dataflow Analysis](Dataflow-Analysis) — consumer of the flip-flop dependency matrix
-- [HAWKEYE](Hawkeye) — locating cryptographic primitives, a related behavioral analysis
+- [HAWKEYE](HAWKEYE) — locating cryptographic primitives, a related behavioral analysis

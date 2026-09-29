@@ -10,7 +10,7 @@ This page is the complete index of what is included. To add your own, see [Creat
 | --- | --- | --- | :---: |
 | [Dataflow Analysis](Dataflow-Analysis) | DANA — recover word-level structures such as registers from gate-level netlists | `PL_DATAFLOW` | ❌ |
 | [Module Identification](Module-Identification) | Identify word-level operations such as additions, counters, and comparisons | `PL_MODULE_IDENTIFICATION` | ❌ |
-| [HAWKEYE](Hawkeye) | Locate arbitrary symmetric cryptographic implementations in gate-level netlists | `PL_HAWKEYE` | ❌ |
+| [HAWKEYE](HAWKEYE) | Locate arbitrary symmetric cryptographic implementations in gate-level netlists | `PL_HAWKEYE` | ❌ |
 | [Bitorder Propagation](Bitorder-Propagation) | Propagate known bit orders to module pin groups of unknown bit order | `PL_BITORDER_PROPAGATION` | ❌ |
 | [Solve FSM](Solve-FSM) | Generate state transition graphs for finite state machines | `PL_SOLVE_FSM` | ✅ |
 | [Graph Algorithms](Graph-Algorithms) | Graph algorithms based on [igraph](https://igraph.org), operating on a netlist graph abstraction | `PL_GRAPH_ALGORITHM` | ✅ |

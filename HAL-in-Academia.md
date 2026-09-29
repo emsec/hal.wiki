@@ -1,6 +1,6 @@
 Historically, HAL has been developed as an academic tool to make netlist reverse engineering research more comparable and reproducible and to encourage open-source publications. Although the tool gained some traction among practitioners more recently, it is still primarily developed by and for academics.
 
-Several of the techniques published in the papers listed below are shipped with HAL as plugins — for example [DANA](Dataflow-Analysis) for dataflow analysis and [HAWKEYE](Hawkeye) for locating cryptographic primitives — so you can build on them directly instead of reimplementing them.
+Several of the techniques published in the papers listed below are shipped with HAL as plugins — for example [DANA](Dataflow-Analysis) for dataflow analysis and [HAWKEYE](HAWKEYE) for locating cryptographic primitives — so you can build on them directly instead of reimplementing them.
 
 For evaluating your own techniques, we also maintain a set of modern state-of-the-art benchmark circuits in a separate [repository](https://github.com/emsec/hal-benchmarks).
 

@@ -56,7 +56,7 @@
   * [Graph Algorithms](Graph-Algorithms) - An interface to [igraph](https://igraph.org) that enables running graph algorithms on a netlist.
   * [Dataflow Analysis](Dataflow-Analysis) - DANA tool to automatically analyze the flow of data through the netlist.
   * [Module Identification](Module-Identification) - Automatically identify word-level operations such as additions, counters, and comparisons.
-  * [HAWKEYE](Hawkeye) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist.
+  * [HAWKEYE](HAWKEYE) - A tool to automatically locate symmetric cryptographic primitives within a gate-level netlist.
   * [Bitorder Propagation](Bitorder-Propagation) - Recover the bit order of module pin groups by propagating known orderings.
   * [Logic Evaluator](Logic-Evaluator) - A tool to evaluate the behavior of (sub-)networks comprising only combinatorical logic.
   * [Netlist Simulator and Waveform Viewer](Netlist-Simulator-and-Waveform-Viewer) - A simulation framework with integrated viewer for waveform analysis.

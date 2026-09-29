@@ -132,5 +132,5 @@ See [HAWKEYE](HAWKEYE) for what each detection option does, how to assemble an S
 
 - Recover the structure around the located core with [dataflow analysis](Dataflow-Analysis): the key and state registers are what the Trojan has to touch to leak anything.
 - Watch the suspicious logic run in the [simulator](Netlist-Simulator-and-Waveform-Viewer), and compare a clean encryption against one that triggers the Trojan.
-- Read [HAWKEYE](Hawkeye) in full for the detection options, S-box databases, and how to map results back to the original netlist.
+- Read [HAWKEYE](HAWKEYE) in full for the detection options, S-box databases, and how to map results back to the original netlist.
 - Work through [Toy Cipher](Toy-Cipher) if the two techniques above are new to you — it is the same workflow on a design small enough to follow completely.
