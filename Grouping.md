@@ -44,7 +44,7 @@ gates = g.get_gates()                             # return a list containing onl
 g.remove_gate(gates[0])                           # remove gate with ID 1 from grouping
 ```
 
-Each gate, net, and module always known what grouping it resides in. Hence, by calling `get_grouping` on one of these elements, one retrieves the containing grouping. If an element is not part of a grouping, this will simply return `None`.
+Each gate, net, and module always knows what grouping it resides in. Hence, by calling `get_grouping` on one of these elements, one retrieves the containing grouping. If an element is not part of a grouping, this will simply return `None`.
 
 ```python
 gate = netlist.get_gate_by_id(1)                  # get the gate with ID 1

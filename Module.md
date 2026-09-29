@@ -38,8 +38,10 @@ m = netlist.create_module("example_module", netlist.get_top_module())   # create
 m.assign_gate(netlist.get_gate_by_id(1))                                # assign gate with ID 1 to module
 m.contains_gate(netlist.get_gate_by_id(4))                              # return 'false'
 gates = m.get_gates()                                                   # return a list containing only the gate with ID 1
-m.remove_gate(gates[0])                                                 # remove gate with ID 1 from module
+m.remove_gate(gates[0])                                                 # remove gate with ID 1 from module (it is moved to the top module)
 ```
+
+Note that a gate always belongs to exactly one module. Hence, `remove_gate` and `remove_gates` do not remove the gate from the hierarchy entirely but move it to the top module.
 
 A module's parent module can be obtained using `get_parent_module`. For the top module, this will return `None`. Furthermore, the gates of a module may also be accessed by ID using `get_gate_by_id`.
 
@@ -51,7 +53,7 @@ top.get_parent_module()                            # return None
 top.get_gate_by_id(4)                              # get gate with ID 4 from top module if present within the module
 ```
 
-Note that `get_gates`, `get_submodules`, `get_nets`, `contains_gate`, and `contains_module` operate on the module's *direct* content by default. Each accepts a `recursive` flag to include everything in nested submodules as well — which is almost always what you want once a hierarchy exists:
+Note that `get_gates`, `get_submodules`, `contains_gate`, and `contains_module` operate on the module's *direct* content by default. Each accepts a `recursive` flag to include everything in nested submodules as well — which is almost always what you want once a hierarchy exists:
 
 ```python
 m.get_gates()                       # only gates directly assigned to m
@@ -75,7 +77,7 @@ m.set_parent_module(other_module)   # re-parent the module
 
 # Managing nets
 
-The nets contained in a module are dynamically assigned depending on the gates belonging to the module. Nets can either be inputs, outputs, or internal to the module. Note that a net may also fall into multiple of these categories at the same time. Input nets are all nets that have a destination within the module and are either a global input to the netlist or have at least one of their sources outside of the module. Similarly, output nets have a source within the module and are either a global netlist output or have at least one destination outside of the module. Internal nets do have at least one source and one destination within the module, but may have additional outside connections. Hence, a net with sources and destinations both inside and outside of the module is regarded as input, output, and internal. To access those nets, the functions `get_input_nets`, `get_output_nets`, and `get_internal_nets` each return a respective list of nets. To get all nets that have at least one source or one destination within the module, `get_nets` may be used. Additionally, to check whether a net is an input, output, or internal net, the functions `is_input_net`, `is_output_net`, `is_internal_net` are provided.
+The nets contained in a module are dynamically assigned depending on the gates belonging to the module. Nets can either be inputs, outputs, or internal to the module. Note that a net may also fall into multiple of these categories at the same time. Input nets are all nets that have a destination within the module and are either a global input to the netlist or have at least one of their sources outside of the module. Similarly, output nets have a source within the module and are either a global netlist output or have at least one destination outside of the module. Internal nets do have at least one source and one destination within the module, but may have additional outside connections. Hence, a net with sources and destinations both inside and outside of the module is regarded as input, output, and internal. To access those nets, the functions `get_input_nets`, `get_output_nets`, and `get_internal_nets` each return a respective list of nets. To get all nets that have at least one source or one destination within the module, `get_nets` may be used. In contrast to `get_gates` and `get_submodules`, these net queries always consider the gates of all submodules as well, i.e., a gate within a submodule counts as being inside the module. Additionally, to check whether a net is an input, output, or internal net, the functions `is_input_net`, `is_output_net`, `is_internal_net` are provided.
 
 ```python
 nets = m.get_nets()                     # get all nets of the module
@@ -85,7 +87,7 @@ internal_nets = m.get_internal_nets()   # get all internal nets of the module
 
 The input and output nets are effectively the *interface* of whatever you have isolated into the module, and inspecting them is usually the first thing to do after creating one. A recovered register whose input nets include a signal you already identified as a clock enable, or whose output nets lead straight to a global output, tells you a lot about its role in the design.
 
-Because net assignment is derived from the gates in the module, it is recomputed automatically whenever gates are added or removed. `update_nets` forces this recomputation and is only needed if the netlist was modified in a way HAL could not observe.
+Because net assignment is derived from the gates in the module, it is recomputed automatically whenever gates are added or removed. `update_nets` forces this recomputation; it can only be used when automatic net checks have been disabled using `netlist.enable_automatic_net_checks(False)`, e.g., to speed up large batches of modifications.
 
 # Managing pins
 Similar to [gate types](Gate-Type), modules also feature pins through which they are connected to surrounding circuitry. Each `ModulePin` is assigned an ID unique within the owning module, a name, a direction, a type, and a net. Usually, module pins are automatically assigned whenever gates are added or removed to/from the respective module. Manual creation of module pins is usually not desirable and hence strongly discouraged. However, names and types of the pins may be changed on demand.
@@ -122,13 +124,15 @@ A so called `ModulePinGroup` is used to enable multi-bit pins. This matters more
 
 Since the bit order within a group determines the meaning of that value, it must be correct -- recovering it from the surrounding circuitry (carry chains, shift registers) is what the [bitorder propagation](Bitorder-Propagation) plugin is for. On creation, every pin is automatically assigned to a pin group that contains just that very pin. If needed, this can be prevented using the `create_group` flag of the `create_pin` function. However, in the end HAL requires each pin to be part of a group to avoid memory inconsistency. Hence, when disabling auto-assignment to a pin group on pin creation, the user must ensure that the respective pin is manually assigned to a pin group later on. 
 
-Pin groups can be created using `create_pin_group` and providing a name for the group and an ordered list of pins to be assigned to the group. Optionally, a direction, type, order (ascending or descending), and start_index can be provided. Pins can then be accesses either directly or through their group. All pin groups of a module can be accessed using `get_pin_groups`. As for module pins, pin groups can also be retrieved by their unique ID or name using `get_pin_group_by_id` and `get_pin_group_by_name`. The class `ModulePinGroup` offers functions to retrieve ID (`get_id`), name (`get_name`), direction (`get_direction`), type (`get_type`), order (`is_ascending`), and start index (`get_start_index`) of a pin group. The pins of the group are returned by `get_pins`. To get a pin at a certain index of the group, `get_pin_at_index` may be used. To get the index of a given pin within a group, the function `get_index` is provided.
+Pin groups can be created using `create_pin_group` and providing a name for the group and an ordered list of pins to be assigned to the group. Optionally, a direction, type, order (ascending or descending), and start_index can be provided. Pins can then be accessed either directly or through their group. All pin groups of a module can be accessed using `get_pin_groups`. As for module pins, pin groups can also be retrieved by their unique ID or name using `get_pin_group_by_id` and `get_pin_group_by_name`. The class `ModulePinGroup` offers functions to retrieve ID (`get_id`), name (`get_name`), direction (`get_direction`), type (`get_type`), order (`is_ascending`), and start index (`get_start_index`) of a pin group. The pins of the group are returned by `get_pins`. To get a pin at a certain index of the group, `get_pin_at_index` may be used. To get the index of a given pin within a group, the function `get_index` is provided.
 
 ```python
+a0 = m.get_pin_by_name("A(0)")                                 # get module pin "A(0)"
+a1 = m.get_pin_by_name("A(1)")                                 # get module pin "A(1)"
 m.create_pin_group("A", [a0, a1], hal_py.PinDirection.input)   # assign both pins to a new pin group with name "A"
-groups = m.get_pin_groups()                                    # get all pin groups of the gate type
-a = m.get_pin_group_by_name("A")                               # get pin group named "A" of the gate type
-pins = a.get_pins()                                            # get all pins belonging to group "A" of the gate type as an ordered list
+groups = m.get_pin_groups()                                    # get all pin groups of module m
+a = m.get_pin_group_by_name("A")                               # get pin group named "A" of module m
+pins = a.get_pins()                                            # get all pins belonging to group "A" of module m as an ordered list
 ```
 
 The class `Module` provides additional functions to facilitate more advanced options to handle pin groups. Module pin groups can be deleted using `delete_pin_group`, which will result in every pin previously belonging to the group being assigned to a new pin group only containing that one pin. In addition, pins may also be assigned to a group after creation of the group using `assign_pin_to_group`. The order of pins within a group can be changed using `move_pin_within_group`. Finally, a pin may be removed from a group using `remove_pin_from_group`. Note that the indices within a pin group are always continuous. Removing a pin will cause the index gap being closed by all subsequent pins resulting in their indices shifting by 1.

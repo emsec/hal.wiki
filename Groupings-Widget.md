@@ -1,4 +1,4 @@
-The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). The purpose of groupings is to provide the option to group any number of modules, gates, and nets and highlight them with the grouping color. From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
+The **Groupings Widget** provides a table of all existing [groupings](https://github.com/emsec/hal/wiki/Grouping). The purpose of groupings is to provide the option to group any number of modules, gates, and nets and highlight them with the grouping color. Each module, gate, or net can belong to at most one grouping; assigning an item that is already part of a grouping (e.g., via "Reassign gate to grouping" in a context menu) moves it to the new grouping. From within the widget, new groupings can be created, selected in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View), have their name or color changed and deleted.
 
 ![Groupings Widget](https://github.com/emsec/hal/blob/master/wiki_images/groupings_widget/groupings_widget.png)
 
@@ -46,7 +46,7 @@ Creates a new, empty Grouping.
 
 ## 2. rename grouping
 
-Opens a prompt to change the name of the selected grouping. The new name must be unique. This action can also be triggered by double clicking the name of a grouping in the table.
+Opens a prompt to change the name of the selected grouping. The new name must be unique.
 
 ## 3. change grouping color
 
@@ -58,19 +58,19 @@ Adds all [gates](https://github.com/emsec/hal/wiki/Gate), [nets](https://github.
 
 ## 5. delete grouping
 
-Deletes the selected grouping. Gates, nets and modules associated with this grouping are not deleted.
+Deletes the selected grouping. Gates, nets and modules associated with this grouping are not deleted. This action can also be triggered by pressing the _Delete Item_ keybind (default <kbd>Del</kbd>) while the table is focused.
 
 ## 6. search grouping
 
-To find a specific grouping, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only groupings matching the text in the search bar are shown in the table. The groupings can be filtered by their name. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
+To find a specific grouping, a filter can be applied to the table. Pressing the shortcut <kbd>CTRL</kbd> + <kbd>F</kbd> while the widget is focused or left-clicking the magnifying glass in the toolbar of the widget toggles the search bar. As a result, only groupings matching the text in the search bar are shown in the table. By default, the search text is matched against the name, the id, and the color (as hex code, e.g. `#ff0000`) of each grouping. The search options of the search bar allow to restrict the search to specific columns and to enable _Exact match_, _Case sensitive_, or _Regular expression_ matching. The filter is only active when the searchbar is visible. The magnifying glass in the toolbar changes to a green color to indicate that the filter is active.
 
 ## 7. show grouping content
 
-Opens a popup to display the content of the grouping arranged as tree as in [module widget](https://github.com/emsec/hal/wiki/module-widget). For details concerning the context menu of this tree please refer to the linked page.
+Opens a popup to display the content of the grouping arranged as tree as in [Module Widget](Module-Widget). For details concerning the context menu of this tree please refer to the linked page. This action can also be triggered by double clicking the name of a grouping in the table.
 
 ## Sort groupings
 
-By default, the groupings are ordered by their name. The order can be reversed by left clicking the _Name_ header. Left clicking the _ID_ / _Color_ header sorts the groupings by their id / color.
+By default, the groupings are ordered by their name. The order can be reversed by left clicking the _Grouping Name_ header. Left clicking the _ID_ / _Color_ header sorts the groupings by their id / color.
 
 # See also
 

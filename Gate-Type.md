@@ -28,6 +28,7 @@ Available properties are:
 * `pll`: a phase-locked loop gate type.
 * `oscillator`: an oscillator gate type.
 * `scan`: a gate type belonging to a scan chain.
+* `delay`: a delay gate type.
 
 In addition, a set of properties prefixed with `c_` describes the concrete combinational function a gate type implements. Note the prefix — the identifier is `c_mux`, not `mux`:
 
@@ -108,7 +109,7 @@ Two gate types may be evaluated for equality using the `==` and `!=` operators. 
 
 Each gate type comes with at least one `GatePin` to facilitate connections between gates. As mentioned above, a pin always has one of four directions (`PinDirection`). Furthermore, each pin can be assigned a pin type (`PinType`) in case it implements some special functionality. 
 
-Pins can be added using the `create_pin` function by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. Again, for backwards compatibility the functions `get_input_pins` or `get_output_pins` may also be called. Furthermore, `get_pin_names`, `get_input_pin_names`, and `get_output_pin_names` return an ordered list of the names of the pins instead of the pins themselves.
+Pins can be added using the `create_pin` function by providing at least a pins name and direction. Optionally, the pin type can also be specified and will be set to `none` otherwise. In order to retrieve a list of all pins in the exact order they have been added to the gate type (i.e., when parsing them from a standard cell library), the function `get_pins` may be used. For backwards compatibility, the functions `get_input_pins` or `get_output_pins` may also be called. Furthermore, `get_pin_names`, `get_input_pin_names`, and `get_output_pin_names` return an ordered list of the names of the pins instead of the pins themselves.
   
 ```python
 gt.create_pin("A", hal_py.PinDirection.input)                           # add an input pin called "A"
@@ -132,7 +133,7 @@ type = pin.get_type()             # get the type of the pin
 
 A so called `GatePinGroup` is used to enable multi-bit pins. The pins to be assigned to a group first need to be created using the `create_pin` function. On creation, every pin is automatically assigned to a pin group that contains just that very pin. If needed, this can be prevented using the `create_group` flag of the `create_pin` function. However, in the end HAL requires each pin to be part of a group to avoid memory inconsistency. Hence, when disabling auto-assignment to a pin group on pin creation, the user must ensure that the respective pin is manually assigned to a pin group later on. 
 
-Pin groups can be created using `create_pin_group` and providing a name for the group and an ordered list of pins to be assigned to the group. Optionally, a direction, type, order (ascending or descending), and start_index can be provided. Pins can then be accesses either directly or through their group. All pin groups of a gate type can be accessed using `get_pin_groups`. As for gate pins, pin groups can also be retrieved by their unique ID or name using `get_pin_group_by_id` and `get_pin_group_by_name`. The class `GatePinGroup` offers functions to retrieve ID (`get_id`), name (`get_name`), direction (`get_direction`), type (`get_type`), order (`is_ascending`), and start index (`get_start_index`) of a pin group. The pins of the group are returned by `get_pins`. To get a pin at a certain index of the group, `get_pin_at_index` may be used. To get the index of a given pin within a group, the function `get_index` is provided.
+Pin groups can be created using `create_pin_group` and providing a name for the group and an ordered list of pins to be assigned to the group. Optionally, a direction, type, order (ascending or descending), and start_index can be provided. Pins can then be accessed either directly or through their group. All pin groups of a gate type can be accessed using `get_pin_groups`. As for gate pins, pin groups can also be retrieved by their unique ID or name using `get_pin_group_by_id` and `get_pin_group_by_name`. The class `GatePinGroup` offers functions to retrieve ID (`get_id`), name (`get_name`), direction (`get_direction`), type (`get_type`), order (`is_ascending`), and start index (`get_start_index`) of a pin group. The pins of the group are returned by `get_pins`. To get a pin at a certain index of the group, `get_pin_at_index` may be used. To get the index of a given pin within a group, the function `get_index` is provided.
 
 ```python
 a0 = gt.create_pin("A(0)", hal_py.PinDirection.input)           # create an input pin called "A(0)"
@@ -165,6 +166,7 @@ A gate type may comprise none, one, or multiple nested components that extend th
 * `init`: stores the data category and a list of identifiers at which initialization data for a gate of the respective gate type is located.
 * `state`: keeps identifiers for the internal state and negated internal state of sequential gates.
 * `ram_port`: provides information on a single port of a RAM, such as Boolean functions for clock and enable, identifiers for address and data pin groups, and a flag to determine whether port provides read or write access.
+* `mac`: marks a gate type as a multiply-accumulate unit; it does not hold any additional information.
 
 All components of a gate type can be retrieved using `get_components`. This function also takes an optional filter allowing the user to narrow down the resulting list of components. An empty list is returned if the filter does not match any components. If just a single component is desired, `get_component` may be used in combination with a respective filter. If the filter specified for the latter function matches none or multiple components, `None` will be returned. Additionally, `is_class_of` can be used to determine whether a given component is of a desired type. Finally, `has_component_of_type` returns true only if the gate type has a component of the specified type.
 
@@ -189,7 +191,7 @@ lut_comp = lut_gt.get_component(lambda c: hal_py.LUTComponent.is_class_of(c))
 init_comp = lut_gt.get_component(lambda c: hal_py.InitComponent.is_class_of(c))
 init_comp.get_init_category()     # returns "generic"
 init_comp.get_init_identifier()   # returns ["INIT"]
-lut_comp.is_init_ascending()      # returns True
+lut_comp.is_init_ascending()      # returns False, i.e., the configuration string is read in descending order
 ```
 
 Note that only output pins of type 'lut' generate their Boolean function from the respective configuration string.

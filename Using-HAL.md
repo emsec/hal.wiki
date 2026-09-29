@@ -18,15 +18,15 @@ There are three ways to get started:
 
 # Import netlist
 
-Choose *File > Import Netlist* and select your netlist file. HAL currently ships parsers for structural **Verilog** and **VHDL**; the file dialog only offers the formats for which a [netlist parser](Netlist-Parsers-&-Writers) is available in your build.
+Choose *File > Import … > Import Netlist* and select your netlist file. This only works while no project is open — close the current project first. HAL currently ships parsers for structural **Verilog** and **VHDL**; the file dialog only offers the formats for which a [netlist parser](Netlist-Parsers-&-Writers) is available in your build.
 
 HAL then shows the **Netlist Import** dialog, which asks for three things:
 
 1. **Project directory.** Where the new project should be created. HAL suggests a directory next to your netlist file, named after it.
 
-2. **Gate library.** This is the important one. A netlist is nothing but instances of cells (`INV_X1`, `LUT6`, `FDRE`, ...) — without a [gate library](Gate-Library), HAL has no idea what any of them *do*. The gate library defines each [gate type](Gate-Type), its pins, and its Boolean function, and it is what makes analysis possible in the first place. Pick the library matching the technology your netlist was synthesized for; HAL's [built-in libraries](Gate-Library-Files) are offered in the selection. If your netlist uses a library that HAL does not know yet, you will need to provide one — either a `liberty` file from your vendor or a hand-written [HGL file](Creating-a-Gate-Library).
+2. **Gate library.** This is the important one. A netlist is nothing but instances of cells (`INV_X1`, `LUT6`, `FDRE`, ...) — without a [gate library](Gate-Library), HAL has no idea what any of them *do*. The gate library defines each [gate type](Gate-Type), its pins, and its Boolean function, and it is what makes analysis possible in the first place. Pick the library matching the technology your netlist was synthesized for; HAL's [built-in libraries](Gate-Library-Files) are offered in the selection, alongside *(Auto detect)*, which makes HAL search the known libraries for compatible ones and ask you to choose if several fit. If your netlist uses a library that HAL does not know yet, you will need to provide one — either a `liberty` file from your vendor or a hand-written [HGL file](Creating-a-Gate-Library).
 
-3. **Two checkboxes.** *Move imported netlist into project directory* and *Copy gate library into project directory*. Enabling both makes the project self-contained, which is what you want if you ever plan to move or share it.
+3. **Two checkboxes.** *Move imported netlist into project directory* moves (not copies) your original netlist file into the project directory; the project itself works from its own `<name>.hal` file either way. *Copy gate library into project directory* copies the selected gate library into the project, which is what makes the project self-contained — enable it if you ever plan to move or share the project. It has no effect with *(Auto detect)*.
 
 Confirm with *OK* and HAL parses the netlist. Depending on its size this may take a moment; the [Log Widget](Log-Widget) shows the progress and reports any parsing problems.
 
@@ -34,13 +34,13 @@ Confirm with *OK* and HAL parses the netlist. Depending on its size this may tak
 
 # Import project
 
-Example projects and projects shared by others come as zipped HAL projects. Choose *File > Import Project* and fill in:
+Example projects and projects shared by others come as zipped HAL projects. Choose *File > Import … > Import Project* and fill in:
 
 - **Zipped HAL project file** — the `.zip` archive, e.g. `hal/examples/crypto_trojan.zip`
 - **Decompress in directory** — where to unpack it
 - **Decompressed HAL project name** — the name of the resulting project directory
 
-HAL extracts the archive and opens the project immediately. To share a project of your own the other way round, use *File > Export Project*.
+HAL extracts the archive and opens the project immediately. *Import Project* is disabled while a project is open. To share a project of your own the other way round, use *File > Export … > Export Project*, which becomes available once a project is open.
 
 # What is in a project directory
 
@@ -51,14 +51,15 @@ Knowing the layout is useful once you start scripting or want to inspect things 
 | `.project.json` | The project manifest — which netlist and gate library belong to this project |
 | `<name>.hal` | The netlist itself, in HAL's own JSON-based serialization format |
 | `<name>.log` | The HAL log of this project |
-| `py/` *(optional)* | Python scripts stored inside the project; these show up in the [Python Editor](Python-Editor-Widget) |
+| `py/` | Python scripts stored inside the project; these show up in the [Python Editor](Python-Editor-Widget) |
 | `pythoneditor.json` | Which scripts are open in the [Python Editor](Python-Editor-Widget), and where each one lives |
 | `views.json` | Your saved [views](View) |
 | `groupings.json`, `groupingcolor.json` | Your [groupings](Grouping) and their colors |
 | `modulecolor.json` | Colors assigned to [modules](Module) |
 | `comments.json` | Comments you attached to netlist elements |
-| `simulator.json` | [Simulation](Netlist-Simulator-and-Waveform-Viewer) settings and results |
+| `simulator.json` | The [simulation](Netlist-Simulator-and-Waveform-Viewer) controllers of the project and their working directories |
 | `<library>.hgl` *(optional)* | The [gate library](Gate-Library), if it was copied into the project |
+| `autosave/` | Autosave copies of the project, used to restore your work after a crash (see [Saving your work](#saving-your-work)) |
 
 ## Files that may live elsewhere
 
@@ -69,7 +70,7 @@ Two things do not have to be stored inside the project directory, and the projec
 
 That is perfectly fine while you work locally, but it means the project directory on its own is not self-contained — copy it to another machine and the missing pieces will not come along.
 
-**Exporting handles this for you.** An exported `.zip` always contains everything: HAL copies the gate library and every externally stored Python script into the archive and rewrites the paths to point at the copies. A project you receive from someone else — including the [example projects](Example-Projects) — therefore always arrives complete.
+**Exporting handles this for you.** An exported `.zip` always contains everything: HAL copies the gate library and every externally stored Python script that is open in the [Python Editor](Python-Editor-Widget) into the archive and rewrites the paths to point at the copies. A project you receive from someone else — including the [example projects](Example-Projects) — therefore always arrives complete.
 
 # The top module
 
@@ -203,9 +204,11 @@ Scripts that you want to keep should go into the [Python Editor](Python-Editor-W
 
 # Saving your work
 
-*File > Save HAL Project* writes the netlist and all associated data back into the project directory. HAL will remind you about unsaved changes when you close a project or export it, but it is worth saving regularly — especially before running an expensive analysis.
+*File > Save HAL Project* writes the netlist and all associated data back into the project directory. HAL will remind you about unsaved changes when you close a project or export it (offering *Save* or *Export without save* in the latter case), but it is worth saving regularly — especially before running an expensive analysis.
 
-To hand a project to someone else, use *File > Export Project*, which produces a single `.zip` archive that they can bring in via [Import Project](#import-project).
+In addition, HAL autosaves the project into its `autosave/` subdirectory, by default every 30 seconds. Both can be changed in the [settings](Settings) under *eXpert Settings > Autosave* (*Autosave*, *Autosave Interval*). If HAL did not exit cleanly, it asks on the next opening of the project (*HAL did not exit cleanly*) whether to restore the last autosaved state. The `autosave/` directory is never included in an exported project.
+
+To hand a project to someone else, use *File > Export … > Export Project*, which produces a single `.zip` archive that they can bring in via [Import Project](#import-project).
 
 # See also
 

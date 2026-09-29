@@ -49,11 +49,13 @@ Duplicates the currently selected view. The new view added to the table and a ta
 
 ## Rename item
 
-Opens a prompt to change the name of the currently selected item (directory or view). Names must be unique, hence the user is responsible for choosing a name accordingly.
+Opens a prompt to change the name of the currently selected item (directory or view). View names must be unique and must not be empty; the prompt does not accept a name that is already used by another view. Directory names are not checked.
 
 ## Delete item
 
-Deletes the selected item (directory or view). If a view gets deleted it will also be removed from the Graph View. While views and empty directories deleted accidentally can be restored by undo button the deletion of a directory containing views cannot be undone.
+Deletes the selected item (directory or view). Alternatively, the shortcut <kbd>Del</kbd> can be used while the widget is focused. If a view gets deleted it will also be removed from the Graph View. While views and empty directories deleted accidentally can be restored by undo button the deletion of a directory containing views cannot be undone.
+
+Note that a view is also deleted automatically when its last remaining items get removed from it in the [Graph View](https://github.com/emsec/hal/wiki/Graph-View).
 
 ## Search view
 
@@ -63,7 +65,7 @@ To find a specific view, a filter can be applied to the table. Pressing the shor
 
 By default, the views are filled in the tree by time of creation. Views created earlier are shown at the the top of the table. The order of Items in the table can be changed by drag'n drop. Most user interfaces indicate which drop is allowed (green +) and which drop is refused (red circle, e.g. you cannot drop a view on a view). Blame your operating system or window manager if this indicator is missing.
 
-The views in the directory branches can also be sorted by any column in ascending or descending order. To do so left click the appropriate header entry. A 'v' or '^' sign following the header label will indicate that sorting has been activated for this column. Note that Qt5 tree view interface does not offer a simple way to go back to the unsorted tree where you can directly influence the sort order by drag'n drop. Once we migrate to Qt6 this option will be available as well.
+The views in the directory branches can also be sorted by any column in ascending or descending order. To do so left click the appropriate header entry. A 'v' or '^' sign following the header label will indicate that sorting has been activated for this column. Note that there is currently no simple way to go back to the unsorted tree where you can directly influence the sort order by drag'n drop.
 
 # See also
 

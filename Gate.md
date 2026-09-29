@@ -52,7 +52,7 @@ pred = g.get_predecessors()               # get all predecessor endpoints
 unique_succ = g.get_unique_successors()   # get all unique successor gates
 ```
 
-If you are interested in the gate connected to one specific pin, `get_predecessor` and `get_successor` take a pin (or pin name) and return a single [endpoint](Endpoint), or `None` if nothing is connected.
+If you are interested in the gate connected to one specific pin, `get_predecessor` and `get_successor` take a pin (or pin name) and return a single [endpoint](Endpoint), or `None` if nothing is connected. They also return `None` (and log a warning) if more than one predecessor or successor is connected to that pin.
 
 ```python
 d_pred = g.get_predecessor("D")   # endpoint driving the "D" pin of a flip-flop
@@ -71,17 +71,19 @@ all_funcs = gate.get_boolean_functions()   # get all Boolean functions associate
 
 Calling `get_boolean_function()` without arguments returns the function of the gate's first output pin, which is a convenient shorthand for single-output gates.
 
-The variables of these functions are named after the gate's pins (`A`, `B`, `I0`, ...). For some gate types — sequential gates in particular — the function of an output pin is expressed in terms of internal state or other output pins rather than inputs alone, which makes it useless on its own. `get_resolved_boolean_function` resolves those references so that the returned function depends only on input pins. It takes a `GatePin` object rather than a pin name:
+The variables of these functions are named after the gate's pins (`A`, `B`, `I0`, ...). For some gate types, the function of an output pin is expressed in terms of other output or internal pins rather than inputs alone, which makes it useless on its own. `get_resolved_boolean_function` substitutes those references by the functions of the referenced pins so that the returned function depends only on input pins. It takes a `GatePin` object rather than a pin name:
 
 ```python
 o_pin = gate.get_type().get_pin_by_name("O")
 func = gate.get_resolved_boolean_function(o_pin)
 ```
 
-Because pin names repeat across gates, functions of different gates cannot simply be combined. Passing `use_net_variables=True` names the variables after the connected nets instead, which makes functions from different gates composable:
+Note that this does not resolve references to the internal state of a sequential gate: if a function refers to a state identifier that is not a pin (e.g., `IQ` in the function `Q = IQ` of a flip-flop), the call fails and returns `None`.
+
+Because pin names repeat across gates, functions of different gates cannot simply be combined. Hence, by default (`use_net_variables=False`), the input pin variables of the returned function are replaced by variables named after the connected nets (`net_<ID>`), which makes functions from different gates composable. This fails and returns `None` if an input pin used by the function is not connected to a net. Passing `use_net_variables=True` keeps the pin names as variables instead:
 
 ```python
-func = gate.get_resolved_boolean_function(o_pin, use_net_variables=True)
+func = gate.get_resolved_boolean_function(o_pin, use_net_variables=True)   # variables remain pin names
 ```
 
 For reconstructing the function of an entire subcircuit rather than a single gate, use the `SubgraphNetlistDecorator`, see [Decorators](Decorators) and the [Simple ALU](Simple-ALU) example project.
@@ -105,7 +107,7 @@ if gate.has_location():
     x, y = gate.get_location()
 ```
 
-Placement information is genuinely useful in reverse engineering: gates belonging to the same word-level structure are frequently placed close together, so physical proximity is an independent hint about logical grouping. Which data entries HAL reads the coordinates from is configured in the [gate library](Gate-Library) via `set_gate_location_data_category` and `set_gate_location_data_identifiers`.
+Placement information is genuinely useful in reverse engineering: gates belonging to the same word-level structure are frequently placed close together, so physical proximity is an independent hint about logical grouping. Which data entries HAL reads the coordinates from is configured in the [gate library](Gate-Library) via `set_gate_location_data_category` and `set_gate_location_data_identifiers`. Note that these locations are only applied to the gates once `netlist.load_gate_locations_from_data()` has been called.
 
 # Special gates
 

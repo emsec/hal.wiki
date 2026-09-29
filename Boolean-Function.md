@@ -26,7 +26,7 @@ The reverse engineer may also create new Boolean functions by constructing them 
 func = hal_py.BooleanFunction.from_string("(A&B)+C")   # constructs a Boolean function object from string
 ```
 
-In general, Boolean functions support NOT (`"!"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets (`"("`, `")"`) when being parsed from a string. Since `" "` is generally interpreted as AND, be careful with spaces in your equation!
+In general, Boolean functions support NOT (`"!"`, `"~"`, `"'"`), AND (`"&"`, `"*"`, `" "`), OR (`"|"`, `"+"`), and XOR (`"^"`) operations as well as brackets (`"("`, `")"`) when being parsed from a string. Since `" "` is generally interpreted as AND, be careful with spaces in your equation!
 
 If parsing fails, `from_string` logs an error and returns an *empty* Boolean function rather than raising — check with `is_empty()` if the input is not under your control.
 
@@ -48,8 +48,12 @@ func = hal_py.BooleanFunction.And(var_a, const_1, 1)                       # Boo
 Besides the bitwise operators, HAL provides word-level operations such as `Add`, `Sub`, `Mul`, `Eq`, `Slice`, and `Concat`, each taking the size of the resulting function as its last argument. These are what let you express a model of the behavior you *expect* and compare it against the circuit:
 
 ```python
+var_a = hal_py.BooleanFunction.Var("A", 8)            # 8-bit variable A
+var_b = hal_py.BooleanFunction.Var("B", 8)            # 8-bit variable B
 adder = hal_py.BooleanFunction.Add(var_a, var_b, 8)   # an 8-bit addition
 ```
+
+The sizes must match: `Add` returns `None` if the operands and the result do not all have the same size. Comparisons such as `Eq` produce a single bit, so their size argument must be `1`.
 
 # Combining Boolean functions
 Two Boolean functions can be joined using the `&`, `|`, and `^` operators and negated using the `~` operator. Most of these operations are also available in-place.
@@ -69,7 +73,7 @@ func_1 = hal_py.BooleanFunction.from_string("A + B")   # create OR function
 func_2 = hal_py.BooleanFunction.from_string("A & B")   # create AND function
 func_2 = func_2.substitute("A", "C")                   # rename "A" of func_2 to "C"
 func_1 = func_1.substitute("B", func_2)                # substitute "B" of func_1 with func_2
-print(func_1)                                          # prints "A + (C & B)"
+print(func_1)                                          # prints "(A | (C & B))"
 ```
 
 `substitute` comes in four flavors: renaming a single variable (as above), replacing a single variable with a function, and dict-based variants of both that apply many substitutions at once.
@@ -110,7 +114,7 @@ For small functions, the complete behavior is often more informative than indivi
 print(func.get_truth_table_as_string(function_name="O"))
 ```
 
-Truth tables are only practical up to roughly 10 input variables, since their size doubles with each one. Beyond that, use [SMT solving](SMT-Solving) to compare functions instead of enumerating them: query the solver with the *inequality* of two functions and check that the result is `Unsat`. The [Simple ALU](Simple-ALU) example project walks through exactly this, including why asking for equality directly would give you a misleading answer.
+Truth tables can only be computed for functions whose variables are all single-bit, and for at most 20 variables; otherwise, `compute_truth_table` and `get_truth_table_as_string` return `None`. In practice, they are only useful up to roughly 10 input variables, since their size doubles with each one. Beyond that, use [SMT solving](SMT-Solving) to compare functions instead of enumerating them: query the solver with the *inequality* of two functions and check that the result is `Unsat`. The [Simple ALU](Simple-ALU) example project walks through exactly this, including why asking for equality directly would give you a misleading answer.
 
 # See also
 

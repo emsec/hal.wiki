@@ -1,4 +1,4 @@
-HAL officially supports (and is tested for) Ubuntu 22.04 and 24.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS as well as Windows (via WSL 2).
+HAL officially supports (and is tested for) Ubuntu 22.04, 24.04, and 26.04 only, but you are free to add support for other platforms. We also offer experimental support for macOS as well as Windows (via WSL 2).
 
 There are no pre-built binaries — HAL must be built from source.
 
@@ -6,9 +6,9 @@ There are no pre-built binaries — HAL must be built from source.
 
 # Build instructions
 
-## Ubuntu 22.04 and 24.04
+## Ubuntu 22.04, 24.04, and 26.04
 
-If you want to build HAL on Ubuntu 22.04 or 24.04, run the following commands:
+If you want to build HAL on Ubuntu 22.04, 24.04, or 26.04, run the following commands:
 
 1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
 2. `./install_dependencies.sh` to install all required dependencies
@@ -33,29 +33,29 @@ All essential tools and dependencies for the HAL build must be installed via [Ho
 4. configure and build:
 
 ```bash
-export PATH="$(brew --prefix qt@5)/bin:$PATH"
-export LDFLAGS="-L$(brew --prefix qt@5)/lib -Wl,-rpath,$(brew --prefix llvm)/lib"
+export PATH="$(brew --prefix qt)/bin:$PATH"
+export LDFLAGS="-L$(brew --prefix qt)/lib -Wl,-rpath,$(brew --prefix llvm)/lib"
 export SDKROOT=$(xcrun --show-sdk-path)
-cmake -G Ninja .. -DQt5_DIR="$(brew --prefix qt@5)/lib/cmake" -DPL_GUI=ON -DBUILD_ALL_PLUGINS=ON
+cmake -G Ninja .. -DQt6_DIR="$(brew --prefix qt)/lib/cmake/Qt6" -DPL_GUI=ON -DBUILD_ALL_PLUGINS=ON
 ninja
 ```
 
-The commands above mirror what our macOS CI runs, so they are the most reliable starting point. A few things to be aware of:
+The commands above follow what our macOS CI runs (which additionally builds in `Debug` mode with tests enabled), so they are the most reliable starting point. A few things to be aware of:
 
-- HAL must currently be built against **Qt5**, not Qt6. Since the location where `brew` installs its packages varies between Intel and Apple Silicon machines, using the `$(brew --prefix ...)` syntax is strongly recommended over hardcoded paths.
+- The GUI must be built against **Qt6** (the `qt` formula installed via the `Brewfile`). Since the location where `brew` installs its packages varies between Intel and Apple Silicon machines, using the `$(brew --prefix ...)` syntax is strongly recommended over hardcoded paths.
 - HAL needs a compiler with OpenMP support. If the default toolchain gives you OpenMP-related errors, point CMake at the Homebrew LLVM explicitly by additionally passing `-DCMAKE_C_COMPILER=$(brew --prefix llvm)/bin/clang -DCMAKE_CXX_COMPILER=$(brew --prefix llvm)/bin/clang++`.
 - On Apple Silicon, see [Notes on ABC](#notes-on-abc-mandatory-on-m1-macs) below.
 
 ## Windows
 
-There is no native Windows build of HAL. Instead, run it inside an Ubuntu installation on the **Windows Subsystem for Linux (WSL)**. In both cases below, HAL itself is built exactly as described under [Ubuntu 22.04 and 24.04](#ubuntu-2204-and-2404) — only the setup around it differs.
+There is no native Windows build of HAL. Instead, run it inside an Ubuntu installation on the **Windows Subsystem for Linux (WSL)**. In both cases below, HAL itself is built exactly as described under [Ubuntu 22.04, 24.04, and 26.04](#ubuntu-2204-2404-and-2604) — only the setup around it differs.
 
 ### WSL 2 (recommended)
 
 WSL 2 ships with built-in support for Linux GUI applications, so the HAL GUI works without any additional configuration.
 
-1. Set up WSL 2 with Ubuntu 22.04 or 24.04. You can check which version an existing installation uses by running `wsl -l -v` in PowerShell; the `VERSION` column must read `2`.
-2. Inside the Ubuntu shell, follow the [Ubuntu build instructions](#ubuntu-2204-and-2404) above.
+1. Set up WSL 2 with Ubuntu 22.04, 24.04, or 26.04. You can check which version an existing installation uses by running `wsl -l -v` in PowerShell; the `VERSION` column must read `2`.
+2. Inside the Ubuntu shell, follow the [Ubuntu build instructions](#ubuntu-2204-2404-and-2604) above.
 3. Start HAL with `./bin/hal -g`. The window should appear on your Windows desktop like any other application.
 
 If the GUI does not come up, your Windows installation may predate the built-in graphics support. In that case, set up an X server as described for WSL 1 below.
@@ -96,12 +96,12 @@ HAL's built-in gate libraries are copied into `build/share/hal/gate_libraries` a
 # CMake options
 Using the CMake build system, your HAL build can be configured quite easily (by adding `-D<OPTION>=ON` to the cmake command).
 Here is a selection of the most important options:
-- `BUILD_ALL_PLUGINS`: all-in-one option to build all available plugins, overrides the options for individual plugins. **Recommended**, in particular if you want to follow the [example projects](Example-Projects).
+- `BUILD_ALL_PLUGINS`: all-in-one option to build all available plugins (including development plugins such as `perf_test` and `gui_extension_demo`), overrides the options for individual plugins. **Recommended**, in particular if you want to follow the [example projects](Example-Projects).
 - `PL_<PLUGIN NAME>`: enable (or disable) building a specific plugin. [Provided Plugins](Provided-Plugins) lists the flag for each one.
 - `BUILD_TESTS`: builds all available tests which can be executed by running `ctest` in the build directory.
 This also builds all tests of plugins that are built.
 - `BUILD_DOCUMENTATION`: build the C++ and Python documentation
-- `SANITIZE_ADDRESS`, `SANITIZE_MEMORY`, `SANITIZE_THREAD`, `SANITIZE_UNDEFINED`: builds with the respective sanitizers (recommended only for debug builds)
+- `SANITIZE_ADDRESS`, `SANITIZE_MEMORY`, `SANITIZE_THREAD`, `SANITIZE_UNDEFINED`: builds with the respective sanitizers; these only take effect in `Debug` builds
 - `ABC_PATH`: optionally provide the path to the shared library of Berkeley ABC to avoid re-building it all the time, see [Notes on ABC](#notes-on-abc-mandatory-on-m1-macs).
 
 If you do not specify `CMAKE_BUILD_TYPE`, it defaults to `Release`. Supported build types are `Debug`, `Release`, `RelWithDebInfo`, `MinSizeRel`, and `Perf`.
@@ -116,7 +116,7 @@ If a plugin you expect is missing from the [Plugin Manager](Plugin-Management) i
 
 ## Notes on ABC (mandatory on M1 Macs)
 To speed up the build process, you may install ABC at a location of your choice and provide the path to CMake or put in a standard path like (`/usr/local/lib/`).
-**Important:** To ensure correct execution of ABC from within HAL, we had to modify some buffer sizes because Boolean functions generated in HAL can be quite large. Hence, make sure to adjust the buffer in `abc/src/base/ver/verStream.c` as shown below:
+**Important:** To ensure correct execution of ABC from within HAL, we had to modify some buffer sizes because Boolean functions generated in HAL can be quite large. The copy of ABC bundled in `deps/abc` already contains these changes, so building from there (as shown below) needs no manual edits. Only if you build ABC from a separate checkout, make sure to adjust the buffer in `abc/src/base/ver/verStream.c` as shown below:
 
 
 ```git
@@ -161,7 +161,7 @@ Try the following:
 -  `-DCMAKE_PREFIX_PATH=<root_of_pybind>` can be provided as additional flag to `cmake`. For some reason this variable sometimes remains empty in the pybind11 CMakeLists and results in faulty paths.
 
 ## A plugin is missing in the GUI
-Check whether it is one of the opt-in plugins listed [above](#which-plugins-are-built-by-default) and reconfigure with `-DBUILD_ALL_PLUGINS=ON`. Some plugins additionally need to be activated in the [Plugin Manager](Plugin-Management) (main menu > Utilities > Plugin Manager), which requires a restart of HAL.
+Check whether it is one of the opt-in plugins listed [above](#which-plugins-are-built-by-default) and reconfigure with `-DBUILD_ALL_PLUGINS=ON`. Some plugins additionally need to be loaded in the [Plugin Manager](Plugin-Management) (main menu > Utilities > Plugin Manager), which takes effect immediately.
 
 ## Still stuck?
 Please [open an issue](https://github.com/emsec/hal/issues) and include your operating system, the exact `cmake` command you used, and the error output. See [Reporting Bugs](Reporting-Bugs).

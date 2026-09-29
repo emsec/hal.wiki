@@ -9,7 +9,7 @@ trav = hal_py.NetlistTraversalDecorator(netlist)
 sub = hal_py.SubgraphNetlistDecorator(netlist)
 ```
 
-Most decorator functions return `None` on failure and log the reason to the [log](Log-Widget), so check the return value before using it.
+Most decorator functions return `None` on failure and log the reason to the [log](Log-Widget), so check the return value before using it. Exceptions are `get_gate_chain` and `get_complex_gate_chain`, which return an empty list on failure, and `delete_modules`, which returns `False`.
 
 # Netlist traversal decorator
 
@@ -83,7 +83,7 @@ paths = trav.get_shortest_path(module_a, module_b, hal_py.PinDirection.output)  
 dist  = trav.get_shortest_path_distance(start_gate, end_gate, hal_py.PinDirection.output)
 ```
 
-A start gate that already belongs to the target module yields a path of just that gate, which tells "already there" apart from "unreachable" (an empty result).
+A start gate that already belongs to the target module yields a path of just that gate. If the end gate or module cannot be reached from a start gate, `None` is returned (for two modules, the result is an empty list of paths).
 
 ## get_gate_chain and get_complex_gate_chain
 Starting from a gate, follow a chain of identically-typed gates connected through the specified input and output pins, and return all gates in that chain. Carry chains and shift registers are the classic targets: finding them is a strong signal about word-level structure, since a carry chain implies an adder and its ordering reveals the bit order of the operands.
@@ -106,19 +106,16 @@ shared = trav.get_common_inputs(gates, threshold=len(gates) // 2)
 
 It is often desirable to generate a Boolean function that is made up of multiple interconnected combinational gates. For this purpose, instantiate a `SubgraphNetlistDecorator` on the netlist and use its `get_subgraph_function` method. It takes a [module](Module) or a list of gates plus the output net whose function you want, and recursively composes the Boolean functions of all combinational gates in between. See the respective [Python documentation](https://emsec.github.io/hal/pydoc/subgraph_netlist_decorator.html#hal_py.SubgraphNetlistDecorator.get_subgraph_function).
 
-The recursion terminates when it reaches either a gate outside of the provided subgraph or a non-combinational gate. The variables of the resulting function are named `net_[ID]` after the [nets](Net) entering the subgraph, since gate pin names are not unique across gates.
+The recursion terminates only when it reaches a gate outside of the provided subgraph or a net without a source. It does not stop at sequential gates: if the recursion reaches a flip-flop (or any other gate whose function refers to an internal state) within the subgraph, the call fails and returns `None`. Hence, the subgraph should only contain combinational gates, e.g., the combinational cone computed by the [netlist traversal decorator](#get_combinational_cone). The variables of the resulting function are named `net_[ID]` after the [nets](Net) entering the subgraph, since gate pin names are not unique across gates.
 
 ```python
+trav = hal_py.NetlistTraversalDecorator(netlist)
+cone = trav.get_combinational_cone(output_net, False, {hal_py.PinType.clock})   # combinational fan-in of output_net
 sub = hal_py.SubgraphNetlistDecorator(netlist)
-bf = sub.get_subgraph_function(top_module.get_gates(), output_net)
+bf = sub.get_subgraph_function(list(cone), output_net)
 ```
 
-An overload accepts a `cache` dict. Pass the same cache across repeated calls — for instance when extracting one function per output bit of a multi-bit port — to avoid recomputing shared logic:
-
-```python
-cache = {}
-funcs = [sub.get_subgraph_function(gates, pin.get_net(), cache) for pin in grp.get_pins()]
-```
+An overload additionally accepts a `cache` dict mapping gate pins to already computed Boolean functions. Note that from Python, this dict is converted into a temporary copy for every call, so it is neither filled by the call nor shared between calls.
 
 `get_subgraph_function_inputs` returns just the set of nets the function would depend on, without building the function itself. That is much cheaper, and enough when you only want to know what a subcircuit reads.
 
@@ -134,7 +131,7 @@ The [Simple ALU](Simple-ALU) example project walks through using this decorator 
 
 `BooleanFunctionDecorator(bf)` and its static helpers bridge between the netlist and the symbolic world of [Boolean functions](Boolean-Function).
 
-`get_boolean_function_from` is the important one: it concatenates several single-bit items into one multi-bit function. It accepts a list of Boolean functions, a list of nets, or a [module pin group](Module#managing-pin-groups) — the last being the most convenient, since it takes a whole `A` or `KEY` port and turns it into a single word-level variable. Optional arguments control zero- or sign-extension (`extend_to_size`, `sign_extend`) and bit order (`ascending`).
+`get_boolean_function_from` is the important one: it concatenates several single-bit items into one multi-bit function. It accepts a list of Boolean functions, a list of nets, or a [module pin group](Module#managing-pin-groups) — the last being the most convenient, since it takes a whole `A` or `KEY` port and turns it into a single word-level variable. Optional arguments control zero- or sign-extension (`extend_to_size`, `sign_extend`) and, for lists of functions or nets, the bit order (`ascending`). For a pin group, there is no `ascending` argument; the bit order is determined by the order of the pins within the group.
 
 ```python
 grp_a = top_module.get_pin_group_by_name("A")
@@ -160,14 +157,16 @@ Use this instead of parsing `net_[ID]` strings yourself. It is the supported way
 
 `NetlistModificationDecorator(netlist)` collects operations that restructure a netlist while keeping it consistent.
 
-- `connect_gates(src_gate, src_pin, dst_gate, dst_pin)` connects an output pin of one gate to an input pin of another, creating or reusing a net as needed.
+- `connect_gates(src_gate, src_pin, dst_gate, dst_pin)` connects an output pin of one gate to an input pin of another, creating or reusing a net as needed. The pins must be given as `GatePin` objects, not as names.
 - `connect_nets(master_net, slave_net)` merges two nets into one, moving all sources and destinations of the slave onto the master.
 - `replace_gate(gate, target_type, pin_map)` replaces a gate with one of a different [gate type](Gate-Type), reconnecting pins according to the map.
 - `delete_modules(filter)` deletes all [modules](Module) matching a filter, handing their gates to the respective parent. Useful for flattening a hierarchy that turned out to be misleading.
 
 ```python
 mod = hal_py.NetlistModificationDecorator(netlist)
-mod.connect_gates(driver, "O", receiver, "A")
+o_pin = driver.get_type().get_pin_by_name("O")     # output pin "O" of the driving gate
+a_pin = receiver.get_type().get_pin_by_name("A")   # input pin "A" of the receiving gate
+mod.connect_gates(driver, o_pin, receiver, a_pin)
 mod.delete_modules(lambda m: m.get_name().startswith("dana_"))
 ```
 

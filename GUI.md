@@ -22,7 +22,7 @@ One of the key aspects of the GUI is the concept of views. A single view visuali
 
 ## User interactions
 
-Most interactions with the GUI are tracked internally. This allows the user to revert these actions by clicking the undo button on the upper left. These interactions include, among other things, [grouping](https://github.com/emsec/hal/wiki/Grouping) assignments, selecting elements in the [Graph View](Graph-View) and creating new [modules](Module). The user can record user interactions with macros by selecting _Macros > Start Recording_ in the menu bar. After selecting _Macro > Stop recording_ in the menubar, the recorded macro will be saved as an `.xml` file. Macros can be played by selecting _Macros > Play Recording_ in the menu bar. In case that HAL crashes, the user interactions are dumped into a file in the HAL directory (`build/bin`). This file is useful in combination with the netlist for the developers to reproduce the crash.
+Most interactions with the GUI are tracked internally. This allows the user to revert these actions by clicking the undo button on the upper left. These interactions include, among other things, [grouping](https://github.com/emsec/hal/wiki/Grouping) assignments, selecting elements in the [Graph View](Graph-View) and creating new [modules](Module). The user can record user interactions with macros by selecting _Macro > Start recording_ in the menu bar. After selecting _Macro > Stop recording_ in the menubar, the recorded macro will be saved as an `.xml` file. Macros can be played by selecting _Macro > Play macro_ in the menu bar. In case that HAL crashes, the user interactions are dumped into the file `hal_crashdump_signal<N>.xml` (with `<N>` being the signal number) in the current working directory. This file is useful in combination with the netlist for the developers to reproduce the crash.
 
 # Widgets
 
@@ -62,7 +62,7 @@ See [here](Groupings-Widget) for more detailed descriptions on the features offe
 
 ## Selection details widget
 
-The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical list](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-list) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
+The **Selection Details Widget** presents details on each of the [gates](Gate), [nets](Net) and [modules](Module) within the current [selection](Selection). Its main features are a [hierarchical tree](https://github.com/emsec/hal/wiki/Selection-Details-Widget#hierarchical-tree) of elements that are currently selected in the [GUI](GUI) and a [details section](https://github.com/emsec/hal/wiki/Selection-Details-Widget#element-details) delivering additional information on a single element of that selection.
 
 See [here](Selection-Details-Widget) for more detailed descriptions on the features offered by the Selection Details Widget.
 

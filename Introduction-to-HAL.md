@@ -31,7 +31,7 @@ HAL is a toolbox rather than a push-button solution, but it is a toolbox with a 
 
 **Recover high-level structure from a flattened netlist.** Rebuilding the abstractions synthesis destroyed takes several complementary steps. [Dataflow analysis (DANA)](Dataflow-Analysis) groups individual flip-flops back into the multi-bit registers they originally formed, [module identification](Module-Identification) classifies the combinational blocks between those registers into word-level operations such as additions, counters, or comparisons, and [bitorder propagation](Bitorder-Propagation) recovers the bit order within the registers.
 
-**Find cryptographic implementations.** [HAWKEYE](Hawkeye) automatically locates symmetric cryptographic primitives in a gate-level netlist without knowing the algorithm in advance — useful when you need to find the crypto core in a design before you can attack or audit it.
+**Find cryptographic implementations.** [HAWKEYE](HAWKEYE) automatically locates symmetric cryptographic primitives in a gate-level netlist without knowing the algorithm in advance — useful when you need to find the crypto core in a design before you can attack or audit it.
 
 **Reverse engineer finite state machines.** Controllers are where a design's behavior is decided. HAL can extract the state transition graph of an FSM from its state register and transition logic, see the [FSM](FSM) example project.
 
