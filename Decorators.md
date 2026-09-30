@@ -115,7 +115,15 @@ sub = hal_py.SubgraphNetlistDecorator(netlist)
 bf = sub.get_subgraph_function(list(cone), output_net)
 ```
 
-An overload additionally accepts a `cache` dict mapping gate pins to already computed Boolean functions. Note that from Python, this dict is converted into a temporary copy for every call, so it is neither filled by the call nor shared between calls.
+An overload additionally accepts a `hal_py.SubgraphFunctionCache`, which stores the Boolean functions already computed for gate output pins. Passing the same cache to consecutive calls avoids recomputing logic that several subgraphs share, e.g., when computing the functions of all flip-flop inputs of a design. Create a new cache (or call `clear()`) whenever the netlist has been modified.
+
+```python
+cache = hal_py.SubgraphFunctionCache()
+for ff in flip_flops:
+    d_net = ff.get_fan_in_net("D")
+    cone = trav.get_combinational_cone(d_net, False, {hal_py.PinType.clock})
+    func = sub.get_subgraph_function(list(cone), d_net, cache)
+```
 
 `get_subgraph_function_inputs` returns just the set of nets the function would depend on, without building the function itself. That is much cheaper, and enough when you only want to know what a subcircuit reads.
 

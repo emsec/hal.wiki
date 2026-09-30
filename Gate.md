@@ -80,10 +80,10 @@ func = gate.get_resolved_boolean_function(o_pin)
 
 Note that this does not resolve references to the internal state of a sequential gate: if a function refers to a state identifier that is not a pin (e.g., `IQ` in the function `Q = IQ` of a flip-flop), the call fails and returns `None`.
 
-Because pin names repeat across gates, functions of different gates cannot simply be combined. Hence, by default (`use_net_variables=False`), the input pin variables of the returned function are replaced by variables named after the connected nets (`net_<ID>`), which makes functions from different gates composable. This fails and returns `None` if an input pin used by the function is not connected to a net. Passing `use_net_variables=True` keeps the pin names as variables instead:
+Because pin names repeat across gates, functions of different gates cannot simply be combined. Hence, by default (`use_pin_names=False`), the input pin variables of the returned function are replaced by variables named after the connected nets (`net_<ID>`), which makes functions from different gates composable. This fails and returns `None` if an input pin used by the function is not connected to a net. Passing `use_pin_names=True` keeps the pin names as variables instead:
 
 ```python
-func = gate.get_resolved_boolean_function(o_pin, use_net_variables=True)   # variables remain pin names
+func = gate.get_resolved_boolean_function(o_pin, use_pin_names=True)   # variables remain pin names
 ```
 
 For reconstructing the function of an entire subcircuit rather than a single gate, use the `SubgraphNetlistDecorator`, see [Decorators](Decorators) and the [Simple ALU](Simple-ALU) example project.

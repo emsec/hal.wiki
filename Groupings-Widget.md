@@ -70,7 +70,7 @@ Opens a popup to display the content of the grouping arranged as tree as in [Mod
 
 ## Sort groupings
 
-By default, the groupings are ordered by their name. The order can be reversed by left clicking the _Grouping Name_ header. Left clicking the _ID_ / _Color_ header sorts the groupings by their id / color.
+By default, the groupings are ordered by their name. The order can be reversed by left clicking the _Grouping Name_ header. Left clicking the _ID_ header sorts the groupings by their id, left clicking the _Color_ header sorts them by color (hue, then saturation and brightness).
 
 # See also
 
