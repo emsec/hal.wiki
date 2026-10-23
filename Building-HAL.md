@@ -10,11 +10,11 @@ There are no pre-built binaries — HAL must be built from source.
 
 If you want to build HAL on Ubuntu 22.04, 24.04, or 26.04, run the following commands:
 
-1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
+1. `git clone --depth 1 https://github.com/emsec/hal.git && cd hal` to clone the Git repository
 2. `./install_dependencies.sh` to install all required dependencies
 3. `mkdir build && cd build` to create and move to the build folder
-4. `cmake .. -DBUILD_ALL_PLUGINS=ON` to run cmake
-5. `make -j$(nproc)` to compile HAL
+4. `cmake -G Ninja .. -DBUILD_ALL_PLUGINS=ON` to run cmake
+5. `ninja` to compile HAL
 6. from within the `build` folder, run `./bin/hal -g` to launch HAL in GUI mode. For details on starting HAL, see [Starting HAL](Starting-HAL).
 
 The first build takes a while, since HAL builds several bundled dependencies (such as ABC and igraph) from source. Subsequent builds are much faster.
@@ -27,7 +27,7 @@ The first build takes a while, since HAL builds several bundled dependencies (su
 
 All essential tools and dependencies for the HAL build must be installed via [Homebrew](https://brew.sh/), so please make sure it is available on your system. Also make sure that you have git installed (`brew install git`).
 
-1. `git clone https://github.com/emsec/hal.git && cd hal` to clone the Git repository
+1. `git clone --depth 1 https://github.com/emsec/hal.git && cd hal` to clone the Git repository
 2. `./install_dependencies.sh` to install all dependencies listed in the `Brewfile` as well as the Python packages from `requirements.txt`
 3. `mkdir build && cd build` to create and move to the build folder
 4. configure and build:
