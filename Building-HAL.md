@@ -6,6 +6,8 @@ There are no pre-built binaries — HAL must be built from source.
 
 # Build instructions
 
+Please note that the instructions are primarily aimed for HAL user who do not plan to develop new features. Developer should for example omit the `--depth 1` option for `git clone` which results in substantial bigger disk usage but provides full development history and easy access to branches.
+
 ## Ubuntu 22.04, 24.04, and 26.04
 
 If you want to build HAL on Ubuntu 22.04, 24.04, or 26.04, run the following commands:
