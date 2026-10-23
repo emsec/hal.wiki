@@ -21,9 +21,9 @@ The first build takes a while, since HAL builds several bundled dependencies (su
 
 > **Important:** We do currently not support building on any other Linux distribution. We will not provide support for building HAL on any other platforms.
 
-## macOS
+## macOS (experimental)
 
-> **Warning:** Building on macOS is experimental and may not always work.
+> **Warning:** HAL on macOS is experimental and not fully supported. You may encounter bugs when building or running HAL that do not occur on the supported Ubuntu versions. If you need a reliable setup, use [Ubuntu](#ubuntu-2204-2404-and-2604).
 
 All essential tools and dependencies for the HAL build must be installed via [Homebrew](https://brew.sh/), so please make sure it is available on your system. Also make sure that you have git installed (`brew install git`).
 
@@ -46,7 +46,9 @@ The commands above follow what our macOS CI runs (which additionally builds in `
 - HAL needs a compiler with OpenMP support. If the default toolchain gives you OpenMP-related errors, point CMake at the Homebrew LLVM explicitly by additionally passing `-DCMAKE_C_COMPILER=$(brew --prefix llvm)/bin/clang -DCMAKE_CXX_COMPILER=$(brew --prefix llvm)/bin/clang++`.
 - On Apple Silicon, see [Notes on ABC](#notes-on-abc-mandatory-on-m1-macs) below.
 
-## Windows
+## Windows (experimental)
+
+> **Warning:** HAL on Windows via WSL is experimental and not fully supported. You may encounter bugs when building or running HAL that do not occur on a native installation of the supported Ubuntu versions. If you need a reliable setup, use [Ubuntu](#ubuntu-2204-2404-and-2604) directly.
 
 There is no native Windows build of HAL. Instead, run it inside an Ubuntu installation on the **Windows Subsystem for Linux (WSL)**. In both cases below, HAL itself is built exactly as described under [Ubuntu 22.04, 24.04, and 26.04](#ubuntu-2204-2404-and-2604) — only the setup around it differs.
 
