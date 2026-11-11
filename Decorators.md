@@ -104,28 +104,25 @@ shared = trav.get_common_inputs(gates, threshold=len(gates) // 2)
 
 # Subgraph netlist decorator
 
-It is often desirable to generate a Boolean function that is made up of multiple interconnected combinational gates. For this purpose, instantiate a `SubgraphNetlistDecorator` on the netlist and use its `get_subgraph_function` method. It takes a [module](Module) or a list of gates plus the output net whose function you want, and recursively composes the Boolean functions of all combinational gates in between. See the respective [Python documentation](https://emsec.github.io/hal/pydoc/subgraph_netlist_decorator.html#hal_py.SubgraphNetlistDecorator.get_subgraph_function).
+It is often desirable to generate a Boolean function that is made up of multiple interconnected combinational gates. For this purpose, instantiate a `SubgraphNetlistDecorator` on the netlist and use its `get_subgraph_function` method. It takes a [module](Module), including the gates of its submodules, or a list of gates plus the output net whose function you want, and recursively composes the Boolean functions of all combinational gates in between. See the respective [Python documentation](https://emsec.github.io/hal/pydoc/subgraph_netlist_decorator.html#hal_py.SubgraphNetlistDecorator.get_subgraph_function).
 
-The recursion terminates only when it reaches a gate outside of the provided subgraph or a net without a source. It does not stop at sequential gates: if the recursion reaches a flip-flop (or any other gate whose function refers to an internal state) within the subgraph, the call fails and returns `None`. Hence, the subgraph should only contain combinational gates, e.g., the combinational cone computed by the [netlist traversal decorator](#get_combinational_cone). The variables of the resulting function are named `net_[ID]` after the [nets](Net) entering the subgraph, since gate pin names are not unique across gates.
+The walk composes a gate only if it is part of the subgraph, its gate type is combinational, and it has a Boolean function for the output pin the walk reaches it through. At any other gate, at a net without a source, and at a global input net, the walk stops and the net becomes a variable of the function. Flip-flops, memories, and gates without a Boolean function (such as the clock and I/O buffers of some vendor libraries) therefore bound the function even if they are part of the subgraph, so passing a whole module or all gates of a netlist works. So does a gate whose function cannot be expressed in terms of nets, because one of its input pins has no net or a gate parameter its function depends on has no value; the walk logs a warning when it stops at such a gate. The variables of the resulting function are named `net_[ID]` after the [nets](Net) entering the subgraph, since gate pin names are not unique across gates.
 
 ```python
-trav = hal_py.NetlistTraversalDecorator(netlist)
-cone = trav.get_combinational_cone(output_net, False, {hal_py.PinType.clock})   # combinational fan-in of output_net
 sub = hal_py.SubgraphNetlistDecorator(netlist)
-bf = sub.get_subgraph_function(list(cone), output_net)
+bf = sub.get_subgraph_function(netlist.get_gates(), output_net)
 ```
 
-An overload additionally accepts a `hal_py.SubgraphFunctionCache`, which stores the Boolean functions already computed for gate output pins. Passing the same cache to consecutive calls avoids recomputing logic that several subgraphs share, e.g., when computing the functions of all flip-flop inputs of a design. Create a new cache (or call `clear()`) whenever the netlist has been modified.
+To compute the functions of many nets over the same subgraph, create a `hal_py.SubgraphFunctionCache` for that subgraph with `make_subgraph_function_cache` and pass it to `get_subgraph_function` in place of the subgraph. The cache stores the functions already composed for gate outputs, so logic that several nets share is composed only once, e.g., when computing the functions of all flip-flop inputs of a design. A cache belongs to the subgraph and the netlist it was created for; create a new one whenever the netlist has been modified.
 
 ```python
-cache = hal_py.SubgraphFunctionCache()
+cache = sub.make_subgraph_function_cache(netlist.get_gates())
 for ff in flip_flops:
     d_net = ff.get_fan_in_net("D")
-    cone = trav.get_combinational_cone(d_net, False, {hal_py.PinType.clock})
-    func = sub.get_subgraph_function(list(cone), d_net, cache)
+    func = sub.get_subgraph_function(d_net, cache)
 ```
 
-`get_subgraph_function_inputs` returns just the set of nets the function would depend on, without building the function itself. That is much cheaper, and enough when you only want to know what a subcircuit reads.
+`get_subgraph_function_inputs` returns just the set of nets the function would depend on, without building the function itself. That is much cheaper, and enough when you only want to know what a subcircuit reads. It stops at the same places as `get_subgraph_function` and also takes a cache in place of the subgraph, which then stores the inputs determined for gate outputs.
 
 `copy_subgraph_netlist` extracts a set of gates (or a module) into a new, standalone [netlist](Netlist) with its own global inputs and outputs. This is how you isolate a recovered component so it can be simulated, exported, or analyzed independently of the surrounding design.
 
