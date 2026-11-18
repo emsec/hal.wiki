@@ -43,7 +43,9 @@ When a module gets selected in Graph View the appropriate node in DOT Viewer get
 
 ### Solve FSM DOT graph
 
-The Solve FSM plugin creates a DOT graph which shows the possible states of a final state machine as nodes. Directed edges between the nodes reflect transitions between the states. These transitions get triggered by a boolean expression which is shown as node label. A right click on an edge opens a context menu with the suggested action to solve the boolean expression and highlight the nets in the Graph View according to their state in the solution found.
+The Solve FSM plugin creates a DOT graph which shows the reachable states of a finite state machine as nodes. Directed edges between the nodes reflect transitions between the states, each labeled with the Boolean condition under which it is taken. Selecting an edge solves its condition and colors the nets in the Graph View according to the value they take in the solution found, using the groupings `0 state` and `1 state`, and `x state` for the nets the condition does not depend on. A right click on an edge lists the nets of that solution together with their values, and clicking one selects it.
+
+Both work on the edge label, so they need the full condition. A label shortened via the `max_condition_length` argument of `generate_dot_graph` cannot be solved.
 
 ![Solve FSM Transition](https://github.com/emsec/hal/blob/master/wiki_images/dot_viewer/solve_fsm_transition.png)
 
